@@ -916,6 +916,8 @@ class LIFEFORCE_TYPES(Enum, metaclass=IntEnumMetaOverride):
     WILD = (1, "wild")
     VIVID = (2, "vivid")
     PRIMAL = (3, "primal")
+    SACRED = (4, "sacred")
+    RANCOUR = (5, "rancour")
 
     def __new__(cls, id: int, lower: str):
         obj = object.__new__(cls)

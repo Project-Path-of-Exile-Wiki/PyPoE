@@ -103,6 +103,7 @@ virtual_fields_mappings = {
                 Alias("HarvestCraftTiersKey", "Tier"),
                 Alias("LifeforceCostType", "LifeforceType"),
                 Alias("SacredBlossomCost", "SacredCost"),
+                Zip("Lifeforce", ("LifeforceTypes", "LifeforceCosts")),
             ],
             "HellscapeLifeScalingPerLevel": [
                 Alias("AreaLevel", "Level"),

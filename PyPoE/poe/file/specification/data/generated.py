@@ -16185,6 +16185,7 @@ specification = Specification(
                 Field(
                     name="LifeforceTypes",
                     type="ref|list|int",
+                    enum="LIFEFORCE_TYPES",
                 ),
                 Field(
                     name="LifeforceCosts",
@@ -16220,6 +16221,14 @@ specification = Specification(
                     name="SacredBlossomCost",
                     fields=("SacredCost",),
                     alias=True,
+                ),
+                VirtualField(
+                    name="Lifeforce",
+                    fields=(
+                        "LifeforceTypes",
+                        "LifeforceCosts",
+                    ),
+                    zip=True,
                 ),
             ),
         ),
@@ -26156,7 +26165,7 @@ specification = Specification(
                     key="GrantedEffects.dat",
                 ),
                 Field(
-                    name="Flag1",
+                    name="DisplayGrantedEffects",
                     type="bool",
                 ),
                 Field(
@@ -26164,7 +26173,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag2",
+                    name="Flag1",
                     type="bool",
                 ),
             ),

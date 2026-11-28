@@ -41,9 +41,6 @@ from functools import partial
 from PyPoE.cli.exporter.wiki import parser
 from PyPoE.cli.exporter.wiki.handler import ExporterHandler, ExporterResult
 
-# Self
-from PyPoE.poe import poe1constants as constants
-
 # =============================================================================
 # Globals
 # =============================================================================
@@ -1001,12 +998,6 @@ class HarvestParser(GenericLuaParser):
             },
         ),
         (
-            "SacredCost",
-            {
-                "template": "cost_sacred",
-            },
-        ),
-        (
             "IsProportionalToStackSize",
             {
                 "template": "is_proportional_to_stack_size",
@@ -1016,12 +1007,6 @@ class HarvestParser(GenericLuaParser):
             "GameMode",
             {
                 "template": "game_mode",
-            },
-        ),
-        (
-            "RancourCost",
-            {
-                "template": "cost_rancour",
             },
         ),
     )
@@ -1039,10 +1024,8 @@ class HarvestParser(GenericLuaParser):
             row_data["effect_html"] = self._format_description_tags(
                 row_data["effect_html"], HarvestTagHandler(self.rr)
             )
-            for v in constants.LIFEFORCE_TYPES:
-                row_data["cost_%s" % v.name_lower] = (
-                    row["LifeforceCost"] if row["LifeforceType"].id == v.id else 0
-                )
+            for lf_type, lf_cost in row["Lifeforce"]:
+                row_data["cost_%s" % lf_type.name_lower] = lf_cost
 
         r = ExporterResult()
         for key, data in data.items():
@@ -1053,6 +1036,9 @@ class HarvestParser(GenericLuaParser):
                     {
                         "page": "Module:Harvest/%s" % key,
                         "condition": None,
+                        "data_pages": [
+                            "Template:Harvest/cargo/%s/store_data_1" % key,
+                        ],
                     }
                 ],
                 wiki_message="Harvest data exporter",
