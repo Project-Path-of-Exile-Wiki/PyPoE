@@ -457,6 +457,8 @@ class BestiaryParser(GenericLuaParser):
             "Description",
             {
                 "template": "subheader",
+                "condition": lambda v: v,
+                "format": lambda v: parser.process_keywords(v),
             },
         ),
         (
