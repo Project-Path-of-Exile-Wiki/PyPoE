@@ -186,7 +186,7 @@ class GraphGroupNode(ReprMixin):
 
     __slots__ = ["parent", "passive_skill", "radius", "position", "connections"]
 
-    def __init__(self, parent, passive_skill, radius, position, connections):
+    def __init__(self, parent, passive_skill, radius, position, connections, splines):
         """
         Parameters
         ----------
@@ -201,12 +201,15 @@ class GraphGroupNode(ReprMixin):
             creates a clockwise rotation from 0 to 11
         connections : list[int]
             list of passive skill nodes ids this node is connected to
+        splines : list[int]
+            these numbers appear to control the curvature of the corresponding connection
         """
         self.parent = parent
         self.passive_skill = passive_skill
         self.radius = radius
         self.position = position
         self.connections = connections
+        self.splines = splines
 
     def _update_connections(self, dat_reader):
         """
@@ -284,14 +287,22 @@ class PSGFile(AbstractFileReadOnly):
         offset += 4
         console(f"root_length is {root_length}")
 
-        self.root_passives = list(struct.unpack_from("<" + "I" * root_length, data, offset=offset))
-        offset += 4 * root_length
+        self.root_passives = []
+        for _ in range(0, root_length):
+            connection, curvature = struct.unpack_from("<II", data, offset=offset)
+            self.root_passives.append(connection)
+            if curvature:
+                raise ValueError(
+                    f"Unknown extra value {curvature} set for root passive {connection} at offset {offset}"
+                )
+            offset += 8
 
         group_length = struct.unpack_from("<I", data, offset=offset)[0]
         offset += 4
 
         self.groups = []
         for i in range(0, group_length):
+            group_offset = offset
             # This passive header format was divined by skipping root_length*4 bytes after the
             # root_length integer, and then figuring out which integer gave us a reasonable
             # (aka small) passive_length value
@@ -309,24 +320,29 @@ class PSGFile(AbstractFileReadOnly):
                 offset += 4 * 4
                 if connections_length > 1000:
                     warnings.warn(
-                        f"There are unrealistically many connections ({connections_length}) at"
-                        f" {rowid}.\nSkipping to prevent allocating too much memory"
+                        f"There are unrealistically many connections ({connections_length})"
+                        f" for passive {rowid} at {group_offset}.\n"
+                        f"Skipping to prevent allocating too much memory"
                     )
+                    offset += 8 * connections_length
                 else:
-                    connections = struct.unpack_from(
-                        "<" + "I" * connections_length, data, offset=offset
-                    )
-                    group.nodes.append(
-                        GraphGroupNode(
-                            parent=group,
-                            passive_skill=rowid,
-                            radius=radius,
-                            position=position,
-                            connections=list(connections),
-                        )
-                    )
+                    connections = []
+                    splines = []
+                    for _ in range(0, connections_length):
+                        connection, curvature = struct.unpack_from("<Ii", data, offset=offset)
+                        connections.append(connection)
+                        splines.append(curvature)
+                        offset += 8
 
-                offset += 4 * connections_length
+                    node = GraphGroupNode(
+                        parent=group,
+                        passive_skill=rowid,
+                        radius=radius,
+                        position=position,
+                        connections=connections,
+                        splines=splines,
+                    )
+                    group.nodes.append(node)
 
             self.groups.append(group)
 
