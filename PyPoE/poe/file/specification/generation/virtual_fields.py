@@ -103,6 +103,7 @@ virtual_fields_mappings = {
                 Alias("HarvestCraftTiersKey", "Tier"),
                 Alias("LifeforceCostType", "LifeforceType"),
                 Alias("SacredBlossomCost", "SacredCost"),
+                Zip("Lifeforce", ("LifeforceTypes", "LifeforceCosts")),
             ],
             "HellscapeLifeScalingPerLevel": [
                 Alias("AreaLevel", "Level"),
@@ -136,6 +137,11 @@ virtual_fields_mappings = {
                 Alias("MercenariesTier", "SecretsTier"),
                 Alias("FaridunTier", "MirageTier"),
                 Alias("DeepwaterTier", "AbyssalTier"),
+            ],
+            "MercenaryBuildExtraStats": [
+                Alias("Value1", "Level24"),
+                Alias("Value2", "Level68"),
+                Alias("Value3", "Level84"),
             ],
             "MicrotransactionObjectEffects": [
                 Alias("Script", "Script1"),
