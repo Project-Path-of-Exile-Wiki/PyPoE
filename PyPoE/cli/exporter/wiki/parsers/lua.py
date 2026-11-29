@@ -2339,6 +2339,9 @@ class MercenariesParser(GenericLuaParser):
                     {
                         "page": "Module:Mercenaries/%s" % key,
                         "condition": None,
+                        "data_pages": [
+                            "Template:Mercenaries/cargo/mercenaries_%s/store_data_1" % key,
+                        ],
                     }
                 ],
                 wiki_message="Mercenaries data exporter",

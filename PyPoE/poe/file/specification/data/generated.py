@@ -23663,6 +23663,23 @@ specification = Specification(
                     key="MercenaryBuildStatsCategories.dat",
                 ),
             ),
+            virtual_fields=(
+                VirtualField(
+                    name="Value1",
+                    fields=("Level24",),
+                    alias=True,
+                ),
+                VirtualField(
+                    name="Value2",
+                    fields=("Level68",),
+                    alias=True,
+                ),
+                VirtualField(
+                    name="Value3",
+                    fields=("Level84",),
+                    alias=True,
+                ),
+            ),
         ),
         "MercenaryBuildStatsCategories.dat": File(
             fields=(

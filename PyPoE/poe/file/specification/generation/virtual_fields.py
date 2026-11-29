@@ -138,6 +138,11 @@ virtual_fields_mappings = {
                 Alias("FaridunTier", "MirageTier"),
                 Alias("DeepwaterTier", "AbyssalTier"),
             ],
+            "MercenaryBuildExtraStats": [
+                Alias("Value1", "Level24"),
+                Alias("Value2", "Level68"),
+                Alias("Value3", "Level84"),
+            ],
             "MicrotransactionObjectEffects": [
                 Alias("Script", "Script1"),
             ],
