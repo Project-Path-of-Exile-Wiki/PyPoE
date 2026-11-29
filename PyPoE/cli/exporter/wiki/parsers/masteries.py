@@ -141,7 +141,7 @@ class MasteryParser(parser.BaseParser):
         return new
 
     def _handle_icon(self, infobox, mastery):
-        file_path = mastery["InactiveIcon"]
+        file_path = mastery["Art"]["InactiveIcon"]
         if not file_path:
             warnings.warn(f"Icon path file not found for {mastery['Id']}: {infobox['Name']}")
             return

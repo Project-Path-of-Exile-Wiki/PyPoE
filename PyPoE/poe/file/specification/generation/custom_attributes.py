@@ -50,7 +50,7 @@ custom_attributes = {
         ),
     },
     "HarvestCraftOptions.dat": {
-        "LifeforceType": CustomizedField(
+        "LifeforceTypes": CustomizedField(
             enum="LIFEFORCE_TYPES",
         ),
         "GameMode": CustomizedField(
