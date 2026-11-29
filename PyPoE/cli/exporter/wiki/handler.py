@@ -346,7 +346,7 @@ class WikiHandler:
                     console(
                         "Page was edited successfully (time: %s)" % response.get("newtimestamp")
                     )
-                    if self.cmdargs.purge_cache == "edited":
+                    if self.cmdargs.purge_cache == "edit":
                         self.pages_to_recache.put(page)
                         self.add_data_pages_to_queue(pdata.get("data_pages"))
                 else:
