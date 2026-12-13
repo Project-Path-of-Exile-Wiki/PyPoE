@@ -341,16 +341,18 @@ class PassiveSkillParser(BasePassiveSkillParser):
             },
         ),
         (
-            "IsMultipleChoiceOption",
-            {
-                "template": "is_multiple_choice_option",
-                "condition": lambda v: v,
-            },
-        ),
-        (
             "IsMultipleChoice",
             {
                 "template": "is_multiple_choice",
+                "condition": lambda v: v,
+            },
+        ),
+        # Used for options of multiple choice nodes
+        # Also used for options of multimodal nodes (those with "variant types") added in 3.30
+        (
+            "IsMultipleChoiceOption",
+            {
+                "template": "is_option",
                 "condition": lambda v: v,
             },
         ),
@@ -543,6 +545,19 @@ class PassiveSkillParser(BasePassiveSkillParser):
                 infobox["is_atlas_passive"] = True
             elif skill_type == constants.PASSIVE_SKILL_TYPES.GENESIS:
                 infobox["is_genesis_passive"] = True
+
+            # Multimodal options
+            # Version 3.30 added multimodal Atlas passive skill nodes
+            if passive["VariantType"]:
+                options = []
+                if "Type" not in self.rr["PassiveSkillVariants.dat64"].index:
+                    self.rr["PassiveSkillVariants.dat64"].build_index("Type")
+                for variant in self.rr["PassiveSkillVariants.dat64"].index["Type"][
+                    passive["VariantType"]
+                ]:
+                    options.append(variant["Variant"]["Id"])
+                if options:
+                    infobox["options"] = ", ".join(options)
 
             # Handle icon
             self._handle_icon(infobox, passive)
