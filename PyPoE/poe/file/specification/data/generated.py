@@ -1284,6 +1284,35 @@ specification = Specification(
             ),
             virtual_fields=(
                 VirtualField(
+                    name="Stat1Value",
+                    fields=(
+                        "Stat1Min",
+                        "Stat1Max",
+                    ),
+                ),
+                VirtualField(
+                    name="Stat2Value",
+                    fields=(
+                        "Stat2Min",
+                        "Stat2Max",
+                    ),
+                ),
+                VirtualField(
+                    name="StatValues",
+                    fields=(
+                        "Stat1Value",
+                        "Stat2Value",
+                    ),
+                ),
+                VirtualField(
+                    name="StatsZip",
+                    fields=(
+                        "StatsKeys",
+                        "StatValues",
+                    ),
+                    zip=True,
+                ),
+                VirtualField(
                     name="Icon_DDSFile",
                     fields=("DDSIcon",),
                     alias=True,
@@ -5479,8 +5508,8 @@ specification = Specification(
                     enum="BETRAYAL_UPGRADE_SLOTS",
                 ),
                 Field(
-                    name="Data0",
-                    type="ref|list|int",
+                    name="Keys0",
+                    type="ref|list|ref|out",
                 ),
                 Field(
                     name="ItemVisualIdentityKey0",
@@ -22952,7 +22981,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Unknown0",
+                    name="AuguryTier",
                     type="int",
                 ),
             ),

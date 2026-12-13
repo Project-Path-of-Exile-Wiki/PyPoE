@@ -59,7 +59,7 @@ from functools import partial
 # Python
 from hashlib import md5
 from math import copysign
-from typing import Callable
+from typing import Callable, Tuple
 
 import PIL
 
@@ -1519,9 +1519,14 @@ class BaseParser:
             for stat_id in result.source_ids:
                 if (
                     stat_id.find("local_display_") == 0
-                    and result.source_values[stat_id][0] == 0
-                    and result.source_values[stat_id][1] == 0
                     and stat_id not in all_found_ids
+                    and (
+                        isinstance(result.source_values[stat_id], int)
+                        and result.source_values[stat_id] == 0
+                        or isinstance(result.source_values[stat_id], Tuple)
+                        and result.source_values[stat_id][0] == 0
+                        and result.source_values[stat_id][1] == 0
+                    )
                 ):
                     if "Id" not in self.rr["ClientStrings.dat64"].index:
                         self.rr["ClientStrings.dat64"].build_index("Id")
