@@ -11,6 +11,19 @@ virtual_fields_mappings = {
                 Alias("Achievements", "NecropolisAchievements"),
             ],
             "AlternatePassiveSkills": [
+                VirtualField(
+                    name="Stat1Value",
+                    fields=("Stat1Min", "Stat1Max"),
+                ),
+                VirtualField(
+                    name="Stat2Value",
+                    fields=("Stat2Min", "Stat2Max"),
+                ),
+                VirtualField(
+                    name="StatValues",
+                    fields=("Stat1Value", "Stat2Value"),
+                ),
+                Zip("StatsZip", ("StatsKeys", "StatValues")),
                 Alias("Icon_DDSFile", "DDSIcon"),
             ],
             "AncestralTrialTribes": [
