@@ -275,7 +275,7 @@ class BasePassiveSkillParser(parser.BaseParser):
             parsed_args.re_id = re.compile(parsed_args.re_id, flags=re.UNICODE)
 
         filters = []
-        if parsed_args.passive_type:
+        if "passive_type" in parsed_args and parsed_args.passive_type:
             filters.append(
                 {
                     "column": "SkillType",
@@ -395,12 +395,10 @@ class PassiveSkillParser(BasePassiveSkillParser):
                 "condition": lambda v: v,
             },
         ),
-        # Used for options of multiple choice nodes
-        # Also used for options of multimodal nodes (those with "variant types") added in 3.30
         (
             "IsMultipleChoiceOption",
             {
-                "template": "is_option",
+                "template": "is_multiple_choice_option",
                 "condition": lambda v: v,
             },
         ),
@@ -592,18 +590,18 @@ class PassiveSkillParser(BasePassiveSkillParser):
             elif skill_type == constants.PASSIVE_SKILL_TYPES.GENESIS:
                 infobox["is_genesis_passive"] = True
 
-            # Multimodal options
-            # Version 3.30 added multimodal Atlas passive skill nodes
+            # Multimodal passive skills
+            # Version 3.30 added Atlas passive skill nodes with variant options that can be changed at any time
             if passive["VariantType"]:
-                options = []
+                variants = []
                 if "Type" not in self.rr["PassiveSkillVariants.dat64"].index:
                     self.rr["PassiveSkillVariants.dat64"].build_index("Type")
                 for variant in self.rr["PassiveSkillVariants.dat64"].index["Type"][
                     passive["VariantType"]
                 ]:
-                    options.append(variant["Variant"]["Id"])
-                if options:
-                    infobox["options"] = ", ".join(options)
+                    variants.append(variant["Variant"]["Id"])
+                if variants:
+                    infobox["variants"] = ", ".join(variants)
 
             # Handle icon
             self._handle_icon(infobox, passive)
@@ -614,9 +612,10 @@ class PassiveSkillParser(BasePassiveSkillParser):
                     continue
                 prefix = mode.get("prefix") or ""
                 keys = {
-                    "id": f"{prefix}stat%s_id",
-                    "value": f"{prefix}stat%s_value",
-                    "text": f"{prefix}stat_text",
+                    "stat_id": f"{prefix}stat%s_id",
+                    "stat_value": f"{prefix}stat%s_value",
+                    "stat_text": f"{prefix}stat_text",
+                    "variant_text": f"{prefix}variant_text",
                 }
                 stat_text = []
 
@@ -650,12 +649,25 @@ class PassiveSkillParser(BasePassiveSkillParser):
                     if stat is None:
                         continue
                     stat_ids.append(stat["Id"])
-                    infobox[keys["id"] % stat_index] = stat["Id"]
+                    infobox[keys["stat_id"] % stat_index] = stat["Id"]
                     values.append(value)
-                    infobox[keys["value"] % stat_index] = value
+                    infobox[keys["stat_value"] % stat_index] = value
                     stat_index += 1
 
                 stat_text.extend(self._get_stats(stat_ids, values, passive=passive))
+
+                # Get the display text for variants of multimodal passive skills
+                if "Variant" not in self.rr["PassiveSkillVariants.dat64"].index:
+                    self.rr["PassiveSkillVariants.dat64"].build_index("Variant")
+                if passive in self.rr["PassiveSkillVariants.dat64"].index["Variant"]:
+                    variant_text = self._get_stats(
+                        stat_ids,
+                        values,
+                        passive=passive,
+                        translation_file=get_translation_file(passive, variant=True),
+                    )
+                    if variant_text:
+                        infobox[keys["variant_text"]] = "<br>".join(variant_text)
 
                 # Some passive skills grant aura-like buffs. Their descriptions
                 # need to be appended to stat text.
@@ -675,8 +687,8 @@ class PassiveSkillParser(BasePassiveSkillParser):
                         values.extend(buff["Buff_StatValues"])
 
                     for stat_id, value in zip(stat_ids, values):
-                        infobox[keys["id"] % stat_index] = stat_id
-                        infobox[keys["value"] % stat_index] = value
+                        infobox[keys["stat_id"] % stat_index] = stat_id
+                        infobox[keys["stat_value"] % stat_index] = value
                         stat_index += 1
 
                     text_temp = self._get_stats(
@@ -702,7 +714,7 @@ class PassiveSkillParser(BasePassiveSkillParser):
                     stat_text.extend(text_temp)
 
                 if stat_text:
-                    infobox[keys["text"]] = "<br>".join(stat_text)
+                    infobox[keys["stat_text"]] = "<br>".join(stat_text)
 
             # Handle connections
             tree_count = 0
@@ -867,18 +879,23 @@ class AlternatePassiveSkillParser(BasePassiveSkillParser):
 # =============================================================================
 
 
-def get_translation_file(passive):
+def get_translation_file(passive, variant=False):
     """
     Determines which translation file should be used based for the passive skill.
 
     Parameters
     ----------
-    passive: the passive skill
+    passive: The passive skill
+    variant: Whether to use multimodal node variant descriptions
     """
     try:
         if passive["SkillType"] == constants.PASSIVE_SKILL_TYPES.ATLAS:
+            if variant:
+                return "atlas_variant_stat_descriptions.csd"
             return "atlas_stat_descriptions.csd"
     except KeyError:
         pass
 
+    if variant:
+        return "passive_skill_variant_stat_descriptions.csd"
     return "passive_skill_stat_descriptions.csd"
