@@ -67,10 +67,7 @@ __all__ = []
 
 
 class WikiCondition(parser.WikiCondition):
-    COPY_KEYS = ()
-
     NAME = "Passive skill"
-    ADD_INCLUDE = False
     INDENT = 30
 
 
@@ -81,39 +78,76 @@ def normalize(id):
 
 
 class PassiveSkillCommandHandler(ExporterHandler):
-    def __init__(self, sub_parser, *args, **kwargs):
-        super().__init__(self, sub_parser, *args, **kwargs)
-        self.parser = sub_parser.add_parser(
-            "passive",
-            help="Passive skill exporter",
-        )
+    def __init__(self, sub_parser):
+        self.parser = sub_parser.add_parser("passive", help="Export passive skills data")
         self.parser.set_defaults(func=lambda args: self.parser.print_help())
-        passive_sub = self.parser.add_subparsers()
+        core_sub = self.parser.add_subparsers()
 
         # Passives
-        parser = passive_sub.add_parser("passive", help="Export passive skills")
-        parser.set_defaults(func=lambda args: parser.print_help())
-        sub = parser.add_subparsers()
-        self.add_default_subparser_filters(sub, cls=PassiveSkillParser)
+        passive_parser = core_sub.add_parser("passive", help="Regular passive skills")
+        passive_parser.set_defaults(func=lambda args: passive_parser.print_help())
+        passive_sub = passive_parser.add_subparsers()
+        self.add_default_subparser_filters(
+            sub_parser=passive_sub, cls=PassiveSkillParser, mode="passive"
+        )
+
+        passive_filter_parser = passive_sub.add_parser(
+            "filter", help="Extract passive skills using filters"
+        )
+        self.add_default_parsers(
+            parser=passive_filter_parser,
+            cls=PassiveSkillParser,
+            func=PassiveSkillParser.by_filter,
+            mode="passive",
+        )
+        self.add_filter_parsers(passive_filter_parser, mode="passive")
 
         # Alternate Passives
-        parser = passive_sub.add_parser("alternate", help="Export alternate passive skills")
-        parser.set_defaults(func=lambda args: parser.print_help())
-        sub = parser.add_subparsers()
-        self.add_default_subparser_filters(sub, cls=AlternatePassiveSkillParser)
+        alternate_parser = core_sub.add_parser("alternate", help="Alternate passive skills")
+        alternate_parser.set_defaults(func=lambda args: alternate_parser.print_help())
+        alternate_sub = alternate_parser.add_subparsers()
+        self.add_default_subparser_filters(
+            sub_parser=alternate_sub, cls=AlternatePassiveSkillParser, mode="alternate"
+        )
 
-    def add_default_parsers(self, *args, **kwargs):
+        alternate_filter_parser = alternate_sub.add_parser(
+            "filter", help="Extract passive skills using filters"
+        )
+        self.add_default_parsers(
+            parser=alternate_filter_parser,
+            cls=AlternatePassiveSkillParser,
+            func=AlternatePassiveSkillParser.by_filter,
+            mode="alternate",
+        )
+        self.add_filter_parsers(alternate_filter_parser, mode="alternate")
+
+    def add_default_parsers(self, *args, mode=None, **kwargs):
         super().add_default_parsers(*args, **kwargs)
-        self.add_format_argument(kwargs["parser"])
-        self.add_image_arguments(kwargs["parser"])
-        kwargs["parser"].add_argument(
+        parser = kwargs["parser"]
+        self.add_format_argument(parser)
+        self.add_image_arguments(parser)
+
+    def add_filter_parsers(self, parser, mode=None):
+        parser.add_argument(
+            "-ft-n",
+            "--filter-name",
+            help="Filter by passive skill name using a regular expression",
+            dest="re_name",
+        )
+        parser.add_argument(
             "-ft-id",
             "--filter-id",
-            "--filter-metadata-id",
-            help="Regular expression on the id",
-            type=str,
+            help="Filter by passive skill ID using a regular expression",
             dest="re_id",
         )
+
+        if mode == "passive":
+            parser.add_argument(
+                "--passive-type",
+                dest="passive_type",
+                help="Filter by passive skill type",
+                choices=[k.name for k in constants.PASSIVE_SKILL_TYPES],
+            )
 
 
 class BasePassiveSkillParser(parser.BaseParser):
@@ -125,22 +159,6 @@ class BasePassiveSkillParser(parser.BaseParser):
         parser.BaseParser._column_index_filter,
         error_msg="Several passives have not been found:\n%s",
     )
-
-    def _apply_filter(self, parsed_args, passives):
-        if parsed_args.re_id:
-            parsed_args.re_id = re.compile(parsed_args.re_id, flags=re.UNICODE)
-        else:
-            return passives
-
-        new = []
-
-        for passive in passives:
-            if parsed_args.re_id and not parsed_args.re_id.match(passive["Id"]):
-                continue
-
-            new.append(passive)
-
-        return new
 
     def _build_psg(self, psg_filename):
         psg = PSGFile()
@@ -229,13 +247,13 @@ class BasePassiveSkillParser(parser.BaseParser):
         return finalout
 
     def by_rowid(self, parsed_args):
-        return self.export(
+        return self._export(
             parsed_args,
             self.rr[self._PASSIVES_FILE_NAME][parsed_args.start : parsed_args.end],
         )
 
     def by_id(self, parsed_args):
-        return self.export(
+        return self._export(
             parsed_args,
             self._passive_column_index_filter(
                 dat_file_name=self._PASSIVES_FILE_NAME, column_id="Id", arg_list=parsed_args.id
@@ -243,12 +261,42 @@ class BasePassiveSkillParser(parser.BaseParser):
         )
 
     def by_name(self, parsed_args):
-        return self.export(
+        return self._export(
             parsed_args,
             self._passive_column_index_filter(
                 dat_file_name=self._PASSIVES_FILE_NAME, column_id="Name", arg_list=parsed_args.name
             ),
         )
+
+    def by_filter(self, parsed_args):
+        if parsed_args.re_name:
+            parsed_args.re_name = re.compile(parsed_args.re_name, flags=re.UNICODE)
+        if parsed_args.re_id:
+            parsed_args.re_id = re.compile(parsed_args.re_id, flags=re.UNICODE)
+
+        filters = []
+        if parsed_args.passive_type:
+            filters.append(
+                {
+                    "column": "SkillType",
+                    "comp": getattr(constants.PASSIVE_SKILL_TYPES, parsed_args.passive_type),
+                    "func": lambda m, c: m == c,
+                }
+            )
+
+        passives = []
+        for passive in self.rr[self._PASSIVES_FILE_NAME]:
+            if parsed_args.re_name and not parsed_args.re_name.match(passive["Name"]):
+                continue
+            if parsed_args.re_id and not parsed_args.re_id.match(passive["Id"]):
+                continue
+            for f in filters:
+                if not f["func"](passive[f["column"]], f["comp"]):
+                    break
+            else:
+                passives.append(passive)
+
+        return self._export(parsed_args, passives)
 
 
 class PassiveSkillParser(BasePassiveSkillParser):
@@ -493,10 +541,8 @@ class PassiveSkillParser(BasePassiveSkillParser):
         },
     )
 
-    def export(self, parsed_args, passives):
+    def _export(self, parsed_args, passives):
         r = ExporterResult()
-
-        passives = self._apply_filter(parsed_args, passives)
 
         console("Removing disabled passives...")
         passives = [
@@ -748,10 +794,8 @@ class AlternatePassiveSkillParser(BasePassiveSkillParser):
         ),
     )
 
-    def export(self, parsed_args, passives):
+    def _export(self, parsed_args, passives):
         r = ExporterResult()
-
-        passives = self._apply_filter(parsed_args, passives)
 
         if not passives:
             console(
