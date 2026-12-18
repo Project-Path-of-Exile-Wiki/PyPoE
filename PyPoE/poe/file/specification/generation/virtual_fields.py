@@ -304,9 +304,62 @@ virtual_fields_mappings = {
             "PantheonPanelLayout": [
                 Alias("QuestFlag", "QuestFlag1"),
             ],
+            "Mods": [
+                # PoE2 1.0 mods have up to 8 stats (see poe2constants.MOD_MAX_STATS)
+                # and the schema names their keys Stat7/Stat8, not StatsKey7/StatsKey8
+                Alias("StatsKey7", "Stat7"),
+                Alias("StatsKey8", "Stat8"),
+                VirtualField(
+                    name="Stat7Zip",
+                    fields=("StatsKey7", "Stat7Min", "Stat7Max"),
+                ),
+                VirtualField(
+                    name="Stat8Zip",
+                    fields=("StatsKey8", "Stat8Min", "Stat8Max"),
+                ),
+                VirtualField(
+                    name="StatsKeys",
+                    fields=(
+                        "StatsKey1",
+                        "StatsKey2",
+                        "StatsKey3",
+                        "StatsKey4",
+                        "StatsKey5",
+                        "StatsKey6",
+                        "StatsKey7",
+                        "StatsKey8",
+                    ),
+                ),
+                VirtualField(
+                    name="Stats",
+                    fields=(
+                        "Stat1Zip",
+                        "Stat2Zip",
+                        "Stat3Zip",
+                        "Stat4Zip",
+                        "Stat5Zip",
+                        "Stat6Zip",
+                        "Stat7Zip",
+                        "Stat8Zip",
+                    ),
+                ),
+            ],
             "PassiveSkills": [
                 Alias("AtlasnodeGroup", "AtlasNodeGroup"),
                 Alias("KeystoneId", "AudioEvent"),
+                # PoE2 1.0 names these Stat6Value/Stat7Value (were StatValue6/StatValue7)
+                VirtualField(
+                    name="StatValues",
+                    fields=(
+                        "Stat1Value",
+                        "Stat2Value",
+                        "Stat3Value",
+                        "Stat4Value",
+                        "Stat5Value",
+                        "Stat6Value",
+                        "Stat7Value",
+                    ),
+                ),
             ],
             "ShapeShiftFormClones": [
                 Alias("Metadata", "AfterImageEffect"),

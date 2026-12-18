@@ -293,7 +293,8 @@ class PassiveSkillParser(BasePassiveSkillParser):
         _PASSIVES_FILE_NAME,
     ]
 
-    _MAX_STAT_ID = 5
+    # PoE2 1.0 passives have Stat1Value..Stat7Value
+    _MAX_STAT_ID = 7
 
     _COPY_KEYS = (
         (
@@ -318,14 +319,7 @@ class PassiveSkillParser(BasePassiveSkillParser):
                 "format": lambda v: v.replace("\n", "<br>").replace("\r", ""),
             },
         ),
-        (
-            "ReminderStrings",
-            {
-                "template": "reminder_text",
-                "condition": lambda v: v,
-                "format": lambda v: "<br>".join([x["Text"] for x in v]),
-            },
-        ),
+        # PoE2 1.0 removed PassiveSkills.ReminderStrings, so reminder_text is not exported
         (
             "AtlasSubTree",
             {
