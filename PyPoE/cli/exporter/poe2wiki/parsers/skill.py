@@ -321,12 +321,15 @@ class SkillParserShared(parser.BaseParser):
         ),
     )
 
+    # PoE2's GemEffects has one GrantedEffect plus a list of
+    # AdditionalGrantedEffects. The PoE1 columns GrantedEffect2 and the
+    # *Hardmode variants do not exist there, and building an index on them
+    # raised KeyError in every skill export.
     _GEM_EFFECT_COLUMNS = [
         "GrantedEffect",
-        "GrantedEffect2",
-        "GrantedEffectHardmode",
-        "GrantedEffect2Hardmode",
+        "AdditionalGrantedEffects",
     ]
+    _GEM_EFFECT_LIST_COLUMNS = {"AdditionalGrantedEffects"}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -900,7 +903,9 @@ class SkillParserShared(parser.BaseParser):
             prefix += "_"
 
             # Level and attribute requirements
-            if not gra_eff["IsSupport"]:
+            # Only skill gems have level and attribute requirements; monster
+            # and item skills have no SkillGems row.
+            if not gra_eff["IsSupport"] and skill_gem:
                 if "ItemExperienceType" not in self.rr["ItemExperiencePerLevel.dat64"].index:
                     self.rr["ItemExperiencePerLevel.dat64"].build_index("ItemExperienceType")
 
@@ -999,11 +1004,7 @@ class SkillParser(SkillParserShared):
         return self.export(
             parsed_args,
             self._effects_from_gems(
-                self._column_index_filter(
-                    dat_file_name="GemEffects.dat64",
-                    column_id="Id",
-                    arg_list=parsed_args.name,
-                )
+                self._gem_effects_by_name(parsed_args.name)
                 if parsed_args.name
                 else self.rr["GemEffects.dat64"]
             ),
@@ -1018,15 +1019,48 @@ class SkillParser(SkillParserShared):
                     gra_eff[effect["Id"]] = effect
         return gra_eff.values()
 
+    def _gem_effects_by_name(self, names):
+        """
+        Find GemEffects rows for the names given on the command line.
+
+        The help text promises the in-game name, but GemEffects.Id is an
+        internal id, so match the Id, the GemEffects Name, or the name of a
+        skill gem item (SkillGems -> BaseItemType -> Name) and use that
+        gem's GemEffects.
+        """
+        found = OrderedDict()
+        missing = []
+        for name in names:
+            rows = [gem for gem in self.rr["GemEffects.dat64"] if name in (gem["Id"], gem["Name"])]
+            if not rows:
+                for skill_gem in self.rr["SkillGems.dat64"]:
+                    base_item = skill_gem["BaseItemType"]
+                    if base_item and base_item["Name"] == name:
+                        rows.extend(skill_gem["GemEffects"] or [])
+            if rows:
+                for gem in rows:
+                    found[gem.rowid] = gem
+            else:
+                missing.append(name)
+        if missing:
+            console(
+                "Several arguments have not been found:\n%s" % "\n".join(missing),
+                msg=Msg.warning,
+            )
+        return list(found.values())
+
     def _effects_from_gems(self, gem_effects):
         gra_eff = OrderedDict()
-        self._SKILL_COLUMN_MAP
         for gem in gem_effects:
             for key in self._GEM_EFFECT_COLUMNS:
-                effect = gem[key]
-                if effect:
-                    gra_eff[effect["Id"]] = effect
-        return gra_eff.values()
+                value = gem[key]
+                if not value:
+                    continue
+                effects = value if key in self._GEM_EFFECT_LIST_COLUMNS else [value]
+                for effect in effects:
+                    if effect:
+                        gra_eff[effect["Id"]] = effect
+        return list(gra_eff.values())
 
     def export(self, parsed_args, skills):
         self._image_init(parsed_args=parsed_args)
@@ -1070,7 +1104,11 @@ class SkillParser(SkillParserShared):
 
             try:
                 self._skill(
-                    gra_eff=skill, infobox=data, parsed_args=parsed_args, max_level=max_level
+                    gra_eff=skill,
+                    infobox=data,
+                    parsed_args=parsed_args,
+                    max_level=max_level,
+                    skill_gem=skill_gem,
                 )
             except Exception:
                 console(

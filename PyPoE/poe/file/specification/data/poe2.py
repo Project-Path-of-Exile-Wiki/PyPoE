@@ -42,6 +42,33 @@ __all__ = [
 specification = Specification(
     2,
     {
+        "AbyssAtlasPatterns.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="ContentType",
+                    type="ref|out",
+                    key="EndgameMapContent.dat",
+                ),
+                Field(
+                    name="Mods",
+                    type="ref|list|ref|out",
+                    key="Mods.dat",
+                ),
+                Field(
+                    name="Animation",
+                    type="ref|out",
+                    key="MiscAnimated.dat",
+                ),
+            ),
+        ),
         "AbyssBenchTicketTypes.dat": File(
             fields=(
                 Field(
@@ -358,6 +385,20 @@ specification = Specification(
                 ),
             ),
         ),
+        "AchievementOmenTypes.dat": File(
+            fields=(
+                Field(
+                    name="BaseItemType",
+                    type="ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+                Field(
+                    name="Achievement",
+                    type="ref|out",
+                    key="AchievementItems.dat",
+                ),
+            ),
+        ),
         "AchievementSetRewards.dat": File(
             fields=(
                 Field(
@@ -409,6 +450,22 @@ specification = Specification(
                 ),
                 Field(
                     name="Title",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Art",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown0",
                     type="ref|string",
                 ),
             ),
@@ -488,6 +545,18 @@ specification = Specification(
                 ),
                 Field(
                     name="Unknown3",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown6",
                     type="ref|string",
                 ),
             ),
@@ -853,6 +922,22 @@ specification = Specification(
                     name="Unknown1",
                     type="ref|string",
                 ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Flag7",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag8",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
             ),
             virtual_fields=(
                 VirtualField(
@@ -937,6 +1022,30 @@ specification = Specification(
                     type="ref|out",
                     key="WorldAreas.dat",
                 ),
+                Field(
+                    name="Unknown4",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="int",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown7",
+                    type="uint",
+                ),
+                Field(
+                    name="Flag2",
+                    type="bool",
+                ),
             ),
         ),
         "AddBuffToTargetVarieties.dat": File(
@@ -982,6 +1091,10 @@ specification = Specification(
                 ),
                 Field(
                     name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag1",
                     type="bool",
                 ),
             ),
@@ -1240,6 +1353,142 @@ specification = Specification(
                 ),
             ),
         ),
+        "Affinities.dat": File(
+            fields=(
+                Field(
+                    name="AffinityTier",
+                    type="ref|out",
+                    key="AffinityTiers.dat",
+                ),
+                Field(
+                    name="Key",
+                    type="int",
+                ),
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="AffinityType",
+                    type="ref|out",
+                    key="AffinityTypes.dat",
+                ),
+                Field(
+                    name="Stat1",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Stat2",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Stat3",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Stat4",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Stat5",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Stat6",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Stat7",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Value1",
+                    type="int",
+                ),
+                Field(
+                    name="Value2",
+                    type="int",
+                ),
+                Field(
+                    name="Value3",
+                    type="int",
+                ),
+                Field(
+                    name="Value4",
+                    type="int",
+                ),
+                Field(
+                    name="Value5",
+                    type="int",
+                ),
+                Field(
+                    name="Value6",
+                    type="int",
+                ),
+                Field(
+                    name="Value7",
+                    type="int",
+                ),
+            ),
+        ),
+        "AffinityStats.dat": File(
+            fields=(
+                Field(
+                    name="Stat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="AffinityTier",
+                    type="ref|out",
+                    key="AffinityTiers.dat",
+                ),
+            ),
+        ),
+        "AffinityTiers.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="BonusCount",
+                    type="int",
+                ),
+                Field(
+                    name="AffinityCount",
+                    type="int",
+                ),
+            ),
+        ),
+        "AffinityTypes.dat": File(
+            fields=(
+                Field(
+                    name="Tag",
+                    type="ref|out",
+                    key="Tags.dat",
+                ),
+                Field(
+                    name="ItemCountStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="TrackingStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+            ),
+        ),
         "AfflictionBalancePerLevel.dat": File(
             fields=(
                 Field(
@@ -1415,10 +1664,12 @@ specification = Specification(
                 Field(
                     name="Key0",
                     type="ref|out",
+                    key="EndgameMapAtlas.dat",
                 ),
                 Field(
                     name="Keys0",
                     type="ref|list|ref|out",
+                    key="EndgameMapAtlas.dat",
                 ),
                 Field(
                     name="Data0",
@@ -1431,6 +1682,7 @@ specification = Specification(
                 Field(
                     name="Key1",
                     type="ref|out",
+                    key="EndgameMapAtlas.dat",
                 ),
                 Field(
                     name="Unknown0",
@@ -1439,6 +1691,7 @@ specification = Specification(
                 Field(
                     name="Keys1",
                     type="ref|list|ref|out",
+                    key="EndgameMapAtlas.dat",
                 ),
             ),
         ),
@@ -1492,6 +1745,12 @@ specification = Specification(
                 ),
                 Field(
                     name="Icon",
+                    type="ref|string",
+                    file_path=True,
+                    file_ext=".dds",
+                ),
+                Field(
+                    name="Icon2",
                     type="ref|string",
                     file_path=True,
                     file_ext=".dds",
@@ -1903,8 +2162,9 @@ specification = Specification(
                     unique=True,
                 ),
                 Field(
-                    name="Unknown0",
+                    name="MaxDistance",
                     type="int",
+                    description="Maximum targeting distance used when no actor-specific override applies",
                 ),
                 Field(
                     name="ClientStrings",
@@ -1912,19 +2172,7 @@ specification = Specification(
                     key="ClientStrings.dat",
                 ),
                 Field(
-                    name="Unknown1",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown2",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown3",
-                    type="int",
-                ),
-                Field(
-                    name="Data0",
+                    name="TargetingFlags",
                     type="ref|list|int",
                 ),
             ),
@@ -1943,7 +2191,7 @@ specification = Specification(
                     key="PassiveSkillTreeUIArt.dat",
                 ),
                 Field(
-                    name="MasteryArt",
+                    name="KeystoneFrameArt",
                     type="ref|out",
                     key="PassiveSkillTreeMasteryArt.dat",
                 ),
@@ -1997,6 +2245,27 @@ specification = Specification(
                     name="PassiveSkill",
                     type="ref|out",
                     key="PassiveSkills.dat",
+                ),
+            ),
+        ),
+        "AlternateTreeVersionKeystones.dat": File(
+            fields=(
+                Field(
+                    name="Version",
+                    type="ref|out",
+                    key="AlternateTreeVersions.dat",
+                ),
+                Field(
+                    name="StatValue",
+                    type="int",
+                ),
+                Field(
+                    name="Conqueror",
+                    type="ref|string",
+                ),
+                Field(
+                    name="InternalVersion",
+                    type="int",
                 ),
             ),
         ),
@@ -2452,9 +2721,9 @@ specification = Specification(
                     key="AchievementItems.dat",
                 ),
                 Field(
-                    name="MinimapIcon",
+                    name="NPCSitting",
                     type="ref|out",
-                    key="MinimapIcons.dat",
+                    key="NPCs.dat",
                 ),
                 Field(
                     name="AchievementRuthless",
@@ -2588,6 +2857,31 @@ specification = Specification(
                 ),
             ),
         ),
+        "AnimatedGuardianInventories.dat": File(
+            fields=(
+                Field(
+                    name="Inventory",
+                    type="ref|out",
+                    key="Inventories.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Data1",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+            ),
+        ),
         "AnimatedObjectFlags.dat": File(
             fields=(
                 Field(
@@ -2683,6 +2977,11 @@ specification = Specification(
                 Field(
                     name="Data1",
                     type="ref|list|ref|generic",
+                    key="Animation.dat",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|generic",
                     key="Animation.dat",
                 ),
             ),
@@ -2935,6 +3234,10 @@ specification = Specification(
                     name="Flag2",
                     type="bool",
                 ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
             ),
         ),
         "ArchnemesisModsFromChestMods.dat": File(
@@ -3025,6 +3328,10 @@ specification = Specification(
                     name="Key0",
                     type="ref|out",
                     key="Stats.dat",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
                 ),
             ),
         ),
@@ -3325,6 +3632,40 @@ specification = Specification(
                     name="Override",
                     type="ref|out",
                     key="PassiveSkills.dat",
+                ),
+            ),
+        ),
+        "AssassinCoinQuests.dat": File(
+            fields=(
+                Field(
+                    name="MonsterVariety",
+                    type="ref|out",
+                    key="MonsterVarieties.dat",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key2",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="QuestFlag",
+                    type="ref|out",
+                    key="QuestFlags.dat",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
                 ),
             ),
         ),
@@ -3665,30 +4006,31 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Stats",
-                    type="ref|list|ref|out",
-                    key="Stats.dat",
-                ),
-                Field(
-                    name="StatValues",
-                    type="ref|list|int",
-                ),
-                Field(
                     name="Astrolabe",
                     type="ref|out",
                     key="BaseItemTypes.dat",
                 ),
                 Field(
+                    name="Key0",
+                    type="ref|out",
+                    key="NPCTextAudio.dat",
+                ),
+                Field(
+                    name="ThreadType",
+                    type="ref|out",
+                    key="AtlasThreadTypes.dat",
+                ),
+                Field(
                     name="Unknown0",
-                    type="int",
+                    type="ref|string",
                 ),
                 Field(
                     name="Unknown1",
-                    type="int",
+                    type="ref|string",
                 ),
                 Field(
-                    name="Key0",
-                    type="ref|out",
+                    name="Unknown2",
+                    type="ref|string",
                 ),
             ),
         ),
@@ -3851,23 +4193,20 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
+                    name="MapNodeHeader",
+                    type="ref|out",
+                    key="MapNodeHeader.dat",
+                ),
+                Field(
+                    name="Flag5",
+                    type="bool",
+                ),
+                Field(
                     name="Unknown6",
                     type="int",
                 ),
                 Field(
-                    name="Unknown7",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown8",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown9",
-                    type="int",
-                ),
-                Field(
-                    name="Flag5",
+                    name="Flag6",
                     type="bool",
                 ),
             ),
@@ -3962,6 +4301,14 @@ specification = Specification(
                     type="ref|out",
                     key="MapNodeHeader.dat",
                 ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Flag2",
+                    type="bool",
+                ),
             ),
         ),
         "AtlasPassiveGrantedSkillsFromSubTreePoints.dat": File(
@@ -4046,6 +4393,10 @@ specification = Specification(
                 ),
                 Field(
                     name="Description",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown3",
                     type="ref|string",
                 ),
             ),
@@ -4309,6 +4660,146 @@ specification = Specification(
                 ),
             ),
         ),
+        "AtlasThreadDynamicInventorySlots.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="ThreadType",
+                    type="ref|out",
+                    key="AtlasThreadTypes.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="BaseItemTypes",
+                    type="ref|list|ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+            ),
+        ),
+        "AtlasThreadTiers.dat": File(
+            fields=(
+                Field(
+                    name="ThreadType",
+                    type="ref|out",
+                    key="AtlasThreadTypes.dat",
+                ),
+                Field(
+                    name="Tier",
+                    type="int",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="Data1",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="Data2",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="Data3",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+            ),
+        ),
+        "AtlasThreadTypes.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Stats",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="StatValues",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="BaseItemType",
+                    type="ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Key2",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Key3",
+                    type="ref|out",
+                    key="Tags.dat",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "AtlasThreadsLayout.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+            ),
+        ),
         "AtlasTowerInventoryLayout.dat": File(
             fields=(
                 Field(
@@ -4519,6 +5010,271 @@ specification = Specification(
                     name="Id",
                     type="ref|string",
                 ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+            ),
+        ),
+        "AuguryCardDialogue.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                    key="NPCTextAudio.dat",
+                ),
+                Field(
+                    name="Keys1",
+                    type="ref|list|ref|out",
+                    key="NPCTextAudio.dat",
+                ),
+                Field(
+                    name="Keys2",
+                    type="ref|list|ref|out",
+                    key="NPCTextAudio.dat",
+                ),
+            ),
+        ),
+        "AuguryCardTierInfo.dat": File(
+            fields=(
+                Field(
+                    name="Tier",
+                    type="int",
+                ),
+                Field(
+                    name="Icon",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Frame",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "AuguryCardTiers.dat": File(
+            fields=(
+                Field(
+                    name="Card",
+                    type="ref|out",
+                    key="AuguryCards.dat",
+                ),
+                Field(
+                    name="Tier",
+                    type="int",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Mod",
+                    type="ref|out",
+                    key="Mods.dat",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Body",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "AuguryCards.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Art",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                    key="NPCTextAudio.dat",
+                ),
+                Field(
+                    name="Key2",
+                    type="ref|out",
+                    key="NPCTextAudio.dat",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+            ),
+        ),
+        "AuguryFactions.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Icon",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                    key="MiscAnimated.dat",
+                ),
+            ),
+        ),
+        "AuguryLifeScalingPerLevel.dat": File(
+            fields=(
+                Field(
+                    name="Level",
+                    type="int",
+                ),
+                Field(
+                    name="Scaling",
+                    type="int",
+                ),
+            ),
+        ),
+        "AuguryPinnacleCards.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Body1",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Art",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Key2",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Body2",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "AuguryRewardOutcomes.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Tier",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|string",
+                ),
+                Field(
+                    name="MinLevel",
+                    type="int",
+                ),
+                Field(
+                    name="MaxLevel",
+                    type="int",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                ),
+                Field(
+                    name="Icon",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Data1",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Achievements",
+                    type="ref|list|ref|out",
+                    key="AchievementItems.dat",
+                ),
             ),
         ),
         "AwardDisplay.dat": File(
@@ -4577,6 +5333,10 @@ specification = Specification(
                     name="SoundEffect",
                     type="ref|out",
                     key="SoundEffects.dat",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="float",
                 ),
             ),
         ),
@@ -4675,6 +5435,31 @@ specification = Specification(
                 Field(
                     name="Text",
                     type="ref|string",
+                ),
+                Field(
+                    name="BuffTemplate",
+                    type="ref|out",
+                    key="BuffTemplates.dat",
+                ),
+                Field(
+                    name="WispAnimations",
+                    type="ref|list|ref|out",
+                    key="MiscAnimated.dat",
+                ),
+                Field(
+                    name="ReleaseAnimation",
+                    type="ref|out",
+                    key="MiscAnimated.dat",
+                ),
+                Field(
+                    name="WeatherAnimation",
+                    type="ref|out",
+                    key="MiscAnimated.dat",
+                ),
+                Field(
+                    name="DustAnimation",
+                    type="ref|out",
+                    key="Mods.dat",
                 ),
             ),
         ),
@@ -4921,8 +5706,9 @@ specification = Specification(
                     key="SoundEffects.dat",
                 ),
                 Field(
-                    name="Key0",
+                    name="ItemStance",
                     type="ref|out",
+                    key="ItemStances.dat",
                 ),
                 Field(
                     name="Flag1",
@@ -4943,7 +5729,7 @@ specification = Specification(
                     key="ShopTag.dat",
                 ),
                 Field(
-                    name="Key1",
+                    name="Key0",
                     type="ref|out",
                 ),
                 Field(
@@ -4961,6 +5747,14 @@ specification = Specification(
                 Field(
                     name="Data2",
                     type="ref|list|byte",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Flag2",
+                    type="bool",
                 ),
             ),
             virtual_fields=(
@@ -5092,20 +5886,9 @@ specification = Specification(
                     key="ItemFrameType.dat",
                 ),
                 Field(
-                    name="Unknown6",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown7",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown8",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown9",
-                    type="int",
+                    name="Track",
+                    type="ref|out",
+                    key="BattlePassTracks.dat",
                 ),
                 Field(
                     name="BaseItemTypeReward",
@@ -5113,7 +5896,7 @@ specification = Specification(
                     key="BaseItemTypes.dat",
                 ),
                 Field(
-                    name="Unknown10",
+                    name="Unknown6",
                     type="int",
                 ),
             ),
@@ -5519,7 +6302,6 @@ specification = Specification(
                     name="GameMode",
                     type="int",
                     enum="GAME_MODES",
-                    description="0: All, 1: Normal, 2: Ruthless",
                 ),
                 Field(
                     name="FlaskMod",
@@ -5942,8 +6724,8 @@ specification = Specification(
                     enum="BETRAYAL_UPGRADE_SLOTS",
                 ),
                 Field(
-                    name="Data0",
-                    type="ref|list|int",
+                    name="Keys0",
+                    type="ref|list|ref|out",
                 ),
                 Field(
                     name="ItemVisualIdentityKey0",
@@ -5956,9 +6738,9 @@ specification = Specification(
                     key="ItemVisualIdentity.dat",
                 ),
                 Field(
-                    name="GrantedEffectsKey",
+                    name="ItemVisualIdentityKey2",
                     type="ref|out",
-                    key="GrantedEffects.dat",
+                    key="ItemVisualIdentity.dat",
                 ),
                 Field(
                     name="Unknown0",
@@ -5994,6 +6776,22 @@ specification = Specification(
                     name="Boss",
                     type="ref|out",
                     key="MonsterVarieties.dat",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key2",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
                 ),
             ),
         ),
@@ -6072,6 +6870,25 @@ specification = Specification(
                     name="ChestsKey",
                     type="ref|out",
                     key="Chests.dat",
+                ),
+            ),
+        ),
+        "BlightCoreNotablePassives.dat": File(
+            fields=(
+                Field(
+                    name="Passive",
+                    type="ref|out",
+                    key="PassiveSkills.dat",
+                ),
+                Field(
+                    name="Stat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="JewelStat",
+                    type="ref|out",
+                    key="Stats.dat",
                 ),
             ),
         ),
@@ -6189,6 +7006,10 @@ specification = Specification(
                 ),
                 Field(
                     name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag1",
                     type="bool",
                 ),
             ),
@@ -6584,9 +7405,9 @@ specification = Specification(
                     unique=True,
                 ),
                 Field(
-                    name="GroundEffect",
+                    name="Gibs",
                     type="ref|list|ref|out",
-                    key="GroundEffects.dat",
+                    key="MiscAnimated.dat",
                 ),
                 Field(
                     name="Visual",
@@ -6616,8 +7437,9 @@ specification = Specification(
                     key="MiscEffectPacks.dat",
                 ),
                 Field(
-                    name="Data0",
-                    type="ref|list|ref|string",
+                    name="CorpseStain",
+                    type="ref|list|ref|out",
+                    key="MiscEffectPacks.dat",
                 ),
                 Field(
                     name="CorpseExplodeEffect",
@@ -7206,6 +8028,11 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
+                    name="Reward",
+                    type="ref|out",
+                    key="BrequelFruitRewardTypes.dat",
+                ),
+                Field(
                     name="GraftbloodStorage",
                     type="int",
                 ),
@@ -7263,6 +8090,10 @@ specification = Specification(
                     type="ref|out",
                     key="ClientStrings2.dat",
                 ),
+                Field(
+                    name="MaxPoints",
+                    type="int",
+                ),
             ),
         ),
         "BrequelTreePassiveUnlocks.dat": File(
@@ -7294,7 +8125,40 @@ specification = Specification(
                 Field(
                     name="BrequelSubTree",
                     type="ref|out",
-                    key="BrequelPassiveSubTrees.dat",
+                    key="BrequelFruitRewardTypes.dat",
+                ),
+            ),
+        ),
+        "BuffCustomConsumptions.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Stat1",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Stat2",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Stat3",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Stat4",
+                    type="ref|out",
+                    key="Stats.dat",
                 ),
             ),
         ),
@@ -7435,8 +8299,9 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Data0",
-                    type="ref|list|int",
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                    key="AchievementItems.dat",
                 ),
                 Field(
                     name="Flag11",
@@ -7497,7 +8362,7 @@ specification = Specification(
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Data1",
+                    name="Data0",
                     type="ref|list|int",
                 ),
                 Field(
@@ -7505,12 +8370,12 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Keys0",
+                    name="Keys1",
                     type="ref|list|ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Data2",
+                    name="Data1",
                     type="ref|list|int",
                 ),
                 Field(
@@ -7533,6 +8398,10 @@ specification = Specification(
                 Field(
                     name="Flag20",
                     type="bool",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
                 ),
             ),
             virtual_fields=(
@@ -7634,6 +8503,11 @@ specification = Specification(
                 Field(
                     name="Flag2",
                     type="bool",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                    key="Stats.dat",
                 ),
             ),
             virtual_fields=(
@@ -7770,15 +8644,11 @@ specification = Specification(
                     type="float",
                 ),
                 Field(
-                    name="Flag2",
-                    type="bool",
-                ),
-                Field(
                     name="Unknown9",
                     type="float",
                 ),
                 Field(
-                    name="Flag3",
+                    name="Flag2",
                     type="bool",
                 ),
                 Field(
@@ -7786,12 +8656,12 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Flag4",
-                    type="bool",
-                ),
-                Field(
                     name="Data0",
                     type="ref|list|ref|string",
+                ),
+                Field(
+                    name="Unknown11",
+                    type="int",
                 ),
             ),
         ),
@@ -7854,13 +8724,14 @@ specification = Specification(
                     key="BuffVisuals.dat",
                 ),
                 Field(
+                    name="ShapeShiftForm",
+                    type="ref|out",
+                    key="ShapeShiftForms.dat",
+                ),
+                Field(
                     name="ShapeShiftVisualIdentity",
                     type="ref|out",
                     key="ShapeShiftVisualIdentity.dat",
-                ),
-                Field(
-                    name="Key0",
-                    type="ref|out",
                 ),
                 Field(
                     name="EPKFiles",
@@ -8015,6 +8886,10 @@ specification = Specification(
                 Field(
                     name="Key0",
                     type="ref|out",
+                ),
+                Field(
+                    name="Flag6",
+                    type="bool",
                 ),
             ),
         ),
@@ -8268,6 +9143,24 @@ specification = Specification(
                     type="ref|list|ref|out",
                     key="CharacterTextAudio.dat",
                 ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                    key="QuestFlags.dat",
+                ),
+                Field(
+                    name="Flag3",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown7",
+                    type="ref|generic",
+                    key="CharacterAudioEvents.dat",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|ref|string",
+                ),
             ),
         ),
         "CharacterCreationButton.dat": File(
@@ -8392,10 +9285,6 @@ specification = Specification(
                     type="ref|list|ref|out",
                     key="SkillGems.dat",
                 ),
-                Field(
-                    name="Flag0",
-                    type="bool",
-                ),
             ),
         ),
         "CharacterPanelDescriptionModes.dat": File(
@@ -8460,8 +9349,9 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Data0",
-                    type="ref|list|int",
+                    name="StatDescriptionFunctions",
+                    type="ref|list|ref|out",
+                    key="StatDescriptionFunctions.dat",
                 ),
                 Field(
                     name="Unknown0",
@@ -8533,6 +9423,24 @@ specification = Specification(
                     name="Skill",
                     type="ref|out",
                     key="SkillGems.dat",
+                ),
+            ),
+        ),
+        "CharacterSkillDisplayMods.dat": File(
+            fields=(
+                Field(
+                    name="Mod",
+                    type="ref|out",
+                    key="Mods.dat",
+                ),
+                Field(
+                    name="SkillGem",
+                    type="ref|out",
+                    key="SkillGems.dat",
+                ),
+                Field(
+                    name="OffHandOnly",
+                    type="bool",
                 ),
             ),
         ),
@@ -8638,10 +9546,12 @@ specification = Specification(
                 Field(
                     name="Keys0",
                     type="ref|list|ref|out",
+                    key="PassiveSkills.dat",
                 ),
                 Field(
                     name="Keys1",
                     type="ref|list|ref|out",
+                    key="PassiveSkills.dat",
                 ),
                 Field(
                     name="Data0",
@@ -8652,12 +9562,14 @@ specification = Specification(
                     type="ref|list|byte",
                 ),
                 Field(
-                    name="Keys2",
+                    name="AttributePassives",
                     type="ref|list|ref|out",
+                    key="PassiveSkills.dat",
                 ),
                 Field(
-                    name="Keys3",
+                    name="AttributeChoices",
                     type="ref|list|ref|out",
+                    key="PassiveSkills.dat",
                 ),
                 Field(
                     name="Flag1",
@@ -8815,27 +9727,16 @@ specification = Specification(
                     type="ref|out",
                 ),
                 Field(
+                    name="WeaponSoundType",
+                    type="ref|out",
+                    key="WeaponSoundTypes.dat",
+                ),
+                Field(
                     name="Unknown0",
                     type="int",
                 ),
                 Field(
-                    name="Unknown1",
-                    type="int",
-                ),
-                Field(
                     name="CharacterSize",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown2",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown3",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown4",
                     type="int",
                 ),
                 Field(
@@ -8875,7 +9776,7 @@ specification = Specification(
                     key="MiscEffectPacks.dat",
                 ),
                 Field(
-                    name="Unknown5",
+                    name="Unknown1",
                     type="int",
                 ),
                 Field(
@@ -8885,7 +9786,7 @@ specification = Specification(
                     file_ext=".dds",
                 ),
                 Field(
-                    name="Unknown6",
+                    name="Unknown2",
                     type="ref|string",
                 ),
                 Field(
@@ -8931,11 +9832,11 @@ specification = Specification(
                     key="MonsterVarieties.dat",
                 ),
                 Field(
-                    name="Unknown7",
+                    name="Unknown3",
                     type="float",
                 ),
                 Field(
-                    name="Unknown8",
+                    name="Unknown4",
                     type="float",
                 ),
                 Field(
@@ -8967,6 +9868,16 @@ specification = Specification(
                     key="MonsterVarieties.dat",
                 ),
                 Field(
+                    name="DeadRinger",
+                    type="ref|out",
+                    key="MonsterVarieties.dat",
+                ),
+                Field(
+                    name="Reflection",
+                    type="ref|out",
+                    key="MonsterVarieties.dat",
+                ),
+                Field(
                     name="Attr",
                     type="ref|string",
                 ),
@@ -8984,19 +9895,19 @@ specification = Specification(
                     key="MiscEffectPacks.dat",
                 ),
                 Field(
-                    name="Unknown9",
+                    name="Unknown5",
                     type="int",
                 ),
                 Field(
-                    name="Unknown10",
+                    name="Unknown6",
                     type="float",
                 ),
                 Field(
-                    name="Unknown11",
+                    name="Unknown7",
                     type="float",
                 ),
                 Field(
-                    name="Unknown12",
+                    name="Unknown8",
                     type="float",
                 ),
                 Field(
@@ -9019,7 +9930,7 @@ specification = Specification(
                     key="CharacterCreationIcons.dat",
                 ),
                 Field(
-                    name="Unknown13",
+                    name="Unknown9",
                     type="float",
                 ),
                 Field(
@@ -9059,6 +9970,29 @@ specification = Specification(
                     name="Animation",
                     type="ref|out",
                     key="MiscAnimated.dat",
+                ),
+            ),
+        ),
+        "CharmEmpowerments.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Word",
+                    type="ref|out",
+                    key="Words.dat",
+                ),
+                Field(
+                    name="BuffTemplate",
+                    type="ref|out",
+                    key="BuffTemplates.dat",
                 ),
             ),
         ),
@@ -9322,9 +10256,9 @@ specification = Specification(
                     key="AchievementItems.dat",
                 ),
                 Field(
-                    name="Environment",
+                    name="LockedError",
                     type="ref|out",
-                    key="Environments.dat",
+                    key="BackendErrors.dat",
                 ),
                 Field(
                     name="InheritsFrom",
@@ -9669,7 +10603,7 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Flag0",
+                    name="SendsGenericCommandPacket",
                     type="bool",
                 ),
                 Field(
@@ -9681,7 +10615,7 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Flag1",
+                    name="Flag0",
                     type="bool",
                 ),
             ),
@@ -9762,6 +10696,10 @@ specification = Specification(
                     name="Unknown2",
                     type="int",
                 ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
             ),
         ),
         "ComponentAttributeRequirements.dat": File(
@@ -9829,6 +10767,1168 @@ specification = Specification(
                 Field(
                     name="Unknown0",
                     type="int",
+                ),
+            ),
+        ),
+        "ConquerorsAtlasRecruits.dat": File(
+            fields=(
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|string",
+                ),
+                Field(
+                    name="ConquerorsTroopType",
+                    type="ref|out",
+                    key="ConquerorsTroopTypes.dat",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+            ),
+        ),
+        "ConquerorsBalancePerLevel.dat": File(
+            fields=(
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown7",
+                    type="int",
+                ),
+            ),
+        ),
+        "ConquerorsBalancePerMapTier.dat": File(
+            fields=(
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="int",
+                ),
+            ),
+        ),
+        "ConquerorsBastionDialogueOnOpen.dat": File(
+            fields=(
+                Field(
+                    name="NPCTalk",
+                    type="ref|out",
+                    key="NPCTalk.dat",
+                ),
+            ),
+        ),
+        "ConquerorsCastleEvents.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "ConquerorsCastleRecruits.dat": File(
+            fields=(
+                Field(
+                    name="ConquerorsFaction",
+                    type="ref|out",
+                    key="ConquerorsFactions.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="ConquerorsTroopType",
+                    type="ref|out",
+                    key="ConquerorsTroopTypes.dat",
+                ),
+                Field(
+                    name="Stats1",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Stats2",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+            ),
+        ),
+        "ConquerorsCastleUpgrades.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="ConquerorsFaction",
+                    type="ref|out",
+                    key="ConquerorsFactions.dat",
+                ),
+                Field(
+                    name="ConquerorsTroopType",
+                    type="ref|out",
+                    key="ConquerorsTroopTypes.dat",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="int",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|ref|generic",
+                    key="ConquerorsCastleUpgrades.dat",
+                ),
+                Field(
+                    name="ConquerorsTownResource",
+                    type="ref|out",
+                    key="ConquerorsTownResources.dat",
+                ),
+                Field(
+                    name="Stats",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Data1",
+                    type="ref|list|int",
+                ),
+            ),
+        ),
+        "ConquerorsCommanders.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown7",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "ConquerorsCurrencyTypes.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="ItemClasses",
+                    type="ref|list|ref|out",
+                    key="ItemClasses.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="short",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="short",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "ConquerorsEndgameCastleBalance.dat": File(
+            fields=(
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="int",
+                ),
+            ),
+        ),
+        "ConquerorsEndgameContentDifficulty.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+            ),
+        ),
+        "ConquerorsEndgameModDifficulty.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+            ),
+        ),
+        "ConquerorsFactions.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="float",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="float",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="float",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Colour",
+                    type="ref|out",
+                    key="Colours.dat",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="int",
+                ),
+                Field(
+                    name="SoundEffect1",
+                    type="ref|out",
+                    key="SoundEffects.dat",
+                ),
+                Field(
+                    name="SoundEffect2",
+                    type="ref|out",
+                    key="SoundEffects.dat",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                ),
+                Field(
+                    name="Unknown7",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown8",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Stat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown9",
+                    type="int",
+                ),
+            ),
+        ),
+        "ConquerorsHumanPacksPerArea.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key2",
+                    type="ref|out",
+                ),
+            ),
+        ),
+        "ConquerorsMissionEnemyTroops.dat": File(
+            fields=(
+                Field(
+                    name="ConquerorsMission",
+                    type="ref|out",
+                    key="ConquerorsMissions.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+                Field(
+                    name="ConquerorsTroopType",
+                    type="ref|out",
+                    key="ConquerorsTroopTypes.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+            ),
+        ),
+        "ConquerorsMissions.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="WorldArea",
+                    type="ref|out",
+                    key="WorldAreas.dat",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown7",
+                    type="int",
+                ),
+                Field(
+                    name="QuestFlag1",
+                    type="ref|out",
+                    key="QuestFlags.dat",
+                ),
+                Field(
+                    name="QuestFlag2",
+                    type="ref|out",
+                    key="QuestFlags.dat",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Quest",
+                    type="ref|out",
+                    key="Quest.dat",
+                ),
+                Field(
+                    name="ConquerorsTroopType",
+                    type="ref|out",
+                    key="ConquerorsTroopTypes.dat",
+                ),
+                Field(
+                    name="ConquerorsTroopTypes1",
+                    type="ref|list|ref|out",
+                    key="ConquerorsTroopTypes.dat",
+                ),
+                Field(
+                    name="ConquerorsTroopTypes2",
+                    type="ref|list|ref|out",
+                    key="ConquerorsTroopTypes.dat",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+                Field(
+                    name="NPCTextAudio",
+                    type="ref|out",
+                    key="NPCTextAudio.dat",
+                ),
+                Field(
+                    name="Unknown8",
+                    type="int",
+                ),
+            ),
+        ),
+        "ConquerorsNotifications.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="ref|string",
+                ),
+                Field(
+                    name="SoundEffect",
+                    type="ref|out",
+                    key="SoundEffects.dat",
+                ),
+            ),
+        ),
+        "ConquerorsPvPMissions.dat": File(
+            fields=(
+                Field(
+                    name="ConquerorsFaction",
+                    type="ref|out",
+                    key="ConquerorsFactions.dat",
+                ),
+                Field(
+                    name="ConquerorsMission",
+                    type="ref|out",
+                    key="ConquerorsMissions.dat",
+                ),
+            ),
+        ),
+        "ConquerorsRangedEffects.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="float",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="float",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="float",
+                ),
+            ),
+        ),
+        "ConquerorsRecruits.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="ConquerorsTroopTypes",
+                    type="ref|list|ref|out",
+                    key="ConquerorsTroopTypes.dat",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                ),
+            ),
+        ),
+        "ConquerorsTerrainFeatures.dat": File(
+            fields=(
+                Field(
+                    name="ExtraTerrainFeature",
+                    type="ref|out",
+                    key="ExtraTerrainFeatures.dat",
+                ),
+                Field(
+                    name="ContentCultures",
+                    type="ref|list|ref|out",
+                    key="ContentCultures.dat",
+                ),
+            ),
+        ),
+        "ConquerorsTownResources.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+                Field(
+                    name="ConquerorsFaction",
+                    type="ref|out",
+                    key="ConquerorsFactions.dat",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "ConquerorsTownUpgradesLayout.dat": File(
+            fields=(
+                Field(
+                    name="ConquerorsCastleUpgrade",
+                    type="ref|out",
+                    key="ConquerorsCastleUpgrades.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="int",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+            ),
+        ),
+        "ConquerorsTroopAdvantages.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+            ),
+        ),
+        "ConquerorsTroopProperties.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="ConquerorsTroopTag1",
+                    type="ref|out",
+                    key="ConquerorsTroopTags.dat",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown7",
+                    type="int",
+                ),
+                Field(
+                    name="ConquerorsTroopTag2",
+                    type="ref|out",
+                    key="ConquerorsTroopTags.dat",
+                ),
+                Field(
+                    name="ConquerorsTroopResistance1",
+                    type="ref|out",
+                    key="ConquerorsTroopResistances.dat",
+                ),
+                Field(
+                    name="ConquerorsTroopResistance2",
+                    type="ref|out",
+                    key="ConquerorsTroopResistances.dat",
+                ),
+            ),
+        ),
+        "ConquerorsTroopResistances.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "ConquerorsTroopTags.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "ConquerorsTroopTypes.dat": File(
+            fields=(
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|generic",
+                    key="ConquerorsTroopTypes.dat",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                ),
+                Field(
+                    name="ConquerorsUnitType1",
+                    type="ref|out",
+                    key="ConquerorsUnitTypes.dat",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="ConquerorsUnitTypes",
+                    type="ref|list|ref|out",
+                    key="ConquerorsUnitTypes.dat",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="ConquerorsUnitType2",
+                    type="ref|out",
+                    key="ConquerorsUnitTypes.dat",
+                ),
+                Field(
+                    name="ConquerorsUnitType3",
+                    type="ref|out",
+                    key="ConquerorsUnitTypes.dat",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="float",
+                ),
+                Field(
+                    name="Unknown7",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown8",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown9",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|string",
+                ),
+                Field(
+                    name="NPCTextAudio1",
+                    type="ref|out",
+                    key="NPCTextAudio.dat",
+                ),
+                Field(
+                    name="NPCTextAudio2",
+                    type="ref|out",
+                    key="NPCTextAudio.dat",
+                ),
+                Field(
+                    name="ConquerorsTroopTags",
+                    type="ref|list|ref|out",
+                    key="ConquerorsTroopTags.dat",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown10",
+                    type="int",
+                ),
+                Field(
+                    name="ConquerorsTroopResistances",
+                    type="ref|list|ref|out",
+                    key="ConquerorsTroopResistances.dat",
+                ),
+                Field(
+                    name="Unknown11",
+                    type="int",
+                ),
+                Field(
+                    name="Stats1",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Stats2",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+            ),
+        ),
+        "ConquerorsTroopVeterancy.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "ConquerorsUnitLocation.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+            ),
+        ),
+        "ConquerorsUnitTypes.dat": File(
+            fields=(
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="MonsterVariety",
+                    type="ref|out",
+                    key="MonsterVarieties.dat",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="ref|string",
+                    file_path=True,
+                    file_ext=".ao",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="int",
+                ),
+                Field(
+                    name="Flag2",
+                    type="bool",
+                ),
+            ),
+        ),
+        "ConquerorsVampireShrineEquivalencies.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
                 ),
             ),
         ),
@@ -9975,7 +12075,12 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="AtlasStat",
+                    name="AtlasStats",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Key7",
                     type="ref|out",
                     key="Stats.dat",
                 ),
@@ -10487,6 +12592,77 @@ specification = Specification(
                 ),
             ),
         ),
+        "CreditsContent.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="float",
+                ),
+            ),
+        ),
+        "CreditsEntryFormats.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+            ),
+        ),
+        "CreditsMusic.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+            ),
+        ),
+        "CreditsProperties.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="short",
+                ),
+            ),
+        ),
         "CrossbowSkillBoltOverride.dat": File(
             fields=(
                 Field(
@@ -10663,7 +12839,7 @@ specification = Specification(
                     key="CurrencyExchangeCategories.dat",
                 ),
                 Field(
-                    name="Flag0",
+                    name="EnabledInStandardLeague",
                     type="bool",
                 ),
                 Field(
@@ -10675,11 +12851,11 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag1",
+                    name="Flag0",
                     type="bool",
                 ),
                 Field(
-                    name="Flag2",
+                    name="Flag1",
                     type="bool",
                 ),
             ),
@@ -10803,6 +12979,11 @@ specification = Specification(
                     name="Unknown1",
                     type="int",
                 ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                    key="QuestFlags.dat",
+                ),
             ),
             virtual_fields=(
                 VirtualField(
@@ -10835,20 +13016,21 @@ specification = Specification(
         "CurrencyPerItemClassConditions.dat": File(
             fields=(
                 Field(
+                    name="Currency",
+                    type="ref|out",
+                    key="CurrencyItems.dat",
+                ),
+                Field(
                     name="ItemClass",
                     type="ref|out",
                     key="ItemClasses.dat",
-                ),
-                Field(
-                    name="Key0",
-                    type="ref|out",
                 ),
                 Field(
                     name="Unknown0",
                     type="int",
                 ),
                 Field(
-                    name="Key1",
+                    name="Key0",
                     type="ref|out",
                 ),
             ),
@@ -10994,6 +13176,47 @@ specification = Specification(
                 ),
             ),
         ),
+        "CustomAddModCurrency.dat": File(
+            fields=(
+                Field(
+                    name="BaseItemType",
+                    type="ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+                Field(
+                    name="ItemClasses",
+                    type="ref|list|ref|out",
+                    key="ItemClasses.dat",
+                ),
+                Field(
+                    name="BaseItemTypes",
+                    type="ref|list|ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+                Field(
+                    name="Tags",
+                    type="ref|list|ref|out",
+                    key="Tags.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+                Field(
+                    name="Mod",
+                    type="ref|out",
+                    key="Mods.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+            ),
+        ),
         "CustomLeagueMonsterReplacements.dat": File(
             fields=(
                 Field(
@@ -11093,12 +13316,12 @@ specification = Specification(
                     key="Stats.dat",
                 ),
                 Field(
-                    name="ColdDamageStats",
+                    name="LightningDamageStats",
                     type="ref|list|ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="LightningDamageStats",
+                    name="ColdDamageStats",
                     type="ref|list|ref|out",
                     key="Stats.dat",
                 ),
@@ -11179,141 +13402,171 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Key0",
+                    name="PhysicalStunMultiplierStat",
                     type="ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Unknown0",
+                    name="FakeHitForAilments",
                     type="ref|generic",
                     key="DamageCalculationTypes.dat",
+                ),
+                Field(
+                    name="IsFakeHitForAilments",
+                    type="bool",
+                ),
+                Field(
+                    name="DoubleCritChanceStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="BaseCritChanceStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="PhysicalFreezeMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="FireStunMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="ColdStunMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="LightningStunMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="ChaosStunMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="FireFreezeMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="ColdFreezeMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="LightningFreezeMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="ChaosFreezeMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="PhysicalPinMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="FirePinMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="ColdPinMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="LightningPinMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="ChaosPinMultiplierStat",
+                    type="ref|out",
+                    key="Stats.dat",
                 ),
                 Field(
                     name="Flag1",
                     type="bool",
                 ),
                 Field(
-                    name="Key1",
+                    name="AccuracyRatingStat",
                     type="ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Key2",
+                    name="AccuracyRatingIncreasedStat",
                     type="ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Key3",
+                    name="AccuracyOverrideFromMinionParentStat",
                     type="ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Key4",
+                    name="AccuracyRatingFinalStat",
                     type="ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Key5",
+                    name="AccuracyUnaffectedByDistanceStat",
                     type="ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Key6",
+                    name="AlwaysHitStat",
                     type="ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Key7",
+                    name="CanEvadeStat",
                     type="ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Key8",
+                    name="EventualCritStat",
                     type="ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Key9",
+                    name="Key0",
                     type="ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Key10",
-                    type="ref|out",
+                    name="Keys0",
+                    type="ref|list|ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Key11",
-                    type="ref|out",
+                    name="Keys1",
+                    type="ref|list|ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Key12",
-                    type="ref|out",
+                    name="Keys2",
+                    type="ref|list|ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Key13",
-                    type="ref|out",
+                    name="Keys3",
+                    type="ref|list|ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Key14",
-                    type="ref|out",
-                    key="Stats.dat",
-                ),
-                Field(
-                    name="Key15",
-                    type="ref|out",
-                    key="Stats.dat",
-                ),
-                Field(
-                    name="Key16",
-                    type="ref|out",
-                    key="Stats.dat",
-                ),
-                Field(
-                    name="Flag2",
-                    type="bool",
-                ),
-                Field(
-                    name="Key17",
-                    type="ref|out",
-                    key="Stats.dat",
-                ),
-                Field(
-                    name="Key18",
-                    type="ref|out",
-                    key="Stats.dat",
-                ),
-                Field(
-                    name="Key19",
-                    type="ref|out",
-                    key="Stats.dat",
-                ),
-                Field(
-                    name="Key20",
-                    type="ref|out",
-                    key="Stats.dat",
-                ),
-                Field(
-                    name="Key21",
-                    type="ref|out",
-                    key="Stats.dat",
-                ),
-                Field(
-                    name="Key22",
-                    type="ref|out",
-                    key="Stats.dat",
-                ),
-                Field(
-                    name="Key23",
-                    type="ref|out",
-                    key="Stats.dat",
-                ),
-                Field(
-                    name="Key24",
-                    type="ref|out",
+                    name="Keys4",
+                    type="ref|list|ref|out",
                     key="Stats.dat",
                 ),
             ),
@@ -11448,7 +13701,7 @@ specification = Specification(
                 Field(
                     name="MtxTypeKey",
                     type="ref|out",
-                    key="MtxTypes.dat",
+                    key="MtxTypeGameSpecific.dat",
                 ),
                 Field(
                     name="CharactersKey",
@@ -11500,6 +13753,424 @@ specification = Specification(
                 Field(
                     name="Flag2",
                     type="bool",
+                ),
+            ),
+        ),
+        "DeepwaterBalancePerLevel.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+            ),
+        ),
+        "DeepwaterBiomes.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="WorldArea",
+                    type="ref|out",
+                    key="WorldAreas.dat",
+                ),
+            ),
+        ),
+        "DeepwaterCharts.dat": File(
+            fields=(
+                Field(
+                    name="BaseItemType",
+                    type="ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+                Field(
+                    name="Biome",
+                    type="ref|out",
+                    key="DeepwaterBiomes.dat",
+                ),
+            ),
+        ),
+        "DeepwaterConnectionStrings.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="int",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                    key="ClientStrings.dat",
+                ),
+            ),
+        ),
+        "DeepwaterConstants.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Value",
+                    type="int",
+                ),
+            ),
+        ),
+        "DeepwaterCraftingClasses.dat": File(
+            fields=(
+                Field(
+                    name="ItemClass",
+                    type="ref|out",
+                    key="ItemClasses.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+            ),
+        ),
+        "DeepwaterCraftingCurrencies.dat": File(
+            fields=(
+                Field(
+                    name="Currency",
+                    type="ref|out",
+                    key="CurrencyItems.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Cost",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="Data1",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="NPCAudio",
+                    type="ref|out",
+                    key="NPCTextAudio.dat",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown7",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown8",
+                    type="int",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+            ),
+        ),
+        "DeepwaterCraftingDialogueByClass.dat": File(
+            fields=(
+                Field(
+                    name="ItemClass",
+                    type="ref|out",
+                    key="ItemClasses.dat",
+                ),
+                Field(
+                    name="NPCDialogue",
+                    type="ref|list|ref|out",
+                    key="NPCTextAudio.dat",
+                ),
+                Field(
+                    name="DialogueWeighting",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+            ),
+        ),
+        "DeepwaterCursedDucats.dat": File(
+            fields=(
+                Field(
+                    name="BaseItemType",
+                    type="ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+                Field(
+                    name="Id",
+                    type="int",
+                ),
+            ),
+        ),
+        "DeepwaterLifeScalingPerLevel.dat": File(
+            fields=(
+                Field(
+                    name="Level",
+                    type="int",
+                ),
+                Field(
+                    name="Life",
+                    type="int",
+                ),
+            ),
+        ),
+        "DeepwaterLockerLayout.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="BaseItemType",
+                    type="ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown7",
+                    type="int",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown8",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown9",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "DeepwaterLootBottleUniqueMessages.dat": File(
+            fields=(
+                Field(
+                    name="Unique",
+                    type="ref|out",
+                    key="Words.dat",
+                ),
+                Field(
+                    name="Message",
+                    type="ref|out",
+                    key="ClientStrings2.dat",
+                ),
+            ),
+        ),
+        "DeepwaterLootBottles.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|out",
+                    key="ClientStrings2.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+            ),
+        ),
+        "DeepwaterRooms.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="ArmFiles",
+                    type="ref|string",
+                    file_path=True,
+                    file_ext=".arm",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Biome",
+                    type="ref|out",
+                    key="DeepwaterBiomes.dat",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="int",
+                ),
+                Field(
+                    name="Stats",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="StatValues",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Unknown7",
+                    type="ref|generic",
+                    key="DeepwaterRooms.dat",
+                ),
+                Field(
+                    name="Special",
+                    type="bool",
+                ),
+                Field(
+                    name="AchievementItems",
+                    type="ref|list|ref|out",
+                    key="AchievementItems.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+            ),
+        ),
+        "DeepwaterStatsPerCursedDucat.dat": File(
+            fields=(
+                Field(
+                    name="Count",
+                    type="int",
+                ),
+                Field(
+                    name="Stats",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="StatValues",
+                    type="ref|list|int",
+                ),
+            ),
+        ),
+        "DeepwaterUpgrades.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="QuestState",
+                    type="int",
+                ),
+                Field(
+                    name="Stats",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="StatsValues",
+                    type="ref|list|int",
                 ),
             ),
         ),
@@ -11595,6 +14266,29 @@ specification = Specification(
                     name="Life",
                     fields=("MonsterLife",),
                     alias=True,
+                ),
+            ),
+        ),
+        "DeferredItemStats.dat": File(
+            fields=(
+                Field(
+                    name="Stat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="ClientString",
+                    type="ref|out",
+                    key="ClientStrings.dat",
+                ),
+                Field(
+                    name="ClientStrings2",
+                    type="ref|out",
+                    key="ClientStrings2.dat",
                 ),
             ),
         ),
@@ -12505,14 +15199,18 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="PassiveTreeUIArt",
-                    type="ref|out",
-                    key="PassiveSkillTreeUIArtAscendancy.dat",
-                ),
-                Field(
                     name="UIArt",
                     type="ref|out",
                     key="UIArtAscendancy.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="PassiveTreeUIArt",
+                    type="ref|out",
+                    key="PassiveSkillTreeUIArt.dat",
                 ),
             ),
         ),
@@ -12695,6 +15393,26 @@ specification = Specification(
                     name="Flag0",
                     type="bool",
                 ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                    key="BuffDefinitions.dat",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Key2",
+                    type="ref|out",
+                    key="MiscEffectPacks.dat",
+                ),
             ),
         ),
         "DialogueEvent.dat": File(
@@ -12799,16 +15517,33 @@ specification = Specification(
                     key="BaseItemTypes.dat",
                 ),
                 Field(
-                    name="VirtualFile",
-                    type="ref|string",
-                ),
-                Field(
                     name="Influences",
                     type="ref|list|int",
                 ),
                 Field(
                     name="Key0",
                     type="ref|out",
+                    key="MiscAnimated.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="ref|string",
                 ),
             ),
         ),
@@ -12980,6 +15715,183 @@ specification = Specification(
                 ),
             ),
         ),
+        "DuplicantSkillTypeRules.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="ActiveSkillType1",
+                    type="ref|list|ref|out",
+                    key="ActiveSkillType.dat",
+                ),
+                Field(
+                    name="ActiveSkillType2",
+                    type="ref|list|ref|out",
+                    key="ActiveSkillType.dat",
+                ),
+                Field(
+                    name="ActiveSkills",
+                    type="ref|list|ref|out",
+                    key="ActiveSkills.dat",
+                ),
+            ),
+        ),
+        "DuplicantStats.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                ),
+                Field(
+                    name="Keys1",
+                    type="ref|list|ref|out",
+                ),
+            ),
+        ),
+        "DuplicantType.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag2",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag3",
+                    type="bool",
+                ),
+                Field(
+                    name="Stat1",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Flag4",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="short",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Stat2",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Stats",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="Stat3",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+            ),
+        ),
+        "DuplicantVarieties.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="DuplicantType",
+                    type="ref|out",
+                    key="DuplicantType.dat",
+                ),
+                Field(
+                    name="MiscEffectPack1",
+                    type="ref|out",
+                    key="MiscEffectPacks.dat",
+                ),
+                Field(
+                    name="MiscEffectPack2",
+                    type="ref|out",
+                    key="MiscEffectPacks.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="MiscAnimated",
+                    type="ref|out",
+                    key="MiscAnimated.dat",
+                ),
+            ),
+        ),
+        "DuplicantVarietiesArtVariations.dat": File(
+            fields=(
+                Field(
+                    name="DuplicantType",
+                    type="ref|out",
+                    key="DuplicantType.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="DuplicantVarieties",
+                    type="ref|list|ref|out",
+                    key="DuplicantVarieties.dat",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Stat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+            ),
+        ),
         "DynamicCraftingBenchTypes.dat": File(
             fields=(
                 Field(
@@ -13015,6 +15927,72 @@ specification = Specification(
                 Field(
                     name="Unknown1",
                     type="int",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key2",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key3",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Key4",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key5",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key6",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key7",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key8",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key9",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key10",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+                Field(
+                    name="OpenSound",
+                    type="ref|out",
+                    key="SoundEffects.dat",
+                ),
+                Field(
+                    name="CloseSound",
+                    type="ref|out",
+                    key="SoundEffects.dat",
                 ),
             ),
         ),
@@ -13362,6 +16340,45 @@ specification = Specification(
                 ),
             ),
         ),
+        "EmptyVisualSlotOverrides.dat": File(
+            fields=(
+                Field(
+                    name="Stat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="ItemClass",
+                    type="ref|out",
+                    key="ItemClasses.dat",
+                ),
+                Field(
+                    name="ItemVisualIdentity",
+                    type="ref|out",
+                    key="ItemVisualIdentity.dat",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+            ),
+        ),
         "EndgameCleansedMods.dat": File(
             fields=(
                 Field(
@@ -13498,6 +16515,10 @@ specification = Specification(
                 ),
                 Field(
                     name="Unknown6",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown7",
                     type="ref|generic",
                     key="EndgameMapAtlas.dat",
                 ),
@@ -13522,11 +16543,11 @@ specification = Specification(
                     key="Quest.dat",
                 ),
                 Field(
-                    name="Unknown7",
+                    name="Unknown8",
                     type="int",
                 ),
                 Field(
-                    name="Unknown8",
+                    name="Unknown9",
                     type="int",
                 ),
                 Field(
@@ -13541,6 +16562,10 @@ specification = Specification(
                     name="ClientString",
                     type="ref|out",
                     key="ClientStrings2.dat",
+                ),
+                Field(
+                    name="Unknown10",
+                    type="int",
                 ),
             ),
         ),
@@ -13698,6 +16723,10 @@ specification = Specification(
                     type="ref|out",
                     key="EndgameMapBiomeGroundTypes.dat",
                 ),
+                Field(
+                    name="Unknown8",
+                    type="int",
+                ),
             ),
         ),
         "EndgameMapCompletionQuests.dat": File(
@@ -13779,6 +16808,10 @@ specification = Specification(
                     name="Flag0",
                     type="bool",
                 ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
             ),
         ),
         "EndgameMapContentAddition.dat": File(
@@ -13845,6 +16878,26 @@ specification = Specification(
                 ),
                 Field(
                     name="Flag5",
+                    type="bool",
+                ),
+                Field(
+                    name="Data1",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Data2",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Flag6",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Flag7",
                     type="bool",
                 ),
             ),
@@ -14225,6 +17278,21 @@ specification = Specification(
                     type="ref|out",
                     key="MiscAnimated.dat",
                 ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                    key="MiscAnimated.dat",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                    key="SoundEffects.dat",
+                ),
+                Field(
+                    name="Key2",
+                    type="ref|out",
+                    key="SoundEffects.dat",
+                ),
             ),
         ),
         "EndgameMapRevealTypes.dat": File(
@@ -14401,6 +17469,228 @@ specification = Specification(
                     name="Unknown9",
                     type="float",
                 ),
+                Field(
+                    name="Flag3",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag4",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown10",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown11",
+                    type="int",
+                ),
+            ),
+        ),
+        "EndgamePlayerHideoutApplyMods.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="short",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+            ),
+        ),
+        "EndgamePlayerHideoutRewards.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="short",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Rarity",
+                    type="ref|out",
+                    key="ClientStrings2.dat",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+            ),
+        ),
+        "EndgameQuickActionButtons.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="QuickUseIcon",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|out",
+                    key="ClientStrings2.dat",
+                ),
+                Field(
+                    name="ButtonArt",
+                    type="ref|string",
+                ),
+                Field(
+                    name="SoundEffectImpact",
+                    type="ref|out",
+                    key="SoundEffects.dat",
+                ),
+                Field(
+                    name="SoundEffectStart",
+                    type="ref|out",
+                    key="SoundEffects.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="float",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+            ),
+        ),
+        "EndgameQuickActionButtonsRequiredQuestFlags.dat": File(
+            fields=(
+                Field(
+                    name="Button",
+                    type="ref|out",
+                    key="EndgameQuickActionButtons.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="QuestFlag",
+                    type="ref|out",
+                    key="QuestFlags.dat",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="QuestItem",
+                    type="ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+                Field(
+                    name="ErrorDescription",
+                    type="ref|out",
+                    key="ClientStrings2.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="KeywordPopup",
+                    type="ref|out",
+                    key="KeywordPopups.dat",
+                ),
+            ),
+        ),
+        "EndgameQuickActionCurrencyItems.dat": File(
+            fields=(
+                Field(
+                    name="Region",
+                    type="ref|out",
+                    key="EndgameQuickActionButtons.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="BaseItemTypes",
+                    type="ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+                Field(
+                    name="KeywordPopup",
+                    type="ref|out",
+                    key="KeywordPopups.dat",
+                ),
+                Field(
+                    name="ErrorDescription",
+                    type="ref|out",
+                    key="ClientStrings2.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                    key="ClientStrings2.dat",
+                ),
             ),
         ),
         "EndgameQuickTravelHubs.dat": File(
@@ -14450,128 +17740,9 @@ specification = Specification(
                     type="ref|out",
                     key="SoundEffects.dat",
                 ),
-            ),
-        ),
-        "EndgameRegionActionButtons.dat": File(
-            fields=(
-                Field(
-                    name="Id",
-                    type="ref|string",
-                ),
-                Field(
-                    name="QuickUseIcon",
-                    type="ref|string",
-                ),
-                Field(
-                    name="Description",
-                    type="ref|out",
-                    key="ClientStrings2.dat",
-                ),
-                Field(
-                    name="ButtonArt",
-                    type="ref|string",
-                ),
-                Field(
-                    name="SoundEffectImpact",
-                    type="ref|out",
-                    key="SoundEffects.dat",
-                ),
-                Field(
-                    name="SoundEffectStart",
-                    type="ref|out",
-                    key="SoundEffects.dat",
-                ),
                 Field(
                     name="Flag0",
                     type="bool",
-                ),
-                Field(
-                    name="Unknown0",
-                    type="float",
-                ),
-            ),
-        ),
-        "EndgameRegionActionButtonsRequiredQuestFlags.dat": File(
-            fields=(
-                Field(
-                    name="Button",
-                    type="ref|out",
-                    key="EndgameRegionActionButtons.dat",
-                ),
-                Field(
-                    name="Unknown0",
-                    type="int",
-                ),
-                Field(
-                    name="Key0",
-                    type="ref|out",
-                ),
-                Field(
-                    name="Unknown1",
-                    type="int",
-                ),
-                Field(
-                    name="QuestItem",
-                    type="ref|out",
-                    key="BaseItemTypes.dat",
-                ),
-                Field(
-                    name="ErrorDescription",
-                    type="ref|out",
-                    key="ClientStrings2.dat",
-                ),
-                Field(
-                    name="Flag0",
-                    type="bool",
-                ),
-                Field(
-                    name="KeywordPopup",
-                    type="ref|out",
-                    key="KeywordPopups.dat",
-                ),
-            ),
-        ),
-        "EndgameRegionActionCurrencyItems.dat": File(
-            fields=(
-                Field(
-                    name="Region",
-                    type="ref|out",
-                    key="EndgameRegionActionButtons.dat",
-                ),
-                Field(
-                    name="Unknown0",
-                    type="int",
-                ),
-                Field(
-                    name="BaseItemTypes",
-                    type="ref|out",
-                    key="BaseItemTypes.dat",
-                ),
-                Field(
-                    name="KeywordPopup",
-                    type="ref|out",
-                    key="KeywordPopups.dat",
-                ),
-                Field(
-                    name="ErrorDescription",
-                    type="ref|out",
-                    key="ClientStrings2.dat",
-                ),
-                Field(
-                    name="Flag0",
-                    type="bool",
-                ),
-                Field(
-                    name="Unknown1",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown2",
-                    type="int",
-                ),
-                Field(
-                    name="Key0",
-                    type="ref|out",
                 ),
             ),
         ),
@@ -14749,9 +17920,9 @@ specification = Specification(
         "EnvironmentFootprints.dat": File(
             fields=(
                 Field(
-                    name="Environment",
+                    name="FootstepAudio",
                     type="ref|out",
-                    key="Environments.dat",
+                    key="FootstepAudio.dat",
                 ),
                 Field(
                     name="Unknown0",
@@ -14792,7 +17963,7 @@ specification = Specification(
                 ),
                 Field(
                     name="Unknown1",
-                    type="int",
+                    type="float",
                 ),
             ),
         ),
@@ -14903,6 +18074,10 @@ specification = Specification(
                     name="OutcomeModWeights",
                     type="ref|list|int",
                 ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
             ),
         ),
         "EssenceReplacementType.dat": File(
@@ -15012,7 +18187,7 @@ specification = Specification(
                     type="uint",
                 ),
                 Field(
-                    name="TankModValues",
+                    name="DropLevel",
                     type="ref|list|int",
                 ),
                 Field(
@@ -15139,12 +18314,12 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Data0",
-                    type="ref|list|byte",
-                ),
-                Field(
                     name="Flag2",
                     type="bool",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|byte",
                 ),
                 Field(
                     name="Unknown8",
@@ -15430,6 +18605,10 @@ specification = Specification(
                     type="ref|list|ref|out",
                     key="Words.dat",
                 ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                ),
             ),
         ),
         "Expedition2Recipes.dat": File(
@@ -15493,11 +18672,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag1",
-                    type="bool",
-                ),
-                Field(
-                    name="Unknown3",
+                    name="RewardGemLevel",
                     type="int",
                 ),
                 Field(
@@ -15519,6 +18694,10 @@ specification = Specification(
                     name="DisabledText",
                     type="ref|out",
                     key="ClientStrings.dat",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|int",
                 ),
             ),
         ),
@@ -15566,10 +18745,6 @@ specification = Specification(
                     key="ArchnemesisMods.dat",
                 ),
                 Field(
-                    name="Unknown0",
-                    type="int",
-                ),
-                Field(
                     name="TomeArt",
                     type="ref|string",
                 ),
@@ -15578,17 +18753,25 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="ModType",
+                    name="Mod",
                     type="ref|out",
-                    key="ModType.dat",
+                    key="Mods.dat",
                 ),
                 Field(
                     name="EnemyArt",
                     type="ref|string",
                 ),
                 Field(
-                    name="Unknown1",
+                    name="TomeArt2",
                     type="ref|string",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
                 ),
             ),
         ),
@@ -15599,11 +18782,11 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Unknown0",
+                    name="RecipeRuneCount",
                     type="int",
                 ),
                 Field(
-                    name="Unknown1",
+                    name="HighlightedRuneSlot",
                     type="int",
                 ),
                 Field(
@@ -15620,11 +18803,11 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Unknown2",
+                    name="Unknown0",
                     type="int",
                 ),
                 Field(
-                    name="Unknown3",
+                    name="TableComments",
                     type="ref|string",
                 ),
                 Field(
@@ -15632,7 +18815,7 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Unknown4",
+                    name="Unknown1",
                     type="int",
                 ),
             ),
@@ -15688,7 +18871,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Key0",
+                    name="NewUniqueName",
                     type="ref|out",
                     key="Words.dat",
                 ),
@@ -15827,7 +19010,7 @@ specification = Specification(
                 ),
                 Field(
                     name="Unknown13",
-                    type="int",
+                    type="float",
                 ),
                 Field(
                     name="Unknown14",
@@ -15836,6 +19019,10 @@ specification = Specification(
                 Field(
                     name="Unknown15",
                     type="int",
+                ),
+                Field(
+                    name="Unknown16",
+                    type="float",
                 ),
             ),
         ),
@@ -15864,9 +19051,9 @@ specification = Specification(
                     unique=True,
                 ),
                 Field(
-                    name="NPC",
+                    name="Faction",
                     type="ref|out",
-                    key="ExpeditionNPCs.dat",
+                    key="ExpeditionFactions.dat",
                 ),
                 Field(
                     name="LootSound",
@@ -15903,16 +19090,9 @@ specification = Specification(
                     type="ref|list|byte",
                 ),
                 Field(
-                    name="Unknown1",
-                    type="ref|string",
-                ),
-                Field(
-                    name="Unknown2",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown3",
-                    type="int",
+                    name="SoundEffect",
+                    type="ref|out",
+                    key="SoundEffects.dat",
                 ),
                 Field(
                     name="DealFamily",
@@ -15927,9 +19107,9 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="ExpeditionCurrency",
+                    name="NPC",
                     type="ref|out",
-                    key="ExpeditionCurrency.dat",
+                    key="ExpeditionNPCs.dat",
                 ),
                 Field(
                     name="NPCTextAudio",
@@ -16014,6 +19194,56 @@ specification = Specification(
                     name="Tags",
                     type="ref|out",
                     key="Tags.dat",
+                ),
+            ),
+        ),
+        "ExpeditionGwennenCraftingOptions.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="int",
+                ),
+                Field(
+                    name="Deal",
+                    type="ref|out",
+                    key="ExpeditionDeals.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="ItemConditions",
+                    type="ref|list|ref|out",
+                    key="ItemConditions.dat",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="int",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
                 ),
             ),
         ),
@@ -16480,6 +19710,25 @@ specification = Specification(
                 ),
             ),
         ),
+        "ExtraTerrainFeatureAreaOverrides.dat": File(
+            fields=(
+                Field(
+                    name="WorldArea",
+                    type="ref|out",
+                    key="WorldAreas.dat",
+                ),
+                Field(
+                    name="ExtraTerrainFeature1",
+                    type="ref|out",
+                    key="ExtraTerrainFeatures.dat",
+                ),
+                Field(
+                    name="ExtraTerrainFeature2",
+                    type="ref|out",
+                    key="ExtraTerrainFeatures.dat",
+                ),
+            ),
+        ),
         "ExtraTerrainFeatures.dat": File(
             fields=(
                 Field(
@@ -16578,8 +19827,16 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Data0",
-                    type="ref|list|byte",
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|string",
                 ),
                 Field(
                     name="Icon",
@@ -16590,7 +19847,7 @@ specification = Specification(
                     type="ref|out",
                 ),
                 Field(
-                    name="Data1",
+                    name="Data0",
                     type="ref|list|byte",
                 ),
                 Field(
@@ -16598,11 +19855,11 @@ specification = Specification(
                     type="ref|out",
                 ),
                 Field(
-                    name="Unknown1",
+                    name="Unknown3",
                     type="int",
                 ),
                 Field(
-                    name="Unknown2",
+                    name="Unknown4",
                     type="int",
                 ),
                 Field(
@@ -16614,16 +19871,123 @@ specification = Specification(
                     type="ref|out",
                 ),
                 Field(
-                    name="Unknown3",
+                    name="Unknown5",
                     type="int",
                 ),
                 Field(
-                    name="Data2",
+                    name="Data1",
                     type="ref|list|byte",
                 ),
                 Field(
-                    name="Unknown4",
+                    name="Unknown6",
                     type="int",
+                ),
+            ),
+        ),
+        "FilterSearchCategory.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "FilterSearchMenuType.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+            ),
+        ),
+        "FilterSearchOptions.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="FilterGroup",
+                    type="ref|out",
+                    key="FilterSearchCategory.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag2",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag3",
+                    type="bool",
+                ),
+                Field(
+                    name="KeywordPopup",
+                    type="ref|out",
+                    key="KeywordPopups.dat",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "FishingHookTypes.dat": File(
+            fields=(
+                Field(
+                    name="Index",
+                    type="int",
+                    unique=True,
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "FishingLureTypes.dat": File(
+            fields=(
+                Field(
+                    name="Index",
+                    type="int",
+                    unique=True,
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
                 ),
             ),
         ),
@@ -16664,6 +20028,10 @@ specification = Specification(
                     name="WorldArea",
                     type="ref|out",
                     key="WorldAreas.dat",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
                 ),
             ),
         ),
@@ -16752,9 +20120,9 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="BuffDefinition",
+                    name="GrantedEffect",
                     type="ref|out",
-                    key="BuffDefinitions.dat",
+                    key="GrantedEffectsPerLevel.dat",
                 ),
                 Field(
                     name="Unknown0",
@@ -17229,6 +20597,10 @@ specification = Specification(
                     name="Flag4",
                     type="bool",
                 ),
+                Field(
+                    name="Flag5",
+                    type="bool",
+                ),
             ),
         ),
         "GameStats.dat": File(
@@ -17427,7 +20799,7 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Data0",
+                    name="GrantedEffectDisplayOrder",
                     type="ref|list|int",
                 ),
                 Field(
@@ -17436,6 +20808,10 @@ specification = Specification(
                 ),
                 Field(
                     name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
                     type="int",
                 ),
             ),
@@ -17469,6 +20845,126 @@ specification = Specification(
             ),
         ),
         "GenericBuffAuras.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+            ),
+        ),
+        "GenericItemContainer.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="QuestFlag1",
+                    type="ref|out",
+                    key="QuestFlags.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="QuestFlag2",
+                    type="ref|out",
+                    key="QuestFlags.dat",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="GenericItemContainerLayout",
+                    type="ref|out",
+                    key="GenericItemContainerLayout.dat",
+                ),
+            ),
+        ),
+        "GenericItemContainerLayout.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+            ),
+        ),
+        "GenericItemContainerSlot.dat": File(
+            fields=(
+                Field(
+                    name="GenericItemContainerLayout",
+                    type="ref|out",
+                    key="GenericItemContainerLayout.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="int",
+                ),
+                Field(
+                    name="GenericItemContainerSlotId",
+                    type="ref|out",
+                    key="GenericItemContainerSlotId.dat",
+                ),
+            ),
+        ),
+        "GenericItemContainerSlotId.dat": File(
             fields=(
                 Field(
                     name="Id",
@@ -17566,6 +21062,11 @@ specification = Specification(
                     name="MiscAnimated",
                     type="ref|out",
                     key="MiscAnimated.dat",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                    key="MiscEffectPacks.dat",
                 ),
             ),
         ),
@@ -17848,6 +21349,10 @@ specification = Specification(
                     type="ref|list|ref|out",
                     key="MonsterVarieties.dat",
                 ),
+                Field(
+                    name="Unknown28",
+                    type="int",
+                ),
             ),
         ),
         "GeometryChannel.dat": File(
@@ -18009,6 +21514,22 @@ specification = Specification(
                 Field(
                     name="Unknown9",
                     type="int",
+                ),
+                Field(
+                    name="Unknown10",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown11",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown12",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown13",
+                    type="ref|string",
                 ),
             ),
         ),
@@ -18226,6 +21747,23 @@ specification = Specification(
                 ),
             ),
         ),
+        "GhostItems.dat": File(
+            fields=(
+                Field(
+                    name="Height",
+                    type="int",
+                ),
+                Field(
+                    name="Width",
+                    type="int",
+                ),
+                Field(
+                    name="BaseItemType",
+                    type="ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+            ),
+        ),
         "GiftWrapArtVariations.dat": File(
             fields=(
                 Field(
@@ -18424,9 +21962,9 @@ specification = Specification(
         "GoldVisualIdentities.dat": File(
             fields=(
                 Field(
-                    name="Icon",
+                    name="Rarity",
                     type="ref|out",
-                    key="EndgameMapPinIcons.dat",
+                    key="Rarity.dat",
                 ),
                 Field(
                     name="VisualIdentity",
@@ -18609,8 +22147,33 @@ specification = Specification(
                     description="Values for these stats are NOT copied from the base StatSet of the GrantedEffect",
                 ),
                 Field(
-                    name="Flag0",
+                    name="UseSetAttackMulti",
                     type="bool",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "GrantedEffectStatSetsBooleanTemplates.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
                 ),
             ),
         ),
@@ -18645,14 +22208,6 @@ specification = Specification(
                     name="GrantedEffects",
                     type="ref|list|ref|out",
                     key="GrantedEffects.dat",
-                ),
-                Field(
-                    name="Flag0",
-                    type="bool",
-                ),
-                Field(
-                    name="Unknown0",
-                    type="int",
                 ),
                 Field(
                     name="AdditionalFlags",
@@ -18712,6 +22267,10 @@ specification = Specification(
                 Field(
                     name="SupportGemLetter",
                     type="ref|string",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
                 ),
                 Field(
                     name="AddedActiveSkillTypes",
@@ -18775,7 +22334,7 @@ specification = Specification(
                     key="MultiPartAchievements.dat",
                 ),
                 Field(
-                    name="Flag0",
+                    name="Flag1",
                     type="bool",
                 ),
                 Field(
@@ -18784,8 +22343,13 @@ specification = Specification(
                     key="GrantedEffects.dat",
                 ),
                 Field(
-                    name="Flag1",
+                    name="Flag2",
                     type="bool",
+                ),
+                Field(
+                    name="SkillID",
+                    type="int",
+                    description="Used as the ID for tables like GeometryAttack",
                 ),
                 Field(
                     name="Unknown0",
@@ -18796,11 +22360,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Unknown2",
-                    type="int",
-                ),
-                Field(
-                    name="Flag2",
+                    name="Flag3",
                     type="bool",
                 ),
                 Field(
@@ -18823,7 +22383,7 @@ specification = Specification(
                     key="CostTypes.dat",
                 ),
                 Field(
-                    name="Flag3",
+                    name="Flag4",
                     type="bool",
                 ),
                 Field(
@@ -18831,16 +22391,16 @@ specification = Specification(
                     type="ref|list|int",
                 ),
                 Field(
-                    name="Unknown3",
+                    name="Unknown2",
                     type="int",
                 ),
                 Field(
                     name="SupportWeaponRestrictions",
                     type="ref|list|ref|out",
-                    key="ItemClasses.dat",
+                    key="WieldableClasses.dat",
                 ),
                 Field(
-                    name="Unknown4",
+                    name="Unknown3",
                     type="ref|string",
                 ),
                 Field(
@@ -18849,15 +22409,15 @@ specification = Specification(
                     key="MinionType.dat",
                 ),
                 Field(
+                    name="Unknown4",
+                    type="float",
+                ),
+                Field(
                     name="Unknown5",
                     type="float",
                 ),
                 Field(
                     name="Unknown6",
-                    type="float",
-                ),
-                Field(
-                    name="Unknown7",
                     type="int",
                 ),
             ),
@@ -18954,7 +22514,11 @@ specification = Specification(
                     type="float",
                 ),
                 Field(
-                    name="EffectOnPlayer",
+                    name="ReservationMultiplier",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown6",
                     type="int",
                 ),
             ),
@@ -19224,6 +22788,10 @@ specification = Specification(
                     name="Unknown6",
                     type="int",
                 ),
+                Field(
+                    name="Flag3",
+                    type="bool",
+                ),
             ),
         ),
         "GraphicalItemReceptacleAdditionalButton.dat": File(
@@ -19455,6 +23023,14 @@ specification = Specification(
                     name="Animation",
                     type="ref|out",
                     key="MiscAnimated.dat",
+                ),
+                Field(
+                    name="Flag7",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag8",
+                    type="bool",
                 ),
             ),
         ),
@@ -19838,10 +23414,6 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Unknown0",
-                    type="int",
-                ),
-                Field(
                     name="Data0",
                     type="ref|list|int",
                 ),
@@ -19857,8 +23429,8 @@ specification = Specification(
                     file_ext=".ao",
                 ),
                 Field(
-                    name="Unknown1",
-                    type="int",
+                    name="Unknown0",
+                    type="float",
                 ),
                 Field(
                     name="HatchAnimation",
@@ -20147,13 +23719,8 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Unknown0",
-                    type="ref|generic",
-                    key="HeistChestRewardTypes.dat",
-                ),
-                Field(
-                    name="RewardRoomName",
-                    type="ref|string",
+                    name="Keys0",
+                    type="ref|list|ref|out",
                 ),
                 Field(
                     name="MinLevel",
@@ -20177,11 +23744,11 @@ specification = Specification(
                     key="HeistJobs.dat",
                 ),
                 Field(
-                    name="Unknown1",
+                    name="Unknown0",
                     type="int",
                 ),
                 Field(
-                    name="Unknown2",
+                    name="Unknown1",
                     type="int",
                 ),
             ),
@@ -20286,7 +23853,7 @@ specification = Specification(
                     key="HeistAreas.dat",
                 ),
                 Field(
-                    name="Unknown0",
+                    name="AreaLevel",
                     type="int",
                 ),
             ),
@@ -20742,6 +24309,7 @@ specification = Specification(
                     name="NPCsKey",
                     type="ref|out",
                     key="NPCs.dat",
+                    unique=True,
                 ),
                 Field(
                     name="MonsterVarietiesKey",
@@ -20836,9 +24404,10 @@ specification = Specification(
                 Field(
                     name="Tier",
                     type="int",
+                    unique=True,
                 ),
                 Field(
-                    name="MarkersMultiply",
+                    name="ValueMultiLessThan",
                     type="float",
                 ),
                 Field(
@@ -20856,11 +24425,11 @@ specification = Specification(
                     unique=True,
                 ),
                 Field(
-                    name="Scaling",
+                    name="ValueMulti",
                     type="float",
                 ),
                 Field(
-                    name="Name",
+                    name="Client",
                     type="ref|string",
                 ),
             ),
@@ -20904,6 +24473,7 @@ specification = Specification(
                     name="HeistContractsKey",
                     type="ref|out",
                     key="HeistContracts.dat",
+                    unique=True,
                 ),
                 Field(
                     name="HeistObjectivesKey",
@@ -20929,7 +24499,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Unknown2",
+                    name="JobLevel",
                     type="int",
                 ),
                 Field(
@@ -20955,11 +24525,11 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Unknown3",
+                    name="Unknown2",
                     type="int",
                 ),
                 Field(
-                    name="Unknown4",
+                    name="Unknown3",
                     type="int",
                 ),
                 Field(
@@ -21025,7 +24595,7 @@ specification = Specification(
                     key="HeistIntroAreas.dat",
                 ),
                 Field(
-                    name="Unknown5",
+                    name="Unknown4",
                     type="int",
                 ),
                 Field(
@@ -21034,7 +24604,7 @@ specification = Specification(
                     key="HeistRooms.dat",
                 ),
                 Field(
-                    name="Unknown6",
+                    name="Unknown5",
                     type="ref|string",
                 ),
             ),
@@ -21649,7 +25219,7 @@ specification = Specification(
                 ),
                 Field(
                     name="Hideout",
-                    type="ref|out",
+                    type="ref|list|ref|out",
                     key="Hideouts.dat",
                 ),
                 Field(
@@ -21695,6 +25265,10 @@ specification = Specification(
                 ),
                 Field(
                     name="Flag6",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag7",
                     type="bool",
                 ),
             ),
@@ -21836,6 +25410,14 @@ specification = Specification(
                 Field(
                     name="Unknown3",
                     type="int",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
                 ),
             ),
         ),
@@ -22094,6 +25676,14 @@ specification = Specification(
                     name="Unknown0",
                     type="int",
                 ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|string",
+                ),
             ),
         ),
         "HudVisualsFromStat.dat": File(
@@ -22110,9 +25700,18 @@ specification = Specification(
                     key="HudLifeVisuals.dat",
                 ),
                 Field(
+                    name="HudManaVisual",
+                    type="ref|out",
+                    key="HudManaVisuals.dat",
+                ),
+                Field(
                     name="HudESVisual",
                     type="ref|out",
                     key="HudEnergyShieldVisuals.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
                 ),
             ),
         ),
@@ -22185,8 +25784,8 @@ specification = Specification(
                     key="AchievementItems.dat",
                 ),
                 Field(
-                    name="Flag0",
-                    type="bool",
+                    name="Unknown1",
+                    type="int",
                 ),
                 Field(
                     name="RewardDescription",
@@ -22196,6 +25795,14 @@ specification = Specification(
                 Field(
                     name="Data0",
                     type="ref|list|int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
                 ),
             ),
             virtual_fields=(
@@ -22233,9 +25840,9 @@ specification = Specification(
                     unique=True,
                 ),
                 Field(
-                    name="BaseItemType",
+                    name="CurrencyItem",
                     type="ref|out",
-                    key="BaseItemTypes.dat",
+                    key="CurrencyItems.dat",
                 ),
                 Field(
                     name="Unknown0",
@@ -22295,6 +25902,24 @@ specification = Specification(
                 Field(
                     name="Unknown0",
                     type="ref|string",
+                ),
+            ),
+        ),
+        "Incursion2LimbVisuals.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="ItemVisualIdentity1",
+                    type="ref|out",
+                    key="ItemVisualIdentity.dat",
+                ),
+                Field(
+                    name="ItemVisualIdentity2",
+                    type="ref|out",
+                    key="ItemVisualIdentity.dat",
                 ),
             ),
         ),
@@ -22736,6 +26361,16 @@ specification = Specification(
                     type="ref|list|ref|out",
                     key="Mods.dat",
                 ),
+                Field(
+                    name="Keys1",
+                    type="ref|list|ref|out",
+                    key="Mods.dat",
+                ),
+                Field(
+                    name="Keys2",
+                    type="ref|list|ref|out",
+                    key="Mods.dat",
+                ),
             ),
             virtual_fields=(
                 VirtualField(
@@ -22759,11 +26394,42 @@ specification = Specification(
                 ),
             ),
         ),
+        "IndexableMonsterMods.dat": File(
+            fields=(
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+            ),
+        ),
+        "IndexableNonActiveSupportGems.dat": File(
+            fields=(
+                Field(
+                    name="Index",
+                    type="int",
+                    unique=True,
+                ),
+                Field(
+                    name="SupportGem",
+                    type="ref|out",
+                    key="SkillGems.dat",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+            ),
+        ),
         "IndexableSkillGems.dat": File(
             fields=(
                 Field(
                     name="Index",
                     type="int",
+                    unique=True,
                 ),
                 Field(
                     name="SkillGem1",
@@ -22802,6 +26468,7 @@ specification = Specification(
                 Field(
                     name="Index",
                     type="int",
+                    unique=True,
                 ),
                 Field(
                     name="SupportGem",
@@ -22857,16 +26524,16 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Data0",
-                    type="ref|list|int",
+                    name="Keys0",
+                    type="ref|list|ref|out",
                 ),
                 Field(
-                    name="Unknown2",
-                    type="int",
+                    name="Key0",
+                    type="ref|out",
                 ),
                 Field(
-                    name="Unknown3",
-                    type="int",
+                    name="Key1",
+                    type="ref|out",
                 ),
                 Field(
                     name="Rarity",
@@ -22964,6 +26631,38 @@ specification = Specification(
                     name="Tag",
                     type="ref|out",
                     key="Tags.dat",
+                ),
+            ),
+        ),
+        "InsultingCryAudioEvents.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="CharacterAudioEvents",
+                    type="ref|list|ref|out",
+                    key="CharacterAudioEvents.dat",
+                ),
+            ),
+        ),
+        "InsultingCryAudioEventsOverride.dat": File(
+            fields=(
+                Field(
+                    name="MonsterVariety",
+                    type="ref|out",
+                    key="MonsterVarieties.dat",
+                ),
+                Field(
+                    name="CharacterAudioEvents",
+                    type="ref|list|ref|out",
+                    key="CharacterAudioEvents.dat",
+                ),
+                Field(
+                    name="NPCTextAudio",
+                    type="ref|list|ref|out",
+                    key="NPCTextAudio.dat",
                 ),
             ),
         ),
@@ -23114,6 +26813,48 @@ specification = Specification(
                     name="MapPin",
                     type="ref|out",
                     key="MapPins.dat",
+                ),
+            ),
+        ),
+        "ItemBoxPaperDollInventoryLayout.dat": File(
+            fields=(
+                Field(
+                    name="Inventory",
+                    type="ref|out",
+                    key="Inventories.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Width",
+                    type="int",
+                ),
+                Field(
+                    name="Height",
+                    type="int",
+                ),
+                Field(
+                    name="X",
+                    type="int",
+                    description="Pixels at the 1600 px reference height, as are Y and CellSize",
+                ),
+                Field(
+                    name="Y",
+                    type="int",
+                ),
+                Field(
+                    name="CellSize",
+                    type="int",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
                 ),
             ),
         ),
@@ -23571,7 +27312,7 @@ specification = Specification(
                     key="SkillGems.dat",
                 ),
                 Field(
-                    name="IsWeapon",
+                    name="NoReservation",
                     type="bool",
                 ),
             ),
@@ -23656,6 +27397,10 @@ specification = Specification(
                 Field(
                     name="Unknown0",
                     type="ref|string",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
                 ),
             ),
         ),
@@ -23801,6 +27546,14 @@ specification = Specification(
                     type="ref|string",
                     file_path=True,
                     file_ext=".epk",
+                ),
+                Field(
+                    name="Unknown8",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown9",
+                    type="ref|string",
                 ),
             ),
         ),
@@ -24152,7 +27905,7 @@ specification = Specification(
                 ),
                 Field(
                     name="TwoHandSoundType",
-                    type="ref|out",
+                    type="ref|list|ref|out",
                     key="WeaponSoundTypes.dat",
                 ),
                 Field(
@@ -24260,17 +28013,22 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Data0",
-                    type="ref|list|int",
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                    key="AchievementItems.dat",
                 ),
                 Field(
                     name="Flag1",
                     type="bool",
                 ),
                 Field(
-                    name="Keys0",
+                    name="Keys1",
                     type="ref|list|ref|out",
                     key="AchievementItems.dat",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|ref|string",
                 ),
                 Field(
                     name="Data1",
@@ -24294,10 +28052,6 @@ specification = Specification(
                 ),
                 Field(
                     name="Data6",
-                    type="ref|list|ref|string",
-                ),
-                Field(
-                    name="Data7",
                     type="ref|list|ref|string",
                 ),
                 Field(
@@ -24362,6 +28116,10 @@ specification = Specification(
                     key="Stats.dat",
                 ),
                 Field(
+                    name="Data7",
+                    type="ref|list|ref|string",
+                ),
+                Field(
                     name="Data8",
                     type="ref|list|ref|string",
                 ),
@@ -24379,10 +28137,6 @@ specification = Specification(
                 ),
                 Field(
                     name="Data12",
-                    type="ref|list|ref|string",
-                ),
-                Field(
-                    name="Data13",
                     type="ref|list|ref|string",
                 ),
                 Field(
@@ -24449,6 +28203,43 @@ specification = Specification(
                     type="ref|string",
                     file_path=True,
                     file_ext=".ao",
+                ),
+                Field(
+                    name="Flag2",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag3",
+                    type="bool",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                    key="CharacterAudioEvents.dat",
+                ),
+                Field(
+                    name="Unknown29",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown30",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown31",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown32",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown33",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown34",
+                    type="ref|string",
                 ),
             ),
             virtual_fields=(
@@ -24521,6 +28312,11 @@ specification = Specification(
                 ),
                 Field(
                     name="VisualIdentity",
+                    type="ref|out",
+                    key="ItemVisualIdentity.dat",
+                ),
+                Field(
+                    name="Key0",
                     type="ref|out",
                     key="ItemVisualIdentity.dat",
                 ),
@@ -24807,9 +28603,9 @@ specification = Specification(
                     key="FlavourText.dat",
                 ),
                 Field(
-                    name="Rarity",
+                    name="ItemFrameType",
                     type="ref|out",
-                    key="Rarity.dat",
+                    key="ItemFrameType.dat",
                 ),
                 Field(
                     name="ItemLevel",
@@ -24891,6 +28687,20 @@ specification = Specification(
                     name="AchievementItemsKey",
                     type="ref|out",
                     key="AchievementItems.dat",
+                ),
+                Field(
+                    name="Stats",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="StatValues",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                    key="BuffTemplates.dat",
                 ),
             ),
         ),
@@ -25366,20 +29176,9 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Unknown5",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown6",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown7",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown8",
-                    type="int",
+                    name="QuestFlag",
+                    type="ref|out",
+                    key="QuestFlags.dat",
                 ),
             ),
         ),
@@ -26315,8 +30114,9 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Data6",
-                    type="ref|list|int",
+                    name="Animations",
+                    type="ref|list|ref|out",
+                    key="Animation.dat",
                 ),
                 Field(
                     name="MonsterVarietiesKey2",
@@ -26478,22 +30278,22 @@ specification = Specification(
                     key="Mods.dat",
                 ),
                 Field(
-                    name="SapphirePrefix",
-                    type="ref|out",
-                    key="Mods.dat",
-                ),
-                Field(
-                    name="SapphireSuffix",
-                    type="ref|out",
-                    key="Mods.dat",
-                ),
-                Field(
                     name="EmeraldPrefix",
                     type="ref|out",
                     key="Mods.dat",
                 ),
                 Field(
                     name="EmeraldSuffix",
+                    type="ref|out",
+                    key="Mods.dat",
+                ),
+                Field(
+                    name="SapphirePrefix",
+                    type="ref|out",
+                    key="Mods.dat",
+                ),
+                Field(
+                    name="SapphireSuffix",
                     type="ref|out",
                     key="Mods.dat",
                 ),
@@ -26772,10 +30572,6 @@ specification = Specification(
                     key="QuestFlags.dat",
                 ),
                 Field(
-                    name="RestrictedAreaText",
-                    type="ref|string",
-                ),
-                Field(
                     name="QuestFlagEnd",
                     type="ref|out",
                     key="QuestFlags.dat",
@@ -26796,6 +30592,16 @@ specification = Specification(
                 Field(
                     name="Unknown1",
                     type="int",
+                ),
+                Field(
+                    name="Key2",
+                    type="ref|out",
+                    key="QuestFlags.dat",
+                ),
+                Field(
+                    name="Key3",
+                    type="ref|out",
+                    key="QuestFlags.dat",
                 ),
             ),
         ),
@@ -26861,28 +30667,28 @@ specification = Specification(
                     key="MapKeys.dat",
                 ),
                 Field(
-                    name="Unknown0",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown1",
-                    type="ref|string",
-                ),
-                Field(
                     name="Flag0",
                     type="bool",
                 ),
                 Field(
-                    name="Unknown2",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown3",
+                    name="Unknown0",
                     type="int",
                 ),
                 Field(
                     name="Data3",
                     type="ref|list|int",
+                ),
+                Field(
+                    name="Data4",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
                 ),
             ),
         ),
@@ -26899,8 +30705,9 @@ specification = Specification(
                     key="BaseItemTypes.dat",
                 ),
                 Field(
-                    name="Data0",
-                    type="ref|list|ref|string",
+                    name="WorldAreas",
+                    type="ref|list|ref|out",
+                    key="WorldAreas.dat",
                 ),
                 Field(
                     name="MicrotransactionPortalVariation",
@@ -26942,9 +30749,9 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Mods",
+                    name="Stats",
                     type="ref|list|ref|out",
-                    key="Mods.dat",
+                    key="Stats.dat",
                 ),
                 Field(
                     name="Flag4",
@@ -27015,6 +30822,11 @@ specification = Specification(
                     name="HideoutDoodad",
                     type="ref|out",
                     key="HideoutDoodads.dat",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                    key="MicrotransactionPortalVariations.dat",
                 ),
             ),
         ),
@@ -27137,6 +30949,23 @@ specification = Specification(
                 ),
             ),
         ),
+        "MapModIcons.dat": File(
+            fields=(
+                Field(
+                    name="Mod",
+                    type="ref|out",
+                    key="Mods.dat",
+                ),
+                Field(
+                    name="Icon",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Description",
+                    type="ref|string",
+                ),
+            ),
+        ),
         "MapNodeHeader.dat": File(
             fields=(
                 Field(
@@ -27151,6 +30980,38 @@ specification = Specification(
                 Field(
                     name="Data0",
                     type="ref|list|int",
+                ),
+            ),
+        ),
+        "MapPinLogicTypes.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+                Field(
+                    name="SoundEffect1",
+                    type="ref|out",
+                    key="SoundEffects.dat",
+                ),
+                Field(
+                    name="SoundEffect2",
+                    type="ref|out",
+                    key="SoundEffects.dat",
+                ),
+                Field(
+                    name="SoundEffect3",
+                    type="ref|out",
+                    key="SoundEffects.dat",
                 ),
             ),
         ),
@@ -27249,6 +31110,14 @@ specification = Specification(
                 Field(
                     name="Unknown4",
                     type="int",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
                 ),
             ),
         ),
@@ -27483,6 +31352,14 @@ specification = Specification(
                 ),
                 Field(
                     name="MirageTier",
+                    type="int",
+                ),
+                Field(
+                    name="AbyssalTier",
+                    type="int",
+                ),
+                Field(
+                    name="AuguryTier",
                     type="int",
                 ),
             ),
@@ -28109,6 +31986,29 @@ specification = Specification(
                 ),
             ),
         ),
+        "MeleeTrailsAdditive.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Stat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="MiscAnimated",
+                    type="ref|out",
+                    key="MiscAnimated.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+            ),
+        ),
         "MemoryLineModifiers.dat": File(
             fields=(
                 Field(
@@ -28208,6 +32108,48 @@ specification = Specification(
                 ),
             ),
         ),
+        "MercenaryBuildExtraStats.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Stat",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Level24",
+                    type="int",
+                ),
+                Field(
+                    name="Level68",
+                    type="int",
+                ),
+                Field(
+                    name="Level84",
+                    type="int",
+                ),
+                Field(
+                    name="Category",
+                    type="ref|out",
+                    key="MercenaryBuildStatsCategories.dat",
+                ),
+            ),
+        ),
+        "MercenaryBuildStatsCategories.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+            ),
+        ),
         "MercenaryBuildVisualOverrides.dat": File(
             fields=(
                 Field(
@@ -28238,7 +32180,16 @@ specification = Specification(
                     key="MercenaryClasses.dat",
                 ),
                 Field(
-                    name="Skill1",
+                    name="Skills1",
+                    type="ref|list|ref|out",
+                    key="MercenarySkills.dat",
+                ),
+                Field(
+                    name="Skills2Count",
+                    type="int",
+                ),
+                Field(
+                    name="Skills2",
                     type="ref|list|ref|out",
                     key="MercenarySkills.dat",
                 ),
@@ -28247,24 +32198,15 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Skill2",
-                    type="ref|list|ref|out",
-                    key="MercenarySkills.dat",
-                ),
-                Field(
-                    name="Unknown1",
-                    type="int",
-                ),
-                Field(
                     name="Data0",
                     type="ref|list|byte",
                 ),
                 Field(
-                    name="Unknown2",
+                    name="Skills3Count",
                     type="int",
                 ),
                 Field(
-                    name="Skill3",
+                    name="Skills3",
                     type="ref|list|ref|out",
                     key="MercenarySkills.dat",
                 ),
@@ -28286,28 +32228,31 @@ specification = Specification(
                     type="ushort",
                 ),
                 Field(
-                    name="BuildName",
+                    name="Name",
                     type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="IsInfamous",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
                 ),
                 Field(
                     name="Unknown3",
                     type="int",
                 ),
                 Field(
-                    name="Infamous",
-                    type="bool",
-                ),
-                Field(
-                    name="IdleSkill",
-                    type="ref|out",
-                    key="MercenarySkills.dat",
-                ),
-                Field(
-                    name="Unknown4",
-                    type="ref|string",
-                ),
-                Field(
                     name="Data2",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="Data3",
                     type="ref|list|ref|string",
                 ),
                 Field(
@@ -28319,6 +32264,11 @@ specification = Specification(
                     name="WieldableTypes",
                     type="ref|list|ref|out",
                     key="MercenaryWieldableTypes.dat",
+                ),
+                Field(
+                    name="ExtraStats",
+                    type="ref|list|ref|out",
+                    key="MercenaryBuildExtraStats.dat",
                 ),
             ),
         ),
@@ -28372,6 +32322,47 @@ specification = Specification(
                     type="ref|out",
                     key="MonsterVarieties.dat",
                 ),
+                Field(
+                    name="HouseSpawnChanceStats",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="AttributeSpawnChanceStats",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="HouseName",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "MercenaryCompanionVarieties.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="MonsterVariety",
+                    type="ref|out",
+                    key="MonsterVarieties.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+            ),
+        ),
+        "MercenaryDisabledUniques.dat": File(
+            fields=(
+                Field(
+                    name="UniqueName",
+                    type="ref|out",
+                    key="Words.dat",
+                ),
             ),
         ),
         "MercenaryFlavourText.dat": File(
@@ -28424,22 +32415,6 @@ specification = Specification(
                 ),
             ),
         ),
-        "MercenaryRenownLevels.dat": File(
-            fields=(
-                Field(
-                    name="RenownLevel",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown0",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown1",
-                    type="int",
-                ),
-            ),
-        ),
         "MercenarySkillFamilies.dat": File(
             fields=(
                 Field(
@@ -28451,7 +32426,7 @@ specification = Specification(
         "MercenarySkills.dat": File(
             fields=(
                 Field(
-                    name="Id",
+                    name="GrantedEffect",
                     type="ref|out",
                     key="GrantedEffects.dat",
                 ),
@@ -28466,7 +32441,7 @@ specification = Specification(
                     key="MercenarySupports.dat",
                 ),
                 Field(
-                    name="SecondaryGrantedEffect",
+                    name="EncounterGrantedEffect",
                     type="ref|out",
                     key="GrantedEffects.dat",
                 ),
@@ -28479,11 +32454,11 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Unknown0",
+                    name="RequiredLevel",
                     type="int",
                 ),
                 Field(
-                    name="Unknown1",
+                    name="Unknown0",
                     type="int",
                 ),
                 Field(
@@ -28536,7 +32511,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Stat",
+                    name="Stats",
                     type="ref|list|ref|out",
                     key="Stats.dat",
                 ),
@@ -28562,7 +32537,7 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Variant",
+                    name="Tier",
                     type="int",
                 ),
                 Field(
@@ -28772,6 +32747,24 @@ specification = Specification(
                     name="Description",
                     type="ref|string",
                 ),
+                Field(
+                    name="Unknown3",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                    key="WieldableClasses.dat",
+                ),
+                Field(
+                    name="Keys1",
+                    type="ref|list|ref|out",
+                    key="WieldableClasses.dat",
+                ),
+                Field(
+                    name="Keys2",
+                    type="ref|list|ref|out",
+                ),
             ),
         ),
         "MicrotransactionCharacterPortraitVariations.dat": File(
@@ -28780,6 +32773,10 @@ specification = Specification(
                     name="MtxTypeGameSpecific",
                     type="ref|out",
                     key="MtxTypeGameSpecific.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
                 ),
             ),
         ),
@@ -29130,6 +33127,30 @@ specification = Specification(
                 ),
             ),
         ),
+        "MicrotransactionMerchantStashVariations.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+            ),
+        ),
         "MicrotransactionObjectEffects.dat": File(
             fields=(
                 Field(
@@ -29270,7 +33291,7 @@ specification = Specification(
                 Field(
                     name="Rarity",
                     type="ref|list|ref|out",
-                    key="MicrotransactionRarityDisplay.dat",
+                    key="Rarity.dat",
                 ),
                 Field(
                     name="Data0",
@@ -29479,9 +33500,8 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="MiscObjectDummy",
-                    type="ref|out",
-                    key="MiscObjects.dat",
+                    name="Unknown5",
+                    type="int",
                 ),
             ),
         ),
@@ -29740,6 +33760,18 @@ specification = Specification(
                 ),
             ),
         ),
+        "MicrotransactionTiers.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|int",
+                ),
+            ),
+        ),
         "MicrotransactionTrackingMapFragmentTypes.dat": File(
             fields=(
                 Field(
@@ -29840,6 +33872,10 @@ specification = Specification(
                     name="Unknown1",
                     type="int",
                 ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
             ),
         ),
         "MinionCommands.dat": File(
@@ -29868,8 +33904,9 @@ specification = Specification(
         "MinionDoublingStatTypes.dat": File(
             fields=(
                 Field(
-                    name="Id",
+                    name="Index",
                     type="int",
+                    unique=True,
                 ),
                 Field(
                     name="Stat",
@@ -29880,6 +33917,10 @@ specification = Specification(
                     name="MinionType",
                     type="ref|out",
                     key="MinionType.dat",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
                 ),
             ),
         ),
@@ -30026,8 +34067,18 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Flag16",
+                    name="Invulnerable",
                     type="bool",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Key2",
+                    type="ref|out",
+                    key="Stats.dat",
                 ),
             ),
         ),
@@ -30050,11 +34101,11 @@ specification = Specification(
                     key="PreloadGroups.dat",
                 ),
                 Field(
-                    name="Unknown0",
+                    name="EffectCategory",
                     type="int",
                 ),
                 Field(
-                    name="Unknown1",
+                    name="Unknown0",
                     type="int",
                 ),
                 Field(
@@ -30079,7 +34130,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Unknown1",
+                    name="Variant",
                     type="int",
                 ),
                 Field(
@@ -30113,6 +34164,10 @@ specification = Specification(
                 Field(
                     name="Unknown1",
                     type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="uint",
                 ),
             ),
         ),
@@ -30208,6 +34263,10 @@ specification = Specification(
                     name="Flag1",
                     type="bool",
                 ),
+                Field(
+                    name="Unknown3",
+                    type="uint",
+                ),
             ),
         ),
         "MiscEffectPacksArtVariations.dat": File(
@@ -30246,16 +34305,16 @@ specification = Specification(
                     key="PreloadGroups.dat",
                 ),
                 Field(
+                    name="EffectHASH32",
+                    type="uint",
+                ),
+                Field(
                     name="Unknown0",
                     type="int",
                 ),
                 Field(
-                    name="Unknown1",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown2",
-                    type="int",
+                    name="ObjectHASH32",
+                    type="uint",
                 ),
             ),
         ),
@@ -30379,6 +34438,38 @@ specification = Specification(
                     name="ProjectileMod",
                     type="ref|list|ref|out",
                     key="MiscProjectileMod.dat",
+                ),
+            ),
+        ),
+        "MiscTimelines.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                    file_path=True,
+                    file_ext=".atl",
+                ),
+            ),
+        ),
+        "MiscTimelinesArtVariations.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
                 ),
             ),
         ),
@@ -30617,7 +34708,7 @@ specification = Specification(
                     key="Tags.dat",
                 ),
                 Field(
-                    name="Flag0",
+                    name="ApplyToExplicit",
                     type="bool",
                 ),
                 Field(
@@ -30625,11 +34716,11 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag1",
+                    name="ApplyToImplicit",
                     type="bool",
                 ),
                 Field(
-                    name="MaxStacks",
+                    name="Multiplier",
                     type="int",
                 ),
             ),
@@ -30703,6 +34794,23 @@ specification = Specification(
                     name="Id",
                     type="ref|string",
                     unique=True,
+                ),
+            ),
+        ),
+        "ModSlotType.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="ClientString",
+                    type="ref|out",
+                    key="ClientStrings.dat",
                 ),
             ),
         ),
@@ -30843,6 +34951,10 @@ specification = Specification(
                     type="ref|list|int",
                 ),
                 Field(
+                    name="Data1",
+                    type="ref|list|int",
+                ),
+                Field(
                     name="MonsterMetadata",
                     type="ref|string",
                 ),
@@ -30933,29 +35045,29 @@ specification = Specification(
                     key="AchievementItems.dat",
                 ),
                 Field(
-                    name="Heist_SubStatValue1",
+                    name="Stat7Min",
                     type="int",
                 ),
                 Field(
-                    name="Heist_SubStatValue2",
+                    name="Stat7Max",
                     type="int",
                 ),
                 Field(
-                    name="Heist_Stat0",
+                    name="Stat7",
                     type="ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Heist_Stat1",
+                    name="Stat8",
                     type="ref|out",
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Heist_AddStatValue1",
+                    name="Stat8Min",
                     type="int",
                 ),
                 Field(
-                    name="Heist_AddStatValue2",
+                    name="Stat8Max",
                     type="int",
                 ),
                 Field(
@@ -30968,71 +35080,71 @@ specification = Specification(
                     key="Tags.dat",
                 ),
                 Field(
-                    name="Flag1",
+                    name="HasHardmodeStatValues",
                     type="bool",
                 ),
                 Field(
-                    name="Unknown1",
+                    name="Stat1MinHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown2",
+                    name="Stat1MaxHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown3",
+                    name="Stat2MinHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown4",
+                    name="Stat2MaxHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown5",
+                    name="Stat3MinHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown6",
+                    name="Stat3MaxHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown7",
+                    name="Stat4MinHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown8",
+                    name="Stat4MaxHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown9",
+                    name="Stat5MinHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown10",
+                    name="Stat5MaxHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown11",
+                    name="Stat6MinHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown12",
+                    name="Stat6MaxHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown13",
+                    name="Stat7MinHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown14",
+                    name="Stat7MaxHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown15",
+                    name="Stat8MinHardmode",
                     type="int",
                 ),
                 Field(
-                    name="Unknown16",
+                    name="Stat8MaxHardmode",
                     type="int",
                 ),
                 Field(
@@ -31055,7 +35167,7 @@ specification = Specification(
                     key="BuffTemplates.dat",
                 ),
                 Field(
-                    name="Unknown17",
+                    name="Unknown1",
                     type="int",
                 ),
                 Field(
@@ -31068,7 +35180,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="IsEssenceOnlyModifier",
+                    name="IsUnscalable",
                     type="bool",
                 ),
                 Field(
@@ -31081,6 +35193,58 @@ specification = Specification(
                 ),
             ),
             virtual_fields=(
+                VirtualField(
+                    name="StatsKey7",
+                    fields=("Stat7",),
+                    alias=True,
+                ),
+                VirtualField(
+                    name="StatsKey8",
+                    fields=("Stat8",),
+                    alias=True,
+                ),
+                VirtualField(
+                    name="Stat7Zip",
+                    fields=(
+                        "StatsKey7",
+                        "Stat7Min",
+                        "Stat7Max",
+                    ),
+                ),
+                VirtualField(
+                    name="Stat8Zip",
+                    fields=(
+                        "StatsKey8",
+                        "Stat8Min",
+                        "Stat8Max",
+                    ),
+                ),
+                VirtualField(
+                    name="StatsKeys",
+                    fields=(
+                        "StatsKey1",
+                        "StatsKey2",
+                        "StatsKey3",
+                        "StatsKey4",
+                        "StatsKey5",
+                        "StatsKey6",
+                        "StatsKey7",
+                        "StatsKey8",
+                    ),
+                ),
+                VirtualField(
+                    name="Stats",
+                    fields=(
+                        "Stat1Zip",
+                        "Stat2Zip",
+                        "Stat3Zip",
+                        "Stat4Zip",
+                        "Stat5Zip",
+                        "Stat6Zip",
+                        "Stat7Zip",
+                        "Stat8Zip",
+                    ),
+                ),
                 VirtualField(
                     name="SpawnWeight",
                     fields=(
@@ -31135,28 +35299,6 @@ specification = Specification(
                         "StatsKey6",
                         "Stat6Min",
                         "Stat6Max",
-                    ),
-                ),
-                VirtualField(
-                    name="StatsKeys",
-                    fields=(
-                        "StatsKey1",
-                        "StatsKey2",
-                        "StatsKey3",
-                        "StatsKey4",
-                        "StatsKey5",
-                        "StatsKey6",
-                    ),
-                ),
-                VirtualField(
-                    name="Stats",
-                    fields=(
-                        "Stat1Zip",
-                        "Stat2Zip",
-                        "Stat3Zip",
-                        "Stat4Zip",
-                        "Stat5Zip",
-                        "Stat6Zip",
                     ),
                 ),
                 VirtualField(
@@ -32613,7 +36755,7 @@ specification = Specification(
                     key="MonsterResistances.dat",
                 ),
                 Field(
-                    name="Flag0",
+                    name="BaseDamageIgnoresAttackSpeed",
                     type="bool",
                 ),
                 Field(
@@ -32923,6 +37065,7 @@ specification = Specification(
                 Field(
                     name="Key0",
                     type="ref|out",
+                    key="AchievementItems.dat",
                 ),
                 Field(
                     name="Unknown15",
@@ -32958,6 +37101,7 @@ specification = Specification(
                 Field(
                     name="Keys1",
                     type="ref|list|ref|out",
+                    key="MultiPartAchievements.dat",
                 ),
                 Field(
                     name="Flag3",
@@ -32968,7 +37112,7 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Flag5",
+                    name="NotSpectre",
                     type="bool",
                 ),
                 Field(
@@ -32997,11 +37141,11 @@ specification = Specification(
                     key="MonsterConditionalEffectPacks.dat",
                 ),
                 Field(
-                    name="Flag6",
+                    name="Flag5",
                     type="bool",
                 ),
                 Field(
-                    name="Flag7",
+                    name="Flag6",
                     type="bool",
                 ),
                 Field(
@@ -33009,7 +37153,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag8",
+                    name="Flag7",
                     type="bool",
                 ),
                 Field(
@@ -33062,7 +37206,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag9",
+                    name="Flag8",
                     type="bool",
                 ),
                 Field(
@@ -33082,7 +37226,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag10",
+                    name="Flag9",
                     type="bool",
                 ),
                 Field(
@@ -33099,7 +37243,7 @@ specification = Specification(
                     type="float",
                 ),
                 Field(
-                    name="Flag11",
+                    name="Flag10",
                     type="bool",
                 ),
                 Field(
@@ -33127,7 +37271,7 @@ specification = Specification(
                     type="ref|out",
                 ),
                 Field(
-                    name="Flag12",
+                    name="Flag11",
                     type="bool",
                 ),
                 Field(
@@ -33135,7 +37279,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag13",
+                    name="Flag12",
                     type="bool",
                 ),
                 Field(
@@ -33161,7 +37305,7 @@ specification = Specification(
                     type="ref|out",
                 ),
                 Field(
-                    name="Flag14",
+                    name="Flag13",
                     type="bool",
                 ),
                 Field(
@@ -33183,6 +37327,10 @@ specification = Specification(
                 Field(
                     name="Unknown42",
                     type="ref|string",
+                ),
+                Field(
+                    name="Keys3",
+                    type="ref|list|ref|out",
                 ),
             ),
             virtual_fields=(
@@ -33850,6 +37998,14 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+                Field(
                     name="Flag0",
                     type="bool",
                 ),
@@ -33901,6 +38057,38 @@ specification = Specification(
                 Field(
                     name="Data2",
                     type="ref|list|int",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                ),
+                Field(
+                    name="Keys1",
+                    type="ref|list|ref|out",
+                ),
+                Field(
+                    name="Keys2",
+                    type="ref|list|ref|out",
+                ),
+                Field(
+                    name="Keys3",
+                    type="ref|list|ref|out",
+                ),
+                Field(
+                    name="Data3",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Data4",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="Data5",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="Data6",
+                    type="ref|list|byte",
                 ),
             ),
         ),
@@ -34059,15 +38247,6 @@ specification = Specification(
                     type="ref|list|int",
                 ),
                 Field(
-                    name="Unknown5",
-                    type="ref|generic",
-                    key="NPCDialogueStyles.dat",
-                ),
-                Field(
-                    name="Unknown6",
-                    type="ref|string",
-                ),
-                Field(
                     name="Data1",
                     type="ref|list|int",
                 ),
@@ -34076,31 +38255,35 @@ specification = Specification(
                     type="ref|list|int",
                 ),
                 Field(
-                    name="Unknown7",
+                    name="Data3",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Unknown5",
                     type="int",
+                ),
+                Field(
+                    name="Unknown6",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown7",
+                    type="ref|string",
                 ),
                 Field(
                     name="Unknown8",
-                    type="int",
+                    type="ref|string",
                 ),
                 Field(
                     name="Unknown9",
-                    type="ref|string",
+                    type="int",
                 ),
                 Field(
                     name="Unknown10",
-                    type="ref|string",
+                    type="int",
                 ),
                 Field(
                     name="Unknown11",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown12",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown13",
                     type="int",
                 ),
                 Field(
@@ -34108,7 +38291,7 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Data3",
+                    name="Data4",
                     type="ref|list|int",
                 ),
             ),
@@ -34249,9 +38432,9 @@ specification = Specification(
                     type="ref|list|int",
                 ),
                 Field(
-                    name="Audio",
+                    name="Currency",
                     type="ref|out",
-                    key="NPCAudio.dat",
+                    key="CurrencyItems.dat",
                 ),
                 Field(
                     name="Unknown0",
@@ -34342,6 +38525,39 @@ specification = Specification(
                 Field(
                     name="Flag1",
                     type="bool",
+                ),
+            ),
+        ),
+        "NPCPromptObjects.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="MiscAnimated1",
+                    type="ref|out",
+                    key="MiscAnimated.dat",
+                ),
+                Field(
+                    name="MiscAnimated2",
+                    type="ref|out",
+                    key="MiscAnimated.dat",
+                ),
+                Field(
+                    name="MiscAnimated3",
+                    type="ref|out",
+                    key="MiscAnimated.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="MinimapIcon",
+                    type="ref|out",
+                    key="MinimapIcons.dat",
                 ),
             ),
         ),
@@ -34610,26 +38826,27 @@ specification = Specification(
                     key="NPCTalkConsoleQuickActions.dat",
                 ),
                 Field(
-                    name="Music1",
-                    type="ref|out",
-                    key="Music.dat",
+                    name="WorldArea1",
+                    type="ref|list|ref|out",
+                    key="WorldAreas.dat",
                 ),
                 Field(
                     name="Unknown2",
                     type="int",
                 ),
                 Field(
-                    name="Keys3",
+                    name="Characters",
                     type="ref|list|ref|out",
+                    key="Characters.dat",
                 ),
                 Field(
                     name="Unknown3",
                     type="int",
                 ),
                 Field(
-                    name="Music2",
+                    name="WorldArea2",
                     type="ref|out",
-                    key="Music.dat",
+                    key="WorldAreas.dat",
                 ),
                 Field(
                     name="Unknown4",
@@ -34670,6 +38887,30 @@ specification = Specification(
                 Field(
                     name="Flag6",
                     type="bool",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown7",
+                    type="int",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown8",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown9",
+                    type="int",
+                ),
+                Field(
+                    name="Keys3",
+                    type="ref|list|ref|out",
                 ),
             ),
         ),
@@ -34803,6 +39044,10 @@ specification = Specification(
                 ),
                 Field(
                     name="Data0",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Data1",
                     type="ref|list|byte",
                 ),
                 Field(
@@ -34846,6 +39091,15 @@ specification = Specification(
                 Field(
                     name="Script",
                     type="ref|string",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                ),
+                Field(
+                    name="Keys1",
+                    type="ref|list|ref|out",
+                    key="Ascendancy.dat",
                 ),
             ),
         ),
@@ -35025,6 +39279,10 @@ specification = Specification(
                     name="Unknown1",
                     type="int",
                 ),
+                Field(
+                    name="Script",
+                    type="ref|string",
+                ),
             ),
         ),
         "NPCVendorDialogueConditions.dat": File(
@@ -35148,6 +39406,15 @@ specification = Specification(
                     name="NPCType",
                     type="ref|out",
                     key="NPCType.dat",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                    key="QuestFlags.dat",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|string",
                 ),
             ),
         ),
@@ -35475,13 +39742,14 @@ specification = Specification(
         "NecropolisPacksPerArea.dat": File(
             fields=(
                 Field(
-                    name="Id",
+                    name="WorldArea",
                     type="ref|out",
-                    key="NecropolisPacks.dat",
+                    key="WorldAreas.dat",
                 ),
                 Field(
-                    name="Keys0",
+                    name="Packs",
                     type="ref|list|ref|out",
+                    key="NecropolisPacks.dat",
                 ),
                 Field(
                     name="Data0",
@@ -35631,6 +39899,11 @@ specification = Specification(
                 ),
                 Field(
                     name="BuffDefinition2Stats",
+                    type="ref|list|ref|out",
+                    key="Stats.dat",
+                ),
+                Field(
+                    name="Keys0",
                     type="ref|list|ref|out",
                     key="Stats.dat",
                 ),
@@ -35832,6 +40105,14 @@ specification = Specification(
                 ),
             ),
         ),
+        "Pacts.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+            ),
+        ),
         "PantheonPanelLayout.dat": File(
             fields=(
                 Field(
@@ -35932,7 +40213,7 @@ specification = Specification(
                     key="QuestFlags.dat",
                 ),
                 Field(
-                    name="Flag0",
+                    name="IsDisabled",
                     type="bool",
                 ),
                 Field(
@@ -36127,6 +40408,11 @@ specification = Specification(
                 Field(
                     name="Radius",
                     type="int",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                    key="ClientStrings.dat",
                 ),
             ),
         ),
@@ -36333,19 +40619,6 @@ specification = Specification(
                 ),
             ),
         ),
-        "PassiveSkillFilterGroups.dat": File(
-            fields=(
-                Field(
-                    name="Id",
-                    type="ref|string",
-                    unique=True,
-                ),
-                Field(
-                    name="Name",
-                    type="ref|string",
-                ),
-            ),
-        ),
         "PassiveSkillFilterOptions.dat": File(
             fields=(
                 Field(
@@ -36354,42 +40627,42 @@ specification = Specification(
                     unique=True,
                 ),
                 Field(
-                    name="Filters",
-                    type="ref|string",
-                ),
-                Field(
-                    name="FilterGroup",
+                    name="FilterCatagory",
                     type="ref|out",
-                    key="PassiveSkillFilterGroups.dat",
-                ),
-                Field(
-                    name="Unknown0",
-                    type="int",
+                    key="PassiveSkillFilterCatagories.dat",
                 ),
                 Field(
                     name="Name",
                     type="ref|string",
                 ),
                 Field(
-                    name="Flag0",
-                    type="bool",
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+            ),
+        ),
+        "PassiveSkillMasteryArt.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
                 ),
                 Field(
-                    name="Flag1",
-                    type="bool",
+                    name="InactiveIcon",
+                    type="ref|string",
+                    file_path=True,
+                    file_ext=".dds",
                 ),
                 Field(
-                    name="Flag2",
-                    type="bool",
+                    name="ActiveIcon",
+                    type="ref|string",
+                    file_path=True,
+                    file_ext=".dds",
                 ),
                 Field(
-                    name="Flag3",
-                    type="bool",
-                ),
-                Field(
-                    name="KeywordPopup",
-                    type="ref|out",
-                    key="KeywordPopups.dat",
+                    name="ActiveEffectImage",
+                    type="ref|string",
                 ),
             ),
         ),
@@ -36560,6 +40833,11 @@ specification = Specification(
                     type="ref|out",
                     key="PassiveSkills.dat",
                 ),
+                Field(
+                    name="TattooBlockingPassive",
+                    type="ref|list|ref|out",
+                    key="PassiveSkills.dat",
+                ),
             ),
             virtual_fields=(
                 VirtualField(
@@ -36571,6 +40849,46 @@ specification = Specification(
                     name="AllocatedPassiveSkillKey",
                     fields=("AllocatedPassiveSkill",),
                     alias=True,
+                ),
+            ),
+        ),
+        "PassiveSkillQuestStaticRewards.dat": File(
+            fields=(
+                Field(
+                    name="PassiveSkill1",
+                    type="ref|out",
+                    key="PassiveSkills.dat",
+                ),
+                Field(
+                    name="QuestFlag1",
+                    type="ref|out",
+                    key="QuestFlags.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="QuestFlag2",
+                    type="ref|out",
+                    key="QuestFlags.dat",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|string",
+                ),
+                Field(
+                    name="PassiveSkill2",
+                    type="ref|out",
+                    key="PassiveSkills.dat",
                 ),
             ),
         ),
@@ -36684,6 +41002,63 @@ specification = Specification(
                 ),
             ),
         ),
+        "PassiveSkillTreeConnectionArtDescriptions.dat": File(
+            fields=(
+                Field(
+                    name="ConnectionArt",
+                    type="ref|out",
+                    key="PassiveSkillTreeConnectionArt.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="float",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="float",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+            ),
+        ),
+        "PassiveSkillTreeGroupBackgroundArt.dat": File(
+            fields=(
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Small",
+                    type="ref|string",
+                ),
+                Field(
+                    name="SmallBlank",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Medium",
+                    type="ref|string",
+                ),
+                Field(
+                    name="MediumBlank",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Large",
+                    type="ref|string",
+                ),
+                Field(
+                    name="LargeBlank",
+                    type="ref|string",
+                ),
+            ),
+        ),
         "PassiveSkillTreeMasteryArt.dat": File(
             fields=(
                 Field(
@@ -36737,6 +41112,31 @@ specification = Specification(
                 Field(
                     name="Header",
                     type="ref|string",
+                ),
+            ),
+        ),
+        "PassiveSkillTreeNodeSounds.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="SoundEffect",
+                    type="ref|out",
+                    key="SoundEffects.dat",
+                ),
+                Field(
+                    name="Key2",
+                    type="ref|out",
                 ),
             ),
         ),
@@ -37144,11 +41544,6 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="ReminderStrings",
-                    type="ref|list|ref|out",
-                    key="ReminderText.dat",
-                ),
-                Field(
                     name="SkillPointsGranted",
                     type="int",
                 ),
@@ -37285,7 +41680,7 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Flag3",
+                    name="HideConnection",
                     type="bool",
                 ),
                 Field(
@@ -37299,7 +41694,7 @@ specification = Specification(
                     key="Ascendancy.dat",
                 ),
                 Field(
-                    name="Flag4",
+                    name="Flag3",
                     type="bool",
                 ),
                 Field(
@@ -37308,7 +41703,7 @@ specification = Specification(
                     key="PassiveSkillTreeNodeFrameArt.dat",
                 ),
                 Field(
-                    name="Flag5",
+                    name="Flag4",
                     type="bool",
                 ),
                 Field(
@@ -37316,7 +41711,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag6",
+                    name="Flag5",
                     type="bool",
                 ),
                 Field(
@@ -37329,15 +41724,15 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag7",
+                    name="Flag6",
                     type="bool",
                 ),
                 Field(
-                    name="StatValue6",
+                    name="Stat6Value",
                     type="int",
                 ),
                 Field(
-                    name="StatValue7",
+                    name="Stat7Value",
                     type="int",
                 ),
                 Field(
@@ -37349,8 +41744,9 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Key0",
+                    name="VariantType",
                     type="ref|out",
+                    key="PassiveSkillVariantTypes.dat",
                 ),
                 Field(
                     name="Unknown11",
@@ -37365,6 +41761,35 @@ specification = Specification(
                     name="Requirement",
                     type="ref|out",
                     key="ClientStrings.dat",
+                ),
+                Field(
+                    name="Flag7",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag8",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag9",
+                    type="bool",
+                ),
+                Field(
+                    name="GrantedItem",
+                    type="ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+                Field(
+                    name="Flag10",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag11",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown12",
+                    type="ref|string",
                 ),
             ),
             virtual_fields=(
@@ -37386,6 +41811,8 @@ specification = Specification(
                         "Stat3Value",
                         "Stat4Value",
                         "Stat5Value",
+                        "Stat6Value",
+                        "Stat7Value",
                     ),
                 ),
                 VirtualField(
@@ -37632,12 +42059,12 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag2",
-                    type="bool",
-                ),
-                Field(
                     name="Key0",
                     type="ref|out",
+                ),
+                Field(
+                    name="Flag2",
+                    type="bool",
                 ),
                 Field(
                     name="Flag3",
@@ -37648,10 +42075,6 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Flag5",
-                    type="bool",
-                ),
-                Field(
                     name="Unknown1",
                     type="ref|string",
                 ),
@@ -37659,6 +42082,37 @@ specification = Specification(
                     name="ReviveEffect",
                     type="ref|out",
                     key="MicrotransactionReviveEffects.dat",
+                ),
+            ),
+        ),
+        "PlacementLocationDialogue.dat": File(
+            fields=(
+                Field(
+                    name="ConquerorsTroopType",
+                    type="ref|out",
+                    key="ConquerorsTroopTypes.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="NPCTextAudio",
+                    type="ref|list|ref|out",
+                    key="NPCTextAudio.dat",
+                ),
+                Field(
+                    name="SoundEffect",
+                    type="ref|out",
+                    key="SoundEffects.dat",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
                 ),
             ),
         ),
@@ -37759,6 +42213,20 @@ specification = Specification(
                 ),
             ),
         ),
+        "PoiseTypes.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="BuffCustomConsumption",
+                    type="ref|out",
+                    key="BuffCustomConsumptions.dat",
+                ),
+            ),
+        ),
         "PortalAudio.dat": File(
             fields=(
                 Field(
@@ -37831,6 +42299,15 @@ specification = Specification(
                     name="GroundEffect",
                     type="ref|list|ref|out",
                     key="GroundEffects.dat",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                    key="SkillWeaponEffects.dat",
+                ),
+                Field(
+                    name="Keys1",
+                    type="ref|list|ref|out",
                 ),
             ),
         ),
@@ -37969,21 +42446,23 @@ specification = Specification(
                 Field(
                     name="ProjectileSpeed",
                     type="int",
+                    description="Raw speed. The client multiplies this by 0.092 to get world units per second",
                 ),
                 Field(
-                    name="Flag0",
+                    name="UseTargetLocation",
                     type="bool",
+                    description="Projectile ends at point where user clicks on the screen",
                 ),
                 Field(
-                    name="Unknown0",
+                    name="CollisionRadius",
                     type="int",
                 ),
                 Field(
-                    name="Flag1",
+                    name="RandomizeVisualRotationOnSpawn",
                     type="bool",
                 ),
                 Field(
-                    name="Flag2",
+                    name="Flag0",
                     type="bool",
                 ),
                 Field(
@@ -37998,15 +42477,16 @@ specification = Specification(
                     key="MiscAnimated.dat",
                 ),
                 Field(
-                    name="Unknown1",
+                    name="CollisionCandidateRadius",
                     type="int",
+                    description="Wider radius used to find collision candidates",
                 ),
                 Field(
-                    name="Flag3",
+                    name="ApplyProjectileSpeedToAuxiliarySpeed",
                     type="bool",
                 ),
                 Field(
-                    name="Flag4",
+                    name="AuxiliarySpeedCannotBeBelowBase",
                     type="bool",
                 ),
                 Field(
@@ -38022,19 +42502,19 @@ specification = Specification(
                     file_ext=".ao",
                 ),
                 Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
                     name="Unknown2",
                     type="int",
                 ),
                 Field(
                     name="Unknown3",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown4",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown5",
                     type="int",
                 ),
                 Field(
@@ -38048,39 +42528,39 @@ specification = Specification(
                     key="MiscAnimated.dat",
                 ),
                 Field(
-                    name="Unknown6",
+                    name="Unknown4",
                     type="int",
                 ),
                 Field(
-                    name="Unknown7",
+                    name="Unknown5",
                     type="int",
                 ),
                 Field(
-                    name="Unknown8",
+                    name="VisualScaleMinPercent",
                     type="int",
                 ),
                 Field(
-                    name="Unknown9",
+                    name="VisualScaleMaxPercent",
                     type="int",
                 ),
                 Field(
-                    name="Unknown10",
+                    name="MiscEffectPackArtVariation",
                     type="int",
                 ),
                 Field(
-                    name="Data0",
+                    name="FizzleAnimationNames",
                     type="ref|list|ref|string",
                 ),
                 Field(
-                    name="Flag5",
+                    name="InheritOwnerVisualScale",
                     type="bool",
                 ),
                 Field(
-                    name="Data1",
+                    name="CollisionBehaviourFlags",
                     type="ref|list|int",
                 ),
                 Field(
-                    name="Unknown11",
+                    name="Unknown6",
                     type="ref|string",
                 ),
                 Field(
@@ -38099,11 +42579,11 @@ specification = Specification(
                     key="DamageEffectVariations.dat",
                 ),
                 Field(
-                    name="Flag6",
+                    name="Flag1",
                     type="bool",
                 ),
                 Field(
-                    name="Unknown12",
+                    name="Unknown7",
                     type="ref|string",
                 ),
                 Field(
@@ -38112,7 +42592,7 @@ specification = Specification(
                     key="DamageEffectVariations.dat",
                 ),
                 Field(
-                    name="Unknown13",
+                    name="Unknown8",
                     type="ref|string",
                 ),
                 Field(
@@ -38121,19 +42601,19 @@ specification = Specification(
                     key="BallisticBounceOverride.dat",
                 ),
                 Field(
-                    name="Unknown14",
+                    name="Unknown9",
                     type="ref|string",
                 ),
                 Field(
-                    name="Data2",
+                    name="Data0",
                     type="ref|list|ref|string",
                 ),
                 Field(
-                    name="Data3",
+                    name="Data1",
                     type="ref|list|ref|string",
                 ),
                 Field(
-                    name="Flag7",
+                    name="Flag2",
                     type="bool",
                 ),
             ),
@@ -38232,9 +42712,9 @@ specification = Specification(
                     key="QuestRewardType.dat",
                 ),
                 Field(
-                    name="QuestFlag",
+                    name="WorldAreas",
                     type="ref|list|ref|out",
-                    key="QuestFlags.dat",
+                    key="WorldAreas.dat",
                 ),
             ),
         ),
@@ -38246,8 +42726,9 @@ specification = Specification(
                     unique=True,
                 ),
                 Field(
-                    name="QuestStates",
-                    type="ref|list|int",
+                    name="QuestFlags",
+                    type="ref|list|ref|out",
+                    key="QuestFlags.dat",
                 ),
                 Field(
                     name="Data0",
@@ -38404,6 +42885,10 @@ specification = Specification(
                     type="ref|out",
                     key="BuffVisuals.dat",
                 ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
             ),
         ),
         "QuestRewardOffers.dat": File(
@@ -38472,6 +42957,10 @@ specification = Specification(
                     name="Unknown1",
                     type="int",
                 ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
             ),
         ),
         "QuestRewardType.dat": File(
@@ -38519,20 +43008,9 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Unknown0",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown1",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown2",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown3",
-                    type="int",
+                    name="Characters",
+                    type="ref|list|ref|out",
+                    key="Characters.dat",
                 ),
                 Field(
                     name="Reward",
@@ -38549,32 +43027,17 @@ specification = Specification(
                     key="Rarity.dat",
                 ),
                 Field(
-                    name="Unknown4",
+                    name="Unknown0",
                     type="int",
                 ),
                 Field(
-                    name="Unknown5",
-                    type="int",
+                    name="Unknown1",
+                    type="ref|string",
                 ),
                 Field(
-                    name="Unknown6",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown7",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown8",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown9",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown10",
-                    type="int",
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                    key="Mods.dat",
                 ),
                 Field(
                     name="RewardStack",
@@ -38593,39 +43056,11 @@ specification = Specification(
                     type="ref|list|byte",
                 ),
                 Field(
-                    name="Unknown11",
+                    name="Unknown2",
                     type="int",
                 ),
                 Field(
-                    name="Unknown12",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown13",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown14",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown15",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown16",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown17",
-                    type="int",
-                ),
-                Field(
-                    name="Key0",
-                    type="ref|out",
-                ),
-                Field(
-                    name="Unknown18",
+                    name="Unknown3",
                     type="int",
                 ),
                 Field(
@@ -38633,12 +43068,41 @@ specification = Specification(
                     type="ref|list|byte",
                 ),
                 Field(
-                    name="Unknown19",
+                    name="Unknown4",
+                    type="int",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Unknown5",
+                    type="int",
+                ),
+                Field(
+                    name="Data2",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="Unknown6",
                     type="int",
                 ),
                 Field(
                     name="Flag2",
                     type="bool",
+                ),
+                Field(
+                    name="Flag3",
+                    type="bool",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="QuestFlag",
+                    type="ref|out",
+                    key="QuestFlags.dat",
                 ),
             ),
         ),
@@ -38736,6 +43200,15 @@ specification = Specification(
                     name="Flag3",
                     type="bool",
                 ),
+                Field(
+                    name="Flag4",
+                    type="bool",
+                ),
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                    key="EndgameMapAtlas.dat",
+                ),
             ),
             virtual_fields=(
                 VirtualField(
@@ -38758,8 +43231,9 @@ specification = Specification(
                     key="QuestFlags.dat",
                 ),
                 Field(
-                    name="Unknown0",
+                    name="WeaponPassives",
                     type="int",
+                    description="Weapon set passive skill points the reward grants",
                 ),
                 Field(
                     name="RewardStats",
@@ -38776,7 +43250,7 @@ specification = Specification(
                     key="Quest.dat",
                 ),
                 Field(
-                    name="Unknown1",
+                    name="Unknown0",
                     type="int",
                 ),
                 Field(
@@ -38785,7 +43259,7 @@ specification = Specification(
                     key="ClientStrings.dat",
                 ),
                 Field(
-                    name="Unknown2",
+                    name="Unknown1",
                     type="int",
                 ),
                 Field(
@@ -38793,9 +43267,9 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Achievement",
+                    name="CompletionNotification",
                     type="ref|out",
-                    key="QuestAchievements.dat",
+                    key="CompletionNotifications.dat",
                 ),
             ),
         ),
@@ -39084,23 +43558,12 @@ specification = Specification(
                     key="ItemClasses.dat",
                 ),
                 Field(
+                    name="Currency",
+                    type="ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+                Field(
                     name="Unknown0",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown1",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown2",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown3",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown4",
                     type="int",
                 ),
             ),
@@ -39142,6 +43605,26 @@ specification = Specification(
                     type="ref|string",
                     file_path=True,
                     file_ext=".dds",
+                ),
+            ),
+        ),
+        "RelicStashTabSubGroup.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="ButtonArt",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="SubTab",
+                    type="bool",
                 ),
             ),
         ),
@@ -39188,6 +43671,20 @@ specification = Specification(
                 Field(
                     name="Penalty",
                     type="int",
+                ),
+            ),
+        ),
+        "RitualAreaCompletionFlags.dat": File(
+            fields=(
+                Field(
+                    name="WorldArea",
+                    type="ref|out",
+                    key="WorldAreas.dat",
+                ),
+                Field(
+                    name="QuestFlag",
+                    type="ref|out",
+                    key="QuestFlags.dat",
                 ),
             ),
         ),
@@ -39295,6 +43792,26 @@ specification = Specification(
                 ),
                 Field(
                     name="Unknown15",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown16",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown17",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown18",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown19",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown20",
                     type="int",
                 ),
             ),
@@ -39515,6 +44032,38 @@ specification = Specification(
                 Field(
                     name="MiniIcon",
                     type="ref|string",
+                ),
+            ),
+        ),
+        "RitualWorldAreaGroups.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                    key="WorldAreas.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Boss",
+                    type="ref|list|ref|out",
+                    key="MonsterVarieties.dat",
+                ),
+                Field(
+                    name="CompletionQuestFlag",
+                    type="ref|out",
+                    key="QuestFlags.dat",
+                ),
+                Field(
+                    name="BossStandalone",
+                    type="ref|list|ref|out",
+                    key="MonsterVarieties.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
                 ),
             ),
         ),
@@ -40323,6 +44872,23 @@ specification = Specification(
                 ),
             ),
         ),
+        "SearchWordVariants.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|ref|string",
+                ),
+            ),
+        ),
         "SentinelCraftingCurrency.dat": File(
             fields=(
                 Field(
@@ -40657,6 +45223,24 @@ specification = Specification(
                 ),
             ),
         ),
+        "ShapeShiftCharacterEffectReplacements.dat": File(
+            fields=(
+                Field(
+                    name="VisualIdentity",
+                    type="ref|out",
+                    key="ItemVisualIdentity.dat",
+                ),
+                Field(
+                    name="ShapeshiftForm",
+                    type="ref|out",
+                    key="ShapeShiftForms.dat",
+                ),
+                Field(
+                    name="EffectReplacement",
+                    type="ref|string",
+                ),
+            ),
+        ),
         "ShapeShiftFormClones.dat": File(
             fields=(
                 Field(
@@ -40866,6 +45450,24 @@ specification = Specification(
                     type="ref|string",
                     file_path=True,
                     file_ext=".ao",
+                ),
+            ),
+        ),
+        "ShaperApparitionAbility.dat": File(
+            fields=(
+                Field(
+                    name="Index",
+                    type="int",
+                    unique=True,
+                ),
+                Field(
+                    name="GrantedEffect",
+                    type="ref|out",
+                    key="GrantedEffects.dat",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
                 ),
             ),
         ),
@@ -41207,6 +45809,10 @@ specification = Specification(
                     type="ref|out",
                     key="BuffTemplates.dat",
                 ),
+                Field(
+                    name="Unknown3",
+                    type="ref|string",
+                ),
             ),
         ),
         "SigilDisplay.dat": File(
@@ -41420,6 +46026,14 @@ specification = Specification(
                     type="ref|out",
                     key="Stats.dat",
                 ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                ),
+                Field(
+                    name="Keys1",
+                    type="ref|list|ref|out",
+                ),
             ),
         ),
         "SkillCraftingData.dat": File(
@@ -41465,6 +46079,25 @@ specification = Specification(
                 Field(
                     name="HASH32",
                     type="uint",
+                ),
+            ),
+        ),
+        "SkillGemCombinationSupports.dat": File(
+            fields=(
+                Field(
+                    name="SkillGem1",
+                    type="ref|out",
+                    key="SkillGems.dat",
+                ),
+                Field(
+                    name="SkillGem2",
+                    type="ref|out",
+                    key="SkillGems.dat",
+                ),
+                Field(
+                    name="SkillGems",
+                    type="ref|list|ref|out",
+                    key="SkillGems.dat",
                 ),
             ),
         ),
@@ -41617,11 +46250,11 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag0",
+                    name="RegisterPrimaryGrantedEffect",
                     type="bool",
                 ),
                 Field(
-                    name="Flag1",
+                    name="RegisterSecondaryGrantedEffect",
                     type="bool",
                 ),
                 Field(
@@ -41658,7 +46291,7 @@ specification = Specification(
                     key="MicrotransactionSkillGemEffectSlotTypes.dat",
                 ),
                 Field(
-                    name="Flag2",
+                    name="Flag0",
                     type="bool",
                 ),
                 Field(
@@ -41667,7 +46300,7 @@ specification = Specification(
                     key="GemEffects.dat",
                 ),
                 Field(
-                    name="Flag3",
+                    name="Flag1",
                     type="bool",
                 ),
                 Field(
@@ -41691,7 +46324,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag4",
+                    name="Flag2",
                     type="bool",
                 ),
                 Field(
@@ -41699,7 +46332,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag5",
+                    name="Flag3",
                     type="bool",
                 ),
                 Field(
@@ -41725,15 +46358,15 @@ specification = Specification(
                     key="SkillGems.dat",
                 ),
                 Field(
+                    name="Flag4",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag5",
+                    type="bool",
+                ),
+                Field(
                     name="Flag6",
-                    type="bool",
-                ),
-                Field(
-                    name="Flag7",
-                    type="bool",
-                ),
-                Field(
-                    name="Flag8",
                     type="bool",
                 ),
             ),
@@ -41808,6 +46441,27 @@ specification = Specification(
                 ),
             ),
         ),
+        "SkillMiscAnimatedAudioParameters.dat": File(
+            fields=(
+                Field(
+                    name="ActiveSkill",
+                    type="ref|out",
+                    key="ActiveSkills.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|ref|string",
+                ),
+                Field(
+                    name="Data1",
+                    type="ref|list|int",
+                ),
+            ),
+        ),
         "SkillMorphDisplay.dat": File(
             fields=(
                 Field(
@@ -41850,14 +46504,24 @@ specification = Specification(
                     name="Flag1",
                     type="bool",
                 ),
+            ),
+        ),
+        "SkillMorphRebind.dat": File(
+            fields=(
                 Field(
-                    name="ActiveSkill",
+                    name="ActiveSkill1",
                     type="ref|out",
                     key="ActiveSkills.dat",
                 ),
                 Field(
-                    name="Flag2",
-                    type="bool",
+                    name="ActiveSkill2",
+                    type="ref|out",
+                    key="ActiveSkills.dat",
+                ),
+                Field(
+                    name="BuffDefinitions",
+                    type="ref|list|ref|out",
+                    key="BuffDefinitions.dat",
                 ),
             ),
         ),
@@ -41943,6 +46607,18 @@ specification = Specification(
                     name="Unknown1",
                     type="float",
                 ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key2",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Flag11",
+                    type="bool",
+                ),
             ),
             virtual_fields=(
                 VirtualField(
@@ -42009,6 +46685,10 @@ specification = Specification(
                     name="Unknown1",
                     type="int",
                 ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
             ),
         ),
         "SkillWeaponEffectsArtVariations.dat": File(
@@ -42024,8 +46704,11 @@ specification = Specification(
                 ),
                 Field(
                     name="Unknown0",
-                    type="ref|generic",
-                    key="SkillWeaponEffectsArtVariations.dat",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
                 ),
             ),
         ),
@@ -42143,6 +46826,19 @@ specification = Specification(
                 ),
             ),
         ),
+        "SocketedItemArtOverrides.dat": File(
+            fields=(
+                Field(
+                    name="BaseItemType",
+                    type="ref|out",
+                    key="BaseItemTypes.dat",
+                ),
+                Field(
+                    name="Override",
+                    type="ref|string",
+                ),
+            ),
+        ),
         "SoulCoreLimits.dat": File(
             fields=(
                 Field(
@@ -42181,8 +46877,9 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Unknown0",
+                    name="ItemClassFlag",
                     type="int",
+                    description="ItemClassFlags index the item class needs, 8 for none",
                 ),
             ),
         ),
@@ -42278,15 +46975,15 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Flag0",
+                    name="CanSocketInMartialArtistSlots",
                     type="bool",
                 ),
                 Field(
-                    name="Flag1",
+                    name="CanSocketInUniqueItems",
                     type="bool",
                 ),
                 Field(
-                    name="Flag2",
+                    name="CanSocketInJewellery",
                     type="bool",
                 ),
                 Field(
@@ -42295,7 +46992,11 @@ specification = Specification(
                     key="ClientStrings2.dat",
                 ),
                 Field(
-                    name="Flag3",
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="CanSocketInCorruptedSanctified",
                     type="bool",
                 ),
             ),
@@ -42511,6 +47212,18 @@ specification = Specification(
                 ),
             ),
         ),
+        "SpecialRarePacksPerArea.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="Key1",
+                    type="ref|out",
+                ),
+            ),
+        ),
         "SpecialRooms.dat": File(
             fields=(
                 Field(
@@ -42628,9 +47341,8 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="InvisibleMonster",
+                    name="Keys0",
                     type="ref|list|ref|out",
-                    key="MonsterVarieties.dat",
                 ),
                 Field(
                     name="Data0",
@@ -42854,6 +47566,10 @@ specification = Specification(
                     type="ref|string",
                     unique=True,
                 ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
             ),
         ),
         "StatVisuals.dat": File(
@@ -42995,8 +47711,9 @@ specification = Specification(
         "StatisticTrackingMicrotransactionOnEnteringArea.dat": File(
             fields=(
                 Field(
-                    name="Key0",
+                    name="Area",
                     type="ref|out",
+                    key="WorldAreas.dat",
                     unique=True,
                 ),
                 Field(
@@ -43038,8 +47755,9 @@ specification = Specification(
         "StatisticTrackingMicrotransactionsOnKill.dat": File(
             fields=(
                 Field(
-                    name="Key0",
+                    name="Monster",
                     type="ref|out",
+                    key="MonsterVarieties.dat",
                     unique=True,
                 ),
                 Field(
@@ -43102,6 +47820,10 @@ specification = Specification(
                     name="Flag2",
                     type="bool",
                 ),
+                Field(
+                    name="Flag3",
+                    type="bool",
+                ),
             ),
         ),
         "Stats.dat": File(
@@ -43112,8 +47834,9 @@ specification = Specification(
                     unique=True,
                 ),
                 Field(
-                    name="Flag0",
+                    name="IsPublic",
                     type="bool",
+                    description="Sends changes to registered external stat listeners",
                 ),
                 Field(
                     name="IsLocal",
@@ -43128,8 +47851,9 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Flag1",
+                    name="IsParty",
                     type="bool",
+                    description="Routes changes into the party-visible stat update list",
                 ),
                 Field(
                     name="IsVirtual",
@@ -43146,8 +47870,9 @@ specification = Specification(
                     key="Stats.dat",
                 ),
                 Field(
-                    name="Flag2",
+                    name="IsProxied",
                     type="bool",
+                    description="Propagates changes into child or layered stat containers for recalculation",
                 ),
                 Field(
                     name="HASH32",
@@ -43165,17 +47890,17 @@ specification = Specification(
                     key="PassiveSkillStatCategories.dat",
                 ),
                 Field(
-                    name="Flag3",
+                    name="CannotGrantToMinion",
                     type="bool",
                 ),
                 Field(
-                    name="Flag4",
+                    name="IsApplyDamageFunctionStat",
                     type="bool",
+                    description="Marks stats that are registered by ApplyDamageFunctions",
                 ),
                 Field(
                     name="IsScalable",
                     type="bool",
-                    description="If not, displayed in advanced mod description as ' — Unscalable Value'",
                 ),
                 Field(
                     name="ContextFlags",
@@ -43333,6 +48058,10 @@ specification = Specification(
                     type="ref|list|ref|out",
                     key="Stats.dat",
                 ),
+                Field(
+                    name="Flag2",
+                    type="bool",
+                ),
             ),
         ),
         "SuicideExplosion.dat": File(
@@ -43426,8 +48155,9 @@ specification = Specification(
                     unique=True,
                 ),
                 Field(
-                    name="Unknown0",
+                    name="GameObjectRegisterKey",
                     type="int",
+                    description="Fallback key used to load game-object resources when MonsterVarietiesKey is null",
                 ),
                 Field(
                     name="SummonEffect",
@@ -43443,11 +48173,11 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Unknown1",
+                    name="Unknown0",
                     type="int",
                 ),
                 Field(
-                    name="Unknown2",
+                    name="Unknown1",
                     type="int",
                 ),
                 Field(
@@ -43455,16 +48185,17 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="ModFamily",
+                    name="BuffDefinition",
                     type="ref|out",
-                    key="ModFamily.dat",
+                    key="BuffDefinitions.dat",
                 ),
                 Field(
-                    name="Key0",
+                    name="BuffVisual",
                     type="ref|out",
+                    key="BuffVisuals.dat",
                 ),
                 Field(
-                    name="Unknown3",
+                    name="Unknown2",
                     type="int",
                 ),
                 Field(
@@ -43472,11 +48203,11 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Unknown4",
+                    name="Unknown3",
                     type="int",
                 ),
                 Field(
-                    name="Unknown5",
+                    name="Unknown4",
                     type="ref|string",
                 ),
                 Field(
@@ -43488,7 +48219,7 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Unknown6",
+                    name="Unknown5",
                     type="int",
                 ),
             ),
@@ -44230,6 +48961,22 @@ specification = Specification(
                     name="Unknown19",
                     type="int",
                 ),
+                Field(
+                    name="Unknown20",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown21",
+                    type="int",
+                ),
+                Field(
+                    name="Flag10",
+                    type="bool",
+                ),
+                Field(
+                    name="Data1",
+                    type="ref|list|byte",
+                ),
             ),
         ),
         "TacticianTotemBuffs.dat": File(
@@ -44540,13 +49287,18 @@ specification = Specification(
         "TencentAutoLootPetCurrencies.dat": File(
             fields=(
                 Field(
-                    name="BaseItemTypesKey",
-                    type="ref|out",
-                    key="BaseItemTypes.dat",
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
                 ),
                 Field(
-                    name="Flag0",
-                    type="bool",
+                    name="CurrencyItems",
+                    type="ref|list|ref|out",
+                    key="CurrencyItems.dat",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
                 ),
                 Field(
                     name="Data0",
@@ -44557,9 +49309,32 @@ specification = Specification(
         "TencentAutoLootPetCurrenciesExcludable.dat": File(
             fields=(
                 Field(
-                    name="BaseItemTypesKey",
-                    type="ref|out",
-                    key="BaseItemTypes.dat",
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="TencentAutoLootPetCurrencies",
+                    type="ref|list|ref|out",
+                    key="TencentAutoLootPetCurrencies.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
+                Field(
+                    name="Icon",
+                    type="ref|string",
+                    file_path=True,
+                    file_ext=".dds",
+                ),
+                Field(
+                    name="Name",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
                 ),
             ),
         ),
@@ -44862,6 +49637,10 @@ specification = Specification(
                     name="Unknown4",
                     type="int",
                 ),
+                Field(
+                    name="Flag0",
+                    type="bool",
+                ),
             ),
         ),
         "TormentModColours.dat": File(
@@ -45019,6 +49798,10 @@ specification = Specification(
                     name="StrongboxEffect",
                     type="ref|out",
                     key="MiscEffectPacks.dat",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
                 ),
             ),
         ),
@@ -45192,24 +49975,6 @@ specification = Specification(
                 Field(
                     name="Flag0",
                     type="bool",
-                ),
-            ),
-        ),
-        "TrapTools.dat": File(
-            fields=(
-                Field(
-                    name="BaseItemType",
-                    type="ref|out",
-                    key="BaseItemTypes.dat",
-                    unique=True,
-                ),
-                Field(
-                    name="DetonationType",
-                    type="int",
-                ),
-                Field(
-                    name="ThrowTime",
-                    type="int",
                 ),
             ),
         ),
@@ -45495,6 +50260,10 @@ specification = Specification(
                     name="Flag2",
                     type="bool",
                 ),
+                Field(
+                    name="Flag3",
+                    type="bool",
+                ),
             ),
             virtual_fields=(
                 VirtualField(
@@ -45599,6 +50368,46 @@ specification = Specification(
                 ),
             ),
         ),
+        "UILocation.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+            ),
+        ),
+        "UISize.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Width",
+                    type="int",
+                ),
+                Field(
+                    name="Height",
+                    type="int",
+                ),
+            ),
+        ),
         "UITalkText.dat": File(
             fields=(
                 Field(
@@ -45659,6 +50468,18 @@ specification = Specification(
                     name="NPCText",
                     type="ref|out",
                     key="NPCTextAudio.dat",
+                ),
+                Field(
+                    name="Flag2",
+                    type="bool",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
                 ),
             ),
         ),
@@ -45757,7 +50578,7 @@ specification = Specification(
                 ),
             ),
         ),
-        "UltimatumLifescalingPerLevel.dat": File(
+        "UltimatumLifeScalingPerLevel.dat": File(
             fields=(
                 Field(
                     name="Unknown0",
@@ -45840,12 +50661,9 @@ specification = Specification(
                     type="ushort",
                 ),
                 Field(
-                    name="Unknown0",
-                    type="short",
-                ),
-                Field(
-                    name="Data0",
-                    type="ref|list|ref|string",
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                    key="UltimatumModifierTypes.dat",
                 ),
                 Field(
                     name="BuffTemplates",
@@ -45861,7 +50679,7 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Data1",
+                    name="Data0",
                     type="ref|list|byte",
                 ),
                 Field(
@@ -45887,12 +50705,43 @@ specification = Specification(
                     type="ref|list|ref|out",
                     key="Mods.dat",
                 ),
-            ),
-            virtual_fields=(
-                VirtualField(
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="int",
+                ),
+                Field(
                     name="PreviousTiers",
-                    fields=("PreviousTier",),
-                    alias=True,
+                    type="ref|list|ref|generic",
+                    key="UltimatumModifiers.dat",
+                ),
+                Field(
+                    name="NextTier",
+                    type="ref|generic",
+                    key="UltimatumModifiers.dat",
+                ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
+                Field(
+                    name="Data1",
+                    type="ref|list|int",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown4",
+                    type="int",
                 ),
             ),
         ),
@@ -46009,9 +50858,9 @@ specification = Specification(
                     type="ushort",
                 ),
                 Field(
-                    name="CurrencyItem",
+                    name="BaseItemType",
                     type="ref|out",
-                    key="CurrencyItems.dat",
+                    key="BaseItemTypes.dat",
                 ),
                 Field(
                     name="Count",
@@ -46020,6 +50869,10 @@ specification = Specification(
                 Field(
                     name="DisplayText",
                     type="ref|string",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="int",
                 ),
             ),
         ),
@@ -46100,13 +50953,14 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Data1",
-                    type="ref|list|int",
+                    name="DaemonMods",
+                    type="ref|list|ref|out",
+                    key="Mods.dat",
                 ),
                 Field(
-                    name="AppearanceChestsKey",
+                    name="LockedError",
                     type="ref|out",
-                    key="Chests.dat",
+                    key="BackendErrors.dat",
                 ),
                 Field(
                     name="ChestsKey",
@@ -46134,6 +50988,10 @@ specification = Specification(
                     name="RequiredMapStat",
                     type="ref|out",
                     key="Stats.dat",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
                 ),
             ),
         ),
@@ -46264,6 +51122,36 @@ specification = Specification(
                     name="Origin",
                     type="ref|out",
                     key="Origin.dat",
+                ),
+            ),
+        ),
+        "UniqueSoulEntrapment.dat": File(
+            fields=(
+                Field(
+                    name="Unknown0",
+                    type="int",
+                ),
+                Field(
+                    name="MonsterVarieties",
+                    type="ref|list|ref|out",
+                    key="MonsterVarieties.dat",
+                ),
+                Field(
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Keys1",
+                    type="ref|list|ref|out",
                 ),
             ),
         ),
@@ -46408,12 +51296,53 @@ specification = Specification(
                 ),
             ),
         ),
+        "VeiledModArt.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                    unique=True,
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|ref|string",
+                ),
+                Field(
+                    name="Data1",
+                    type="ref|list|ref|string",
+                ),
+                Field(
+                    name="Data2",
+                    type="ref|list|ref|string",
+                ),
+                Field(
+                    name="Unknown0",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown1",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Unknown2",
+                    type="ref|string",
+                ),
+                Field(
+                    name="Data3",
+                    type="ref|list|ref|string",
+                ),
+                Field(
+                    name="Unknown3",
+                    type="ref|string",
+                ),
+            ),
+        ),
         "VillageAssignWorkerTextAudio.dat": File(
             fields=(
                 Field(
-                    name="Job",
+                    name="JobType",
                     type="ref|out",
-                    key="VillageJobs.dat",
+                    key="VillageJobTypes.dat",
                 ),
                 Field(
                     name="Key0",
@@ -46768,9 +51697,9 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Resource",
+                    name="Exports",
                     type="ref|list|ref|out",
-                    key="VillageResources.dat",
+                    key="VillageExports.dat",
                 ),
                 Field(
                     name="ResourceLostPercent",
@@ -46896,9 +51825,9 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Resource",
+                    name="Export",
                     type="ref|out",
-                    key="VillageResources.dat",
+                    key="VillageExports.dat",
                 ),
             ),
         ),
@@ -47017,6 +51946,11 @@ specification = Specification(
                     name="Unknown0",
                     type="int",
                 ),
+                Field(
+                    name="Data0",
+                    type="ref|list|ref|generic",
+                    key="VirtualStatContextFlags.dat",
+                ),
             ),
         ),
         "VisualPinProperties.dat": File(
@@ -47073,6 +52007,31 @@ specification = Specification(
                     name="Flag2",
                     type="bool",
                 ),
+                Field(
+                    name="Flag3",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag4",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag5",
+                    type="bool",
+                ),
+                Field(
+                    name="Flag6",
+                    type="bool",
+                ),
+            ),
+        ),
+        "VisualQuestFlags.dat": File(
+            fields=(
+                Field(
+                    name="QuestFlag",
+                    type="ref|out",
+                    key="QuestFlags.dat",
+                ),
             ),
         ),
         "VoteState.dat": File(
@@ -47108,20 +52067,9 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Unknown0",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown1",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown2",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown3",
-                    type="int",
+                    name="QuestFlag",
+                    type="ref|out",
+                    key="QuestFlags.dat",
                 ),
             ),
         ),
@@ -47377,6 +52325,11 @@ specification = Specification(
                     unique=True,
                 ),
                 Field(
+                    name="WeaponSoundType",
+                    type="ref|out",
+                    key="WeaponSoundTypes.dat",
+                ),
+                Field(
                     name="Unknown0",
                     type="int",
                 ),
@@ -47390,22 +52343,6 @@ specification = Specification(
                 ),
                 Field(
                     name="Unknown3",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown4",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown5",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown6",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown7",
                     type="int",
                 ),
             ),
@@ -47706,6 +52643,10 @@ specification = Specification(
                     name="Unknown0",
                     type="int",
                 ),
+                Field(
+                    name="Unknown1",
+                    type="int",
+                ),
             ),
         ),
         "WindowCursors.dat": File(
@@ -47822,6 +52763,10 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
+                    name="Data0",
+                    type="ref|list|int",
+                ),
+                Field(
                     name="Unknown3",
                     type="int",
                 ),
@@ -47854,6 +52799,10 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
+                    name="AbyssChance",
+                    type="int",
+                ),
+                Field(
                     name="Unknown11",
                     type="int",
                 ),
@@ -47870,10 +52819,6 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="AbyssChance",
-                    type="int",
-                ),
-                Field(
                     name="Unknown15",
                     type="int",
                 ),
@@ -47886,22 +52831,6 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Unknown18",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown19",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown20",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown21",
-                    type="int",
-                ),
-                Field(
                     name="StoneCirclesChance",
                     type="int",
                 ),
@@ -47910,7 +52839,15 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
+                    name="Unknown18",
+                    type="int",
+                ),
+                Field(
                     name="ExpeditionChance",
+                    type="int",
+                ),
+                Field(
+                    name="RitualChance",
                     type="int",
                 ),
             ),
@@ -48057,11 +52994,7 @@ specification = Specification(
                 ),
                 Field(
                     name="Unknown4",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown5",
-                    type="int",
+                    type="ref|string",
                 ),
                 Field(
                     name="Tags",
@@ -48077,20 +53010,17 @@ specification = Specification(
                     type="ref|out",
                 ),
                 Field(
-                    name="Unknown6",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown7",
-                    type="int",
+                    name="Unknown5",
+                    type="ref|string",
                 ),
                 Field(
                     name="Key4",
                     type="ref|out",
                 ),
                 Field(
-                    name="Data0",
-                    type="ref|list|ref|string",
+                    name="Keys0",
+                    type="ref|list|ref|out",
+                    key="AchievementItems.dat",
                 ),
                 Field(
                     name="IsUniqueMapArea",
@@ -48105,15 +53035,11 @@ specification = Specification(
                     type="ref|out",
                 ),
                 Field(
-                    name="Unknown8",
-                    type="int",
+                    name="Unknown6",
+                    type="ref|string",
                 ),
                 Field(
-                    name="Unknown9",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown10",
+                    name="Unknown7",
                     type="int",
                 ),
                 Field(
@@ -48122,7 +53048,7 @@ specification = Specification(
                     key="Environments.dat",
                 ),
                 Field(
-                    name="Unknown11",
+                    name="Unknown8",
                     type="int",
                 ),
                 Field(
@@ -48135,7 +53061,7 @@ specification = Specification(
                     type="ref|out",
                 ),
                 Field(
-                    name="Unknown12",
+                    name="Unknown9",
                     type="int",
                 ),
                 Field(
@@ -48145,6 +53071,27 @@ specification = Specification(
                 Field(
                     name="Flag2",
                     type="bool",
+                ),
+                Field(
+                    name="Unknown10",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown11",
+                    type="int",
+                ),
+                Field(
+                    name="Unknown12",
+                    type="int",
+                ),
+                Field(
+                    name="Data0",
+                    type="ref|list|byte",
+                ),
+                Field(
+                    name="LeagueChances",
+                    type="ref|out",
+                    key="WorldAreaLeagueChances.dat",
                 ),
                 Field(
                     name="Unknown13",
@@ -48159,36 +53106,7 @@ specification = Specification(
                     type="int",
                 ),
                 Field(
-                    name="Data1",
-                    type="ref|list|byte",
-                ),
-                Field(
-                    name="LeagueChances",
-                    type="ref|out",
-                    key="WorldAreaLeagueChances.dat",
-                ),
-                Field(
-                    name="Key8",
-                    type="ref|out",
-                ),
-                Field(
                     name="Unknown16",
-                    type="int",
-                ),
-                Field(
-                    name="Key9",
-                    type="ref|out",
-                ),
-                Field(
-                    name="Unknown17",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown18",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown19",
                     type="int",
                 ),
                 Field(
@@ -48197,20 +53115,20 @@ specification = Specification(
                     key="Rulesets.dat",
                 ),
                 Field(
-                    name="Unknown20",
+                    name="Unknown17",
                     type="int",
                 ),
                 Field(
-                    name="Data2",
+                    name="Data1",
                     type="ref|list|ref|generic",
                     key="WorldAreas.dat",
                 ),
                 Field(
-                    name="Data3",
+                    name="Data2",
                     type="ref|list|int",
                 ),
                 Field(
-                    name="Data4",
+                    name="Data3",
                     type="ref|list|int",
                 ),
                 Field(
@@ -48219,19 +53137,19 @@ specification = Specification(
                     key="QuestFlags.dat",
                 ),
                 Field(
-                    name="Unknown21",
+                    name="Unknown18",
                     type="int",
                 ),
                 Field(
-                    name="Unknown22",
+                    name="Description",
                     type="ref|string",
                 ),
                 Field(
-                    name="Unknown23",
+                    name="Unknown19",
                     type="int",
                 ),
                 Field(
-                    name="Unknown24",
+                    name="Unknown20",
                     type="int",
                 ),
                 Field(
@@ -48239,11 +53157,11 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Unknown25",
+                    name="Unknown21",
                     type="int",
                 ),
                 Field(
-                    name="Unknown26",
+                    name="Unknown22",
                     type="int",
                 ),
                 Field(
@@ -48251,19 +53169,19 @@ specification = Specification(
                     type="bool",
                 ),
                 Field(
-                    name="Keys0",
+                    name="Keys1",
                     type="ref|list|ref|out",
                 ),
                 Field(
-                    name="Data5",
+                    name="Data4",
                     type="ref|list|int",
                 ),
                 Field(
-                    name="Data6",
+                    name="Data5",
                     type="ref|list|byte",
                 ),
                 Field(
-                    name="Data7",
+                    name="Data6",
                     type="ref|list|int",
                 ),
             ),
@@ -48333,6 +53251,10 @@ specification = Specification(
                     type="ref|out",
                     key="SoundEffects.dat",
                 ),
+                Field(
+                    name="Flag1",
+                    type="bool",
+                ),
             ),
         ),
         "WorldMapLegends.dat": File(
@@ -48370,6 +53292,24 @@ specification = Specification(
                 Field(
                     name="Unknown2",
                     type="ref|string",
+                ),
+            ),
+        ),
+        "WorldMapOnTravelDialogue.dat": File(
+            fields=(
+                Field(
+                    name="Key0",
+                    type="ref|out",
+                ),
+                Field(
+                    name="NPCType",
+                    type="ref|out",
+                    key="NPCType.dat",
+                ),
+                Field(
+                    name="NPCTextAudio",
+                    type="ref|out",
+                    key="NPCTextAudio.dat",
                 ),
             ),
         ),
@@ -48414,6 +53354,22 @@ specification = Specification(
                     name="BaseItemType",
                     type="ref|list|ref|out",
                     key="BaseItemTypes.dat",
+                ),
+            ),
+        ),
+        "WorldObjectQuickActions.dat": File(
+            fields=(
+                Field(
+                    name="Id",
+                    type="ref|string",
+                ),
+                Field(
+                    name="UIArt",
+                    type="ref|string",
+                ),
+                Field(
+                    name="String",
+                    type="ref|string",
                 ),
             ),
         ),
@@ -48481,6 +53437,10 @@ specification = Specification(
                     name="NPCTalk",
                     type="ref|list|ref|out",
                     key="NPCTalk.dat",
+                ),
+                Field(
+                    name="Flag0",
+                    type="bool",
                 ),
             ),
         ),

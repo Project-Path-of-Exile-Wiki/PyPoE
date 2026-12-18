@@ -1646,14 +1646,8 @@ class ItemsParser(SkillParserShared):
                     "format": lambda v: f"{v / 10:n}",
                 },
             ),
-            (
-                "BuffDefinition",
-                {
-                    "template": "buff_id",
-                    "condition": lambda v: v,
-                    "format": lambda v: v["Id"],
-                },
-            ),
+            # PoE2 1.0 removed Flasks.BuffDefinition (replaced by a GrantedEffect key into
+            # GrantedEffectsPerLevel), so buff_id is no longer exported for flasks.
         ),
         function=_apply_flask_buffs,
     )
