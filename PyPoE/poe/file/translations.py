@@ -1392,6 +1392,20 @@ class TQRelationalData(TranslationQuantifier):
             return result
 
 
+class TQPlaceholder(TranslationQuantifier):
+    """
+    Always displays a fixed placeholder instead of the value.
+
+    For quantifiers whose value is only set in game, or whose source table is not known.
+    """
+
+    def __init__(self, id: str, placeholder: str):
+        super().__init__(id=id, handler=lambda v: placeholder)
+
+    def range_format(self, v: tuple, _=None):
+        return v[0]
+
+
 class TQClientString(TranslationQuantifier):
     def __init__(
         self,
@@ -2562,6 +2576,47 @@ def install_data_dependant_quantifiers(relational_reader: RelationalReader):
             placeholder="Legacy of &lt;Utility Flask&gt;",
         )
 
+        TQRelationalData(
+            id="soul_entrapment_soul_name",
+            relational_reader=relational_reader,
+            table="UniqueSoulEntrapment.dat64",
+            index_start=1,
+            value_column="Id",
+            placeholder="&lt;random Soul&gt;",
+        )
+
+        # Affinities are numbered from 1 within each tier
+        affinity_tiers = {
+            tier["Id"]: tier for tier in relational_reader["AffinityTiers.dat64"].table_data
+        }
+        for id, tier, tier_name in (
+            ("lesser_affinity", "Lesser", "Lesser"),
+            ("medium_affinity", "Medium", "Moderate"),
+            ("greater_affinity", "Greater", "Greater"),
+        ):
+            TQRelationalData(
+                id=id,
+                relational_reader=relational_reader,
+                table="Affinities.dat64",
+                index_column="Key",
+                value_column="Id",
+                predicate=("AffinityTier", affinity_tiers[tier]),
+                placeholder=f"&lt;random {tier_name} Affinity&gt;",
+            )
+
+        # The value is the hash of the currency used, so it is always 0 in the game files.
+        TQPlaceholder(
+            id="conquerors_reforge_currency_hash_index",
+            placeholder="&lt;Forgemark&gt;",
+        )
+
+        # TODO: The value is a row in IndexableMonsterMods.dat, but Mods.Name is not the name shown
+        # in game ("TBD" for many of them). No mod in the game files uses this stat as of 1.0.0.
+        TQPlaceholder(
+            id="headhunter_indexable_monster_mod_name",
+            placeholder="&lt;Monster Modifier&gt;",
+        )
+
     TranslationQuantifierHandler.init()
 
 
@@ -2639,6 +2694,14 @@ TQNumberFormat(
     divisor=100,
     dp=2,
     fixed=True,
+)
+
+# Time in seconds for a full rotation
+TQNumberFormat(
+    id="degrees_per_second_to_degrees_2dp_if_required",
+    multiplier=360,
+    exponent=-1,
+    dp=2,
 )
 
 TQNumberFormat(
