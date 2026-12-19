@@ -2611,7 +2611,7 @@ def install_data_dependant_quantifiers(relational_reader: RelationalReader):
         )
 
         # TODO: The value is a row in IndexableMonsterMods.dat, but Mods.Name is not the name shown
-        # in game ("TBD" for many of them). No mod in the game files uses this stat as of 1.0.0.
+        # in game ("TBD" for many of them). The mods using it as of 1.0.0 all roll the full range.
         TQPlaceholder(
             id="headhunter_indexable_monster_mod_name",
             placeholder="&lt;Monster Modifier&gt;",
