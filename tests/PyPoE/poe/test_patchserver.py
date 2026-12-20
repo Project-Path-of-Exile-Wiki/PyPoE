@@ -53,6 +53,8 @@ from PyPoE.poe.file import ggpk
 # =============================================================================
 
 _TEST_FILE = "Bundles/Startup_x64.bundle.txt"
+# Small file that is still on the patch server
+_DOWNLOAD_FILE = "gateway_list.txt"
 _re_version = re.compile(r"[\d]+\.[\d]+\.[\d]+\.[\d]+", re.UNICODE)
 
 
@@ -114,21 +116,21 @@ def test_socket_fd_open_close(patch_temp):
 class TestPatch:
     def test_dst_file(self, patch, tmpdir):
         patch.download(
-            file_path=_TEST_FILE,
+            file_path=_DOWNLOAD_FILE,
             dst_file=os.path.join(str(tmpdir), "test.txt"),
         )
 
     @pytest.mark.dependency(name="test_download_file")
     def test_dst_dir(self, patch, temp):
         patch.download(
-            file_path=_TEST_FILE,
+            file_path=_DOWNLOAD_FILE,
             dst_dir=str(temp),
         )
 
     def test_missing_dst_error(self, patch):
         with pytest.raises(ValueError):
             patch.download(
-                file_path=_TEST_FILE,
+                file_path=_DOWNLOAD_FILE,
             )
 
     def test_file_not_found(self, patch):

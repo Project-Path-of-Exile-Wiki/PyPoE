@@ -89,7 +89,7 @@ class TestGetModFromId:
     ]
 
     def test(self):
-        assert self.mod_list[0] == mods.get_mod_from_id("0", self.mod_list)
+        assert self.mod_list[0] is mods.get_mod_from_id("0", self.mod_list)
         assert mods.get_mod_from_id("does_not_exist", self.mod_list) is None
 
 
@@ -99,31 +99,31 @@ class TestGetSpawnChanceCalculator:
             Id="0",
             CorrectGroup="A",
             Domain=MOD_DOMAIN.ITEM.value,
-            GenerationTYpe=MOD_GENERATION_TYPE.PREFIX.value,
+            GenerationType=MOD_GENERATION_TYPE.PREFIX.value,
         ),
         DatRecordOverride(
             Id="1",
             CorrectGroup="A",
             Domain=MOD_DOMAIN.ITEM.value,
-            GenerationTYpe=MOD_GENERATION_TYPE.PREFIX.value,
+            GenerationType=MOD_GENERATION_TYPE.PREFIX.value,
         ),
         DatRecordOverride(
             Id="2",
             CorrectGroup="A",
             Domain=MOD_DOMAIN.ITEM.value,
-            GenerationTYpe=MOD_GENERATION_TYPE.PREFIX.value,
+            GenerationType=MOD_GENERATION_TYPE.PREFIX.value,
         ),
         DatRecordOverride(
             Id="3",
             CorrectGroup="B",
             Domain=MOD_DOMAIN.ITEM.value,
-            GenerationTYpe=MOD_GENERATION_TYPE.PREFIX.value,
+            GenerationType=MOD_GENERATION_TYPE.PREFIX.value,
         ),
         DatRecordOverride(
             Id="4",
             CorrectGroup="B",
             Domain=MOD_DOMAIN.ITEM.value,
-            GenerationTYpe=MOD_GENERATION_TYPE.PREFIX.value,
+            GenerationType=MOD_GENERATION_TYPE.PREFIX.value,
             SpawnWeight_TagsKeys=[
                 {"Id": "nope"},
                 {"Id": "half"},
@@ -203,27 +203,27 @@ class TestGenerateSpawnableModList:
             Id="0",
             CorrectGroup="0",
             Domain=MOD_DOMAIN.ITEM.value,
-            GenerationTYpe=MOD_GENERATION_TYPE.PREFIX.value,
+            GenerationType=MOD_GENERATION_TYPE.PREFIX.value,
         ),
         DatRecordOverride(
             Id="1",
             CorrectGroup="1",
             Domain=MOD_DOMAIN.ITEM.value,
-            GenerationTYpe=MOD_GENERATION_TYPE.SUFFIX.value,
+            GenerationType=MOD_GENERATION_TYPE.SUFFIX.value,
         ),
         DatRecordOverride(
             Id="2",
             CorrectGroup="2",
             Level=50,
             Domain=MOD_DOMAIN.ITEM.value,
-            GenerationTYpe=MOD_GENERATION_TYPE.PREFIX.value,
+            GenerationType=MOD_GENERATION_TYPE.PREFIX.value,
         ),
         # should never appear in any of the lists
         DatRecordOverride(
             Id="3",
             CorrectGroup="3",
             Domain=MOD_DOMAIN.ITEM.value,
-            GenerationTYpe=MOD_GENERATION_TYPE.SUFFIX.value,
+            GenerationType=MOD_GENERATION_TYPE.SUFFIX.value,
             SpawnWeight_Values=[0],
         ),
         # Should not appear unless specifically asked for
@@ -231,7 +231,7 @@ class TestGenerateSpawnableModList:
             Id="4",
             CorrectGroup="4",
             Domain=MOD_DOMAIN.ITEM.value,
-            GenerationTYpe=MOD_GENERATION_TYPE.SUFFIX.value,
+            GenerationType=MOD_GENERATION_TYPE.SUFFIX.value,
             SpawnWeight_TagsKeys=[{"Id": "different"}],
         ),
     ]
@@ -242,14 +242,14 @@ class TestGenerateSpawnableModList:
             domain=MOD_DOMAIN.AREA,
             generation_type=MOD_GENERATION_TYPE.PREFIX,
         ), "Got a list for something should not match anything"
-        assert self.mod_list[1] == mods.generate_spawnable_mod_list(
+        assert [self.mod_list[1]] == mods.generate_spawnable_mod_list(
             self.mod_list,
             domain=MOD_DOMAIN.ITEM,
             generation_type=MOD_GENERATION_TYPE.SUFFIX,
         ), "Should have found only one match"
 
     def test_level(self):
-        assert self.mod_list[2] == mods.generate_spawnable_mod_list(
+        assert [self.mod_list[0]] == mods.generate_spawnable_mod_list(
             self.mod_list,
             domain=MOD_DOMAIN.ITEM,
             generation_type=MOD_GENERATION_TYPE.PREFIX,

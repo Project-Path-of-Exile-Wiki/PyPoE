@@ -968,7 +968,7 @@ class DatReader(ReprMixin):
             if self.table_length == -1:
                 raise ValueError(f'Did not find data magic number in "{self.file_name}"')
 
-            if self.table_length % self.table_rows:
+            if self.table_rows and self.table_length % self.table_rows:
                 # Not aligned to the end of a row; check again starting from next byte
                 self.table_length = self.table_length + 1
             else:
@@ -986,7 +986,7 @@ class DatReader(ReprMixin):
         if self.specification is None:
             self.cast_size = self.table_record_length
 
-        if self.cast_size > self.table_record_length:
+        if self.table_rows and self.cast_size > self.table_record_length:
             raise SpecificationError(
                 SpecificationError.ERRORS.RUNTIME_ROWSIZE_MISMATCH,
                 f'"{self.file_name}": Specification row size {self.cast_size} vs real size {self.table_record_length}',
@@ -1185,9 +1185,10 @@ class RelationalReader(AbstractFileCache[DatFile]):
         if obj is None:
             obj = None
         elif key:
-            try:
+            # The index creates an empty result on lookup of unknown values
+            if obj in other.index[key]:
                 obj = other.index[key][obj]
-            except KeyError:
+            else:
                 msg = 'Did not find proper value for foreign key "%s" with value "%s" in %s' % (
                     key,
                     obj,
@@ -1319,7 +1320,7 @@ class RelationalReader(AbstractFileCache[DatFile]):
                 for i, row in enumerate(df.reader.table_data):
                     try:
                         df.reader.table_data[i][index] = vf(
-                            row[key],
+                            list.__getitem__(row, index),
                             df_other_reader,
                             key_id,
                             key_offset,
@@ -1340,7 +1341,7 @@ class RelationalReader(AbstractFileCache[DatFile]):
                 index = df.reader.table_columns[key]["index"]
                 for i, row in enumerate(df.reader.table_data):
                     df.reader.table_data[i][index] = vf(
-                        value=row[index], other=const_enum, key=None, offset=0
+                        list.__getitem__(row, index), other=const_enum, key=None, offset=0
                     )
 
         return df

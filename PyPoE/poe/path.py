@@ -170,6 +170,7 @@ class PoEPath:
                 (r"Software\GrindingGearGames\Path of Exile", constants.VERSION.STABLE),
                 (r"Software\GrindingGearGames\Path of Exile - beta", constants.VERSION.BETA),
                 (r"Software\GrindingGearGames\Path of Exile - Alpha", constants.VERSION.ALPHA),
+                (r"Software\GrindingGearGames\Path of Exile 2", constants.VERSION.POE2),
             ):
                 if self.version & item[1]:
                     basepath = self._get_winreg_path(item[0], "InstallLocation")
@@ -183,9 +184,16 @@ class PoEPath:
             if basepath and self.version ^ constants.VERSION.ALL:
                 # Steam Common folder
                 basepath = os.path.join(basepath, "SteamApps", "common")
-                # Seems to be both beta, and live folder
-                basepath = os.path.join(basepath, "Path of Exile")
-                paths.append(basepath, constants.VERSION.ALL, constants.DISTRIBUTOR.STEAM)
+                if self.version & constants.VERSION.POE2:
+                    paths.append(
+                        os.path.join(basepath, "Path of Exile 2"),
+                        constants.VERSION.POE2,
+                        constants.DISTRIBUTOR.STEAM,
+                    )
+                if self.version & constants.VERSION.ALL:
+                    # Seems to be both beta, and live folder
+                    basepath = os.path.join(basepath, "Path of Exile")
+                    paths.append(basepath, constants.VERSION.ALL, constants.DISTRIBUTOR.STEAM)
 
         if self.distributor & constants.DISTRIBUTOR.GARENA:
             if self.version & constants.VERSION.STABLE:

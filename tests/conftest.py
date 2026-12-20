@@ -29,9 +29,6 @@ See PyPoE/LICENSE
 # Imports
 # =============================================================================
 
-# Python
-from typing import List
-
 # 3rd-party
 import pytest
 
@@ -55,6 +52,7 @@ _argparse_versions = {
     "beta": VERSION.BETA,
     "alpha": VERSION.ALPHA,
     "generated": VERSION.GENERATED,
+    "poe2": VERSION.POE2,
 }
 
 # =============================================================================
@@ -84,6 +82,15 @@ def pytest_addoption(parser):
         help=(
             "Target version of path of exile; different version will test "
             "against different specifications."
+        ),
+    )
+    parser.addoption(
+        "--poe-path",
+        action="store",
+        default=None,
+        help=(
+            "Game folder to test against; by default the installed client for "
+            "the selected version is used."
         ),
     )
 
@@ -122,7 +129,11 @@ def poe_version(request) -> VERSION:
 
 
 @pytest.fixture(scope="session")
-def poe_path(poe_version: VERSION) -> List[str]:
+def poe_path(request, poe_version: VERSION) -> str:
+    path = request.config.getoption("--poe-path")
+    if path:
+        return path
+
     paths = PoEPath(
         version=poe_version, distributor=DISTRIBUTOR.INTERNATIONAL
     ).get_installation_paths(only_existing=True)
@@ -139,9 +150,10 @@ def file_system(poe_path) -> FileSystem:
 
 
 @pytest.fixture(scope="session")
-def rr(file_system: FileSystem) -> dat.RelationalReader:
+def rr(file_system: FileSystem, poe_version: VERSION) -> dat.RelationalReader:
     return dat.RelationalReader(
         path_or_file_system=file_system,
+        specification=load(version=poe_version),
         read_options={
             # When we use this, speed > dat value features
             "use_dat_value": False,

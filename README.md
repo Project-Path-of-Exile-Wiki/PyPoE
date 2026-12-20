@@ -42,6 +42,8 @@ More detailed docs: [http://omegak2.net/poe/PyPoE/](http://omegak2.net/poe/PyPoE
 
     `pytest -s -v .`
 
+    The tests use the installed Path of Exile 1 client. Add `--poe-version poe2` to test against Path of Exile 2 instead, and `--poe-path <folder>` if the game isn't found.
+
 5. Updating the specification from the source-of-truth schema:
 
     - Update the generated schema:\

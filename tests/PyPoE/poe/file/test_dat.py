@@ -149,8 +149,8 @@ def rr_temp_dir(tmpdir_factory):
 def rr_instance(rr_temp_dir):
     return dat.RelationalReader(
         path_or_file_system=rr_temp_dir,
+        specification=load(os.path.join(spec_dir, "rr_test.py")),
         read_options={
-            "specification": load(os.path.join(spec_dir, "rr_test.py")),
             "use_dat_value": False,
         },
     )
@@ -434,7 +434,7 @@ class TestSpecificationErrors:
         assert e.value.code == error
 
     def test_runtime_missing_specification(self, testspec_dat_file):
-        df = dat.DatFile("TestSpec.dat")
+        df = dat.DatFile("TestSpec.dat", specification=None)
         with pytest.raises(dat.SpecificationError) as e:
             df.read(testspec_dat_file)
         assert e.value.code == dat.SpecificationError.ERRORS.RUNTIME_MISSING_SPECIFICATION
@@ -443,7 +443,7 @@ class TestSpecificationErrors:
         spec = load(os.path.join(spec_dir, "runtime_rowsize_mismatch.py"))
         df = dat.DatFile("Main.dat", specification=spec)
         with pytest.raises(dat.SpecificationError) as e:
-            df.read(os.path.join(rr_temp_dir, "Data", "Main.dat"), specification=spec)
+            df.read(os.path.join(rr_temp_dir, "Data", "Main.dat"))
 
         assert e.value.code == dat.SpecificationError.ERRORS.RUNTIME_ROWSIZE_MISMATCH
 
@@ -457,8 +457,8 @@ class TestSpecificationErrors:
         rr = dat.RelationalReader(
             path_or_file_system=rr_temp_dir,
             raise_error_on_missing_relation=True,
+            specification=load(os.path.join(spec_dir, spec_name)),
             read_options={
-                "specification": load(os.path.join(spec_dir, spec_name)),
                 "use_dat_value": False,
             },
         )
@@ -479,8 +479,8 @@ class TestRelationalReader:
     def test_relations(self, rr_temp_dir, use_dat_value):
         rr = dat.RelationalReader(
             path_or_file_system=rr_temp_dir,
+            specification=load(os.path.join(spec_dir, "rr_test.py")),
             read_options={
-                "specification": load(os.path.join(spec_dir, "rr_test.py")),
                 "use_dat_value": use_dat_value,
             },
         )
@@ -503,8 +503,8 @@ class TestRelationalReader:
     def test_enums(self, rr_temp_dir, use_dat_value):
         rr = dat.RelationalReader(
             path_or_file_system=rr_temp_dir,
+            specification=load(os.path.join(spec_dir, "rr_test.py")),
             read_options={
-                "specification": load(os.path.join(spec_dir, "rr_test.py")),
                 "use_dat_value": use_dat_value,
             },
         )

@@ -38,6 +38,7 @@ from PyPoE.poe.file.specification.fields import Field, File, Specification
 # =============================================================================
 
 specification = Specification(
+    1,
     {
         "Main.dat": File(
             fields=(
@@ -48,5 +49,5 @@ specification = Specification(
                 ),
             ),
         ),
-    }
+    },
 )

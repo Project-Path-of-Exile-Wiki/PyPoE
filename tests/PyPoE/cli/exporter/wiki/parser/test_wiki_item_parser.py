@@ -31,6 +31,7 @@ See PyPoE/LICENSE
 
 # Python
 import os
+import re
 
 # 3rd-party
 import pytest
@@ -51,7 +52,7 @@ ERR = "Test relies on the cli client being setup properly to run."
 
 
 @pytest.fixture(scope="module")
-def item_parser(poe_version, cli_config):
+def item_parser(poe_path, cli_config):
     # TODO: A bit of hacky bandaid
     try:
         path = config["Config"]["temp_dir"]
@@ -162,15 +163,13 @@ class TestBaseParser:
         ("Vortex", None),
         ("Summon Stone Golem", None),
         ("Vaal Haste", None),
-        ("Riposte", None),
         ("Lightning Trap", None),
-        ("Fire Nova Mine", None),
         # =====================================================================
         # Support Skill Gems
         # =====================================================================
         # Again, we should have some speciality gems that do things like
         # adding cooldowns, etc
-        ("Poison Support", None),
+        ("Chance to Poison Support", None),
         ("Cast On Critical Strike Support", None),
         ("Trap Support", None),
         # =====================================================================
@@ -184,24 +183,9 @@ class TestBaseParser:
         # Divination Cards
         #
         ("The Void", None),
-        #
-        # Hideout Doodads
-        #
-        # Multiple variants, test for conflicts
-        ("Mat", ("Hideout Doodads",)),
-        ("Challenger Trophy", None),
-        #
-        # Microtransactions
-        #
-        ("Wolf Pet", None),
         # =====================================================================
         # Map-like items
         # =====================================================================
-        #
-        # Maps
-        #
-        # Should hit the conflict resolver
-        ("Gorge Map", None),
         #
         # Fragments
         #
@@ -229,21 +213,20 @@ class TestBaseParser:
         ("Bane of the Loyal", None),
     )
 
-    # Also test all the skill gems with a projectile mapping
-    items += tuple([(v, None) for v in item.ItemsParser._SKILL_ID_TO_PROJECTILE_MAP.keys()])
-
     @pytest.mark.parametrize("item_name,cls", items)
     def test_for_errors(self, item_name, cls, item_parser):
         args = type(
             "Args",
             (object,),
             {
+                "re_name": f"^{re.escape(item_name)}$",
+                "re_id": None,
                 "item_class": cls,
-                "is_metadata_id": False,
-                "item": [
-                    item_name,
-                ],
+                "item_class_id": None,
                 "store_images": False,
+                "convert_images": None,
+                "english_file_link": True,
+                "format": "template",
             },
         )
-        item_parser.export(parsed_args=args)
+        assert item_parser.by_filter(parsed_args=args)

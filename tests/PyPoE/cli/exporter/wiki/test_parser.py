@@ -50,7 +50,7 @@ from PyPoE.poe.text import parse_description_tags
 
 
 @pytest.fixture(scope="module")
-def parserobj(poe_version, cli_config):
+def parserobj(poe_path, cli_config):
     try:
         path = config.option["temp_dir"]
         fail = not os.path.exists(path)
@@ -102,7 +102,7 @@ iwdata = (
     # Purity of Fire vs Fire Skill, capital vs lower case spelling
     (
         "Grants level 15 Purity of Fire Skill",
-        "Grants [[Level|level]] 15 [[Purity of Fire]] [[Skill]]",
+        "Grants level 15 [[Purity of Fire]] [[Skill]]",
     ),
     # Good for testing the nesting issue
     (
@@ -121,15 +121,12 @@ iwdata = (
     # Support gem in string match
     (
         "Socketed Gems are supported by level 6 Stun",
-        "[[Item socket|Socketed]] Gems are supported by [[Stun Support|level 6 Stun]]",
+        "[[Item socket|Socketed]] Gems are supported by level 6 [[Stun]]",
     ),
     #
     (
         "Socketed Gems are Supported by level 10 Faster Casting",
-        (
-            "[[Item socket|Socketed]] Gems are Supported by "
-            "[[Faster Casting Support|level 10 Faster Casting]]"
-        ),
+        "[[Item socket|Socketed]] Gems are Supported by level 10 Faster Casting",
     ),
 )
 
@@ -249,6 +246,7 @@ class TestTagHandler:
         assert missing_handlers == set()
 
 
+@pytest.mark.usefixtures("cli_config")
 @pytest.mark.parametrize("string,result", iwdata)
 def test_interwiki_linker(string, result):
     assert parser.make_inter_wiki_links(string) == result

@@ -30,7 +30,7 @@ See PyPoE/LICENSE
 # =============================================================================
 
 # Python
-from PyPoE.poe.file import psg
+from PyPoE.poe.file import psg, psg2
 
 # self
 
@@ -48,5 +48,11 @@ from PyPoE.poe.file import psg
 
 
 def test_psg(file_system, rr):
-    f = psg.PSGFile(passive_skills_dat_file=rr)
-    f.read(file_system.get_file("Metadata/PassiveSkillGraph.psg"))
+    module = psg2 if rr.specification.sequel == 2 else psg
+    f = module.PSGFile(passive_skills_dat_file=rr)
+    # Both games list their graph files in this table
+    graph = rr["PassiveSkillTrees.dat64"][0]["PassiveSkillGraph"]
+    f.read(file_system.get_file(graph + ".psg"))
+
+    assert f.root_passives
+    assert f.groups

@@ -443,7 +443,7 @@ class TestTranslationResults:
 
     @pytest.mark.parametrize("tags,values,result", test_data)
     def test_get_translation_simple(self, dbase, tags, values, result):
-        assert dbase.get_translation(tags, values)[0] == result
+        assert dbase.get_translation(tags, list(values))[0] == result
 
     @pytest.mark.parametrize("tags,values,string", test_data)
     def test_reverse_translation_simple(self, dbase, string, values, tags):
@@ -466,8 +466,8 @@ class TestTranslationResults:
         self.functionality(ggpk_tc[filename], tags, values, result, message, kwargs, rkwargs)
 
     def test_quantifier_mod_value_to_item_class(self, tf_data, rr):
-        rr["ItemClasses.dat"].build_index("Id")
-        row = rr["ItemClasses.dat"].index["Id"]["Bow"]
+        rr["ItemClasses.dat64"].build_index("Id")
+        row = rr["ItemClasses.dat64"].index["Id"]["Bow"]
         tags = [
             "test_quantifier_mod_value_to_item_class",
         ]
@@ -485,8 +485,8 @@ class TestTranslationResults:
         assert trr.values[0] == values, "failed reverse incorrect values"
 
     def test_quantifier_tempest_mod_text(self, tf_data, rr):
-        rr["Mods.dat"].build_index("Id")
-        row = rr["Mods.dat"].index["Id"]["MapEclipseItemsDropCorrupted"]
+        rr["Mods.dat64"].build_index("Id")
+        row = rr["Mods.dat64"].index["Id"]["MapEclipseItemsDropCorrupted"]
         tags = [
             "test_quantifier_tempest_mod_text",
         ]
@@ -504,8 +504,8 @@ class TestTranslationResults:
         assert trr.values[0] == values, "failed reverse incorrect values"
 
     def test_reminderstring(self, tf_data, rr):
-        rr["ClientStrings.dat"].build_index("Id")
-        row = rr["ClientStrings.dat"].index["Id"]["ReminderTextLowLife"]
+        rr["ReminderText.dat64"].build_index("Id")
+        row = rr["ReminderText.dat64"].index["Id"]["ReminderTextLowLife"]
         tags = [
             "test_quantifier_reminderstring",
         ]
