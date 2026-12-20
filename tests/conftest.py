@@ -164,6 +164,18 @@ def rr(file_system: FileSystem, poe_version: VERSION) -> dat.RelationalReader:
 
 
 @pytest.fixture(scope="session")
+def poe1_only(poe_version: VERSION):
+    if poe_version == VERSION.POE2:
+        pytest.skip("Tests Path of Exile 1 content")
+
+
+@pytest.fixture(scope="session")
 def cli_config():
     setup_config()
     config.set_option("language", "English")
+
+
+@pytest.fixture(scope="session")
+def poe1_cli_config(cli_config):
+    if config.get_option("version") == VERSION.POE2:
+        pytest.skip("pypoe_exporter is set up for Path of Exile 2")

@@ -503,7 +503,7 @@ class TestTranslationResults:
         assert trr.translations[0].ids == tags, "reverse failed incorrect tags"
         assert trr.values[0] == values, "failed reverse incorrect values"
 
-    def test_reminderstring(self, tf_data, rr):
+    def test_reminderstring(self, poe1_only, tf_data, rr):
         rr["ReminderText.dat64"].build_index("Id")
         row = rr["ReminderText.dat64"].index["Id"]["ReminderTextLowLife"]
         tags = [

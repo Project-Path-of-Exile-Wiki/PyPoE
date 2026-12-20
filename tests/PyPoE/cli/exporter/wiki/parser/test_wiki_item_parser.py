@@ -52,7 +52,7 @@ ERR = "Test relies on the cli client being setup properly to run."
 
 
 @pytest.fixture(scope="module")
-def item_parser(poe_path, cli_config):
+def item_parser(poe1_only, poe_path, poe1_cli_config):
     # TODO: A bit of hacky bandaid
     try:
         path = config["Config"]["temp_dir"]

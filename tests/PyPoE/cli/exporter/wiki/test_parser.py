@@ -50,7 +50,7 @@ from PyPoE.poe.text import parse_description_tags
 
 
 @pytest.fixture(scope="module")
-def parserobj(poe_path, cli_config):
+def parserobj(poe1_only, poe_path, poe1_cli_config):
     try:
         path = config.option["temp_dir"]
         fail = not os.path.exists(path)
@@ -62,7 +62,7 @@ def parserobj(poe_path, cli_config):
 
 
 @pytest.fixture(scope="module")
-def tag_handler_obj(rr):
+def tag_handler_obj(poe1_only, rr):
     return parser.TagHandler(rr)
 
 

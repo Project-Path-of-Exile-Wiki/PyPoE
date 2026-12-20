@@ -54,7 +54,7 @@ DDS_COMPRESSED = "Art/2DArt/BuffIcons/AssassinsMark.dds"
 # These tests will raise errors if something is wrong, like decompression
 # errors
 class TestDDSExtract:
-    def test_uncompressed(self, file_system):
+    def test_uncompressed(self, poe1_only, file_system):
         file_system.extract_dds(file_system.get_file(DDS_UNCOMPRESSED))
 
     def test_compressed(self, file_system):
