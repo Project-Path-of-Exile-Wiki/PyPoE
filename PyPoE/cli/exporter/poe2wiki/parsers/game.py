@@ -903,7 +903,8 @@ class GameCheckParser(BaseParser):
         missing = []
         for i in range(0, len(titles), 50):
             batch = titles[i : i + 50]
-            result = self._site.api("query", titles="|".join(batch))["query"]
+            # The wiki answers POST requests (the default of api()) with its help page
+            result = self._site.get("query", titles="|".join(batch))["query"]
             # The API gives back normalised titles (first letter in upper case)
             back = {n["to"]: n["from"] for n in result.get("normalized", [])}
             for page in result.get("pages", {}).values():
