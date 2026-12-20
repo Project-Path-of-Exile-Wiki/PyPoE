@@ -131,7 +131,7 @@ def test_item_classes():
     parser = make_parser(
         {
             "ItemClasses.datc64": rows(
-                {"Id": "LifeFlask", "Name": "Life Flasks", "CanBeCorrupted": True},
+                {"Id": "LifeFlask", "Name": "Life Flasks", "CanBeCorrupted": False},
                 {"Id": "TowerShield", "Name": "Tower Shields", "CanBeCorrupted": False},
                 {"Id": "Shield", "Name": "Shields", "CanBeCorrupted": True},
             ),
@@ -149,6 +149,11 @@ def test_item_classes():
         "at 2 (renamed, or moved up by an insert?)",
     ) in found
     assert (game_check.RENUMBERED, "`Shield`: module id 2, game 3") in found
+    # Flag differences are only a note, because the game data is wrong for some classes
+    assert not [k for k, _ in found if k == game_check.CHANGED]
+    assert any(
+        "`LifeFlask` can_be_corrupted (module true, game false)" in n for n in parser.cl.notes
+    )
     assert (game_check.STALE, "`OldThing` (id 3) is not in ItemClasses.dat") in found
     lua = parser.cl.sections["Item classes"]["lua"][0]
     assert "['TowerShield'] = {" in lua

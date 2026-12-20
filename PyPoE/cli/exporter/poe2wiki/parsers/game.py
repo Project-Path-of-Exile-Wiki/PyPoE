@@ -486,6 +486,7 @@ class GameCheckParser(BaseParser):
             ("can_have_influences", "CanHaveInfluence"),
         )
         seen = set()
+        flag_diffs = []
         for row in self.rr["ItemClasses.datc64"]:
             cid = row["Id"]
             number = row.rowid + 1
@@ -530,12 +531,20 @@ class GameCheckParser(BaseParser):
                     and column in row.parent.table_columns
                     and bool(entry[key]) != bool(row[column])
                 ):
-                    self.cl.add(
-                        sec,
-                        CHANGED,
-                        "`%s` %s: module %s, game %s"
-                        % (cid, key, str(entry[key]).lower(), str(bool(row[column])).lower()),
+                    flag_diffs.append(
+                        "`%s` %s (module %s, game %s)"
+                        % (cid, key, str(entry[key]).lower(), str(bool(row[column])).lower())
                     )
+        if flag_diffs:
+            # These flags in ItemClasses.dat do not match what the game does (in 1.0, tablets
+            # can be corrupted and talismans and jewels double corrupted, although the game
+            # data says no), so they are listed for reference only.
+            self.cl.notes.append(
+                "Corruption and influence flags that differ from ItemClasses.dat. The game data "
+                "is not reliable for these, so check in game before changing any: "
+                + ", ".join(flag_diffs)
+                + "."
+            )
         for key, entry in table.items():
             if key not in seen:
                 self.cl.add(
