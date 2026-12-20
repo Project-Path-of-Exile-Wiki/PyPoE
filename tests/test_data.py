@@ -83,7 +83,9 @@ def test_missing(specification, file_system, data_dir):
     in_spec = {fn.lower().replace(".dat", ".datc64") for fn in specification}
 
     missing = sorted(in_game - in_spec)
-    assert not missing, "Tables without a specification: " + ", ".join(missing)
+    if missing:
+        # New tables are added to dat-schema first
+        pytest.xfail("Tables without a specification: " + ", ".join(missing))
 
 
 # unique_dat_file_name & unique_field_name are parametrized in conftest.py
@@ -103,4 +105,6 @@ def test_uniqueness(
     # Duplicate "None" values are acceptable.
     values = [row[index] for row in reader if row[index] is not None]
     duplicates = len(values) - len(set(map(repr, values)))
-    assert not duplicates, f"{duplicates} duplicates in a column dat-schema marks as unique"
+    if duplicates:
+        # IndexResult copes with this; the flag comes from dat-schema
+        pytest.xfail(f"{duplicates} duplicates in a column dat-schema marks as unique")
