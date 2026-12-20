@@ -2232,9 +2232,9 @@ class ItemsParser(SkillParserShared):
 
         items = []
         for item in self.rr["BaseItemTypes.dat64"]:
-            if parsed_args.re_name and not parsed_args.re_name.match(item["Name"]):
+            if parsed_args.re_name and not parsed_args.re_name.search(item["Name"]):
                 continue
-            if parsed_args.re_id and not parsed_args.re_id.match(item["Id"]):
+            if parsed_args.re_id and not parsed_args.re_id.search(item["Id"]):
                 continue
             items.append(item)
 

@@ -262,7 +262,7 @@ class ModParser(parser.BaseParser):
 
         mods = []
         for mod in self.rr[self._MODS_FILE_NAME]:
-            if parsed_args.re_id and not parsed_args.re_id.match(mod["Id"]):
+            if parsed_args.re_id and not parsed_args.re_id.search(mod["Id"]):
                 continue
             for f in filters:
                 if not f["func"](mod[f["column"]], f["comp"]):

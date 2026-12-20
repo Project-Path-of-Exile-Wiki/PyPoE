@@ -130,7 +130,7 @@ class BasePassiveSkillParser(parser.BaseParser):
         new = []
 
         for passive in passives:
-            if parsed_args.re_id and not parsed_args.re_id.match(passive["Id"]):
+            if parsed_args.re_id and not parsed_args.re_id.search(passive["Id"]):
                 continue
 
             new.append(passive)
