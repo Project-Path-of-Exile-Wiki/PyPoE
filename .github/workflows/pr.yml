@@ -35,3 +35,7 @@ jobs:
           key: pre-commit-3|${{ env.pythonLocation }}|${{ hashFiles('.pre-commit-config.yaml') }}
       - name: Run commit checks
         run: poetry run pre-commit run --all-files
+      # Tests that need the game files are skipped here. The patch server tests are left out, as
+      # they depend on the game's servers being up.
+      - name: Run tests
+        run: poetry run pytest tests --ignore=tests/PyPoE/poe/test_patchserver.py
