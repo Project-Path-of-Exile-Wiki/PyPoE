@@ -1857,6 +1857,36 @@ class ItemsParser(SkillParserShared):
         skip_warning=True,
     )
 
+    # Mods on time-lost jewels apply to the passive skills around them
+    _RADIUS_JEWEL_STRINGS = {
+        1: "ModStatJewelAddToSmall",
+        2: "ModStatJewelAddToNotable",
+    }
+
+    def _type_liquid_emotion_jewels(self, infobox, base_item_type):
+        for row in self.rr["LiquidEmotionOutcomes.dat64"]:
+            if row["BaseItemType"].rowid != base_item_type.rowid:
+                continue
+
+            # Same order as in game
+            lines = []
+            for jewel in ("Ruby", "Sapphire", "Emerald", "Diamond"):
+                for affix in ("Prefix", "Suffix"):
+                    mod = row[f"{jewel}{affix}"]
+                    if mod is None:
+                        continue
+                    text = "<br>".join(self._get_stats(mod=mod))
+                    radius = self._RADIUS_JEWEL_STRINGS.get(mod["RadiusJewelType"])
+                    if radius:
+                        template = self.rr["ClientStrings.dat64"].index["Id"][radius]["Text"]
+                        text = template.format(text)
+                    lines.append(f"{jewel} {affix}: {text}")
+
+            if lines:
+                infobox["description"] += "<br><br>" + parser.process_keywords("<br>".join(lines))
+
+        return True
+
     _type_abyss_bones = _type_factory(
         data_file="AbyssBenchTicketTypes.dat64",
         data_mapping=(
@@ -2097,6 +2127,7 @@ class ItemsParser(SkillParserShared):
             _type_tiered_currency,
             _type_essence,
             _type_liquid_emotion,
+            _type_liquid_emotion_jewels,
             _type_abyss_bones,
             _type_forgemark,
         ),
