@@ -245,3 +245,66 @@ return cfg
     assert "`cfg.i18n.item_class_map`" in tower
     assert "`cfg.class_groups.armor.keys`" in tower
     assert "`cfg.class_specifics`" in tower
+
+
+def test_categories():
+    game = read_lua_module(
+        """
+local game = {}
+game.constants = {}
+game.constants.item = {}
+game.constants.item.classes = {
+    ['Targe'] = { id = 1, name = 'Targes', cats = {'targes'} },
+    ['Thing'] = { id = 2, name = 'Things' },
+    ['Old'] = { id = 3, name = 'Olds', cats = {'olds'}, disabled = true },
+}
+game.constants.item.cosmetic_item_types = {
+    ['Skin'] = { cats = {'Weapon skins'} },
+}
+return game
+"""
+    )
+    cfg = read_lua_module(
+        """
+local cfg = {}
+cfg.i18n = {}
+cfg.i18n.categories = {
+    runes = 'Runes',
+    unique_affix = 'Unique %s',
+}
+cfg.acquisition_tags = {
+    ['league-specific'] = { name = 'League-specific', cat = 'League-specific items' },
+}
+return cfg
+"""
+    )
+    parser = make_parser({})
+    parser.parsed_args = SimpleNamespace(wiki_url=None)
+    asked = []
+
+    def missing(titles):
+        asked.extend(titles)
+        return ["Category:targes", "Category:Unique targes"]
+
+    parser._missing_pages = missing
+    parser.check_categories(game, "Module:Game", cfg)
+    found = kinds(parser, "Category pages")
+    assert (
+        game_check.MISSING,
+        "`Category:Targes` does not exist (item class `Targe`)",
+    ) in found
+    assert (
+        game_check.CHECK,
+        "`Category:Unique targes` does not exist (item class `Targe`, used once a unique of it "
+        "is on the wiki)",
+    ) in found
+    assert len(found) == 2
+    for title in (
+        "Category:Things",
+        "Category:Weapon skins",
+        "Category:Runes",
+        "Category:League-specific items",
+    ):
+        assert title in asked
+    assert "Category:olds" not in asked
+    assert not [t for t in asked if "%" in t]

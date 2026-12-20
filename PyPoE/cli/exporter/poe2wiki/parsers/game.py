@@ -353,6 +353,13 @@ class GameCheckParser(BaseParser):
                 mc_cfg, "Module:Modifier compatibility/config" + sandbox, game, mods
             )
 
+        if parsed_args.module_dir:
+            self.cl.notes.append(
+                "Category pages were not checked, because the modules were read from files."
+            )
+        else:
+            self.check_categories(game, game_title, item_cfg)
+
         self.cl.notes.append(
             "Not checked: tables that do not come from numbered game data "
             "(units, leagues, attributes, damage types, influences, gem quality types, "
@@ -432,15 +439,19 @@ class GameCheckParser(BaseParser):
             console("Could not read %s: %s" % (title, e), msg=Msg.error)
             return None
 
-    def _fetch(self, title: str) -> Optional[str]:
+    def _connect(self):
+        """Connect to the wiki anonymously (read only)."""
         import mwclient
 
         if self._site is None:
             url = self.parsed_args.wiki_url or WIKIS["English"]
-            console("Reading modules from %s..." % url)
+            console("Reading from %s..." % url)
             self._site = mwclient.Site(
                 url, path="/", scheme="https", clients_useragent="PyPoE Module:Game check"
             )
+
+    def _fetch(self, title: str) -> Optional[str]:
+        self._connect()
         page = self._site.pages[title]
         if not page.exists:
             console("%s does not exist on the wiki, skipping it" % title, msg=Msg.warning)
@@ -825,6 +836,111 @@ class GameCheckParser(BaseParser):
         table = self._table(game, path, sec)
         names = [r["Name"] for r in self.rr["MicrotransactionCategory.datc64"] if r["Name"]]
         self._check_ids(sec, table, names, "MicrotransactionCategory.dat")
+
+    # -------------------------------------------------------------------------
+    # Category pages
+    # -------------------------------------------------------------------------
+
+    @staticmethod
+    def _category_names(game, item_cfg) -> "OrderedDict[str, Any]":
+        """
+        The categories Module:Item puts item pages in, from the module tables.
+
+        Returns a dict of category name to (kind, where it comes from). A class's
+        "Unique ..." category is only used once a unique of that class is on the wiki,
+        so those are CHECK rather than MISSING.
+        """
+        found: "OrderedDict[str, Any]" = OrderedDict()
+
+        def add(name, kind, where):
+            if isinstance(name, str) and name and "%" not in name and name not in found:
+                found[name] = (kind, where)
+
+        def values(table):
+            if isinstance(table, dict):
+                return [table[k] for k in sorted(k for k in table if isinstance(k, int))]
+            return []
+
+        classes = game.get("game.constants.item.classes")
+        if isinstance(classes, dict):
+            for cid, entry in classes.items():
+                if not isinstance(entry, dict) or entry.get("disabled"):
+                    continue
+                cats = values(entry.get("cats"))
+                if not cats:
+                    # Module:Item falls back to the class name
+                    add(entry.get("name"), MISSING, "item class `%s`" % cid)
+                for cat in cats:
+                    add(cat, MISSING, "item class `%s`" % cid)
+                for cat in cats:
+                    if isinstance(cat, str):
+                        add(
+                            "Unique " + cat,
+                            CHECK,
+                            "item class `%s`, used once a unique of it is on the wiki" % cid,
+                        )
+        cosmetics = game.get("game.constants.item.cosmetic_item_types")
+        if isinstance(cosmetics, dict):
+            for key, entry in cosmetics.items():
+                if isinstance(entry, dict):
+                    for cat in values(entry.get("cats")):
+                        add(cat, MISSING, "cosmetic type `%s`" % key)
+        if item_cfg is not None:
+            i18n = item_cfg.get("cfg.i18n.categories")
+            if isinstance(i18n, dict):
+                for key, cat in i18n.items():
+                    add(cat, MISSING, "Module:Item/config `cfg.i18n.categories.%s`" % key)
+            tags = item_cfg.get("cfg.acquisition_tags")
+            if isinstance(tags, dict):
+                for key, entry in tags.items():
+                    if isinstance(entry, dict):
+                        add(entry.get("cat"), MISSING, "acquisition tag `%s`" % key)
+        return found
+
+    def _missing_pages(self, titles: List[str]) -> List[str]:
+        """The titles of the pages that do not exist, read anonymously from the wiki."""
+        self._connect()
+        missing = []
+        for i in range(0, len(titles), 50):
+            batch = titles[i : i + 50]
+            result = self._site.api("query", titles="|".join(batch))["query"]
+            # The API gives back normalised titles (first letter in upper case)
+            back = {n["to"]: n["from"] for n in result.get("normalized", [])}
+            for page in result.get("pages", {}).values():
+                if "missing" in page or "invalid" in page:
+                    title = page.get("title", "")
+                    missing.append(back.get(title, title))
+        return missing
+
+    def check_categories(self, game, game_title, item_cfg):
+        sec = "Category pages"
+        self.cl.section(
+            sec,
+            "Category pages",
+            "Category:",
+            "the categories %s and Module:Item/config give item pages" % game_title,
+        )
+        found = self._category_names(game, item_cfg)
+        console("Checking %s category pages..." % len(found))
+        titles = {"Category:" + name: name for name in found}
+        try:
+            missing = set(self._missing_pages(list(titles)))
+        except Exception as e:
+            console("Could not check category pages: %s" % e, msg=Msg.warning)
+            self.cl.notes.append("Category pages could not be checked: %s" % e)
+            return
+        for title, name in titles.items():
+            if title in missing:
+                kind, where = found[name]
+                self.cl.add(
+                    sec,
+                    kind,
+                    "`Category:%s` does not exist (%s)" % (name[:1].upper() + name[1:], where),
+                )
+        self.cl.notes.append(
+            "Not checked for category pages: gem categories by attribute and gem tag "
+            "(e.g. Category:Strength skill gems), which depend on which gems exist."
+        )
 
     # -------------------------------------------------------------------------
     # Tags submodules
