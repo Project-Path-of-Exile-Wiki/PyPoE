@@ -1589,7 +1589,7 @@ class TranslationFile(AbstractFileReadOnly):
         is only one.
     """
 
-    __slots__ = ["translations", "translations_hash", "_base_dir", "_parent"]
+    __slots__ = ["translations", "translations_hash", "_base_dir", "_parent", "_translation_order"]
 
     _VIRTUAL_STAT_LOOKUP = {
         "corrosive_shroud_maximum_stored_poison_damage": "virtual_plague_bearer_maximum_stored_poison_damage"
@@ -1642,6 +1642,7 @@ class TranslationFile(AbstractFileReadOnly):
         self.translations: List[Translation] = []
         self.translations_hash: Dict[str, list[Translation]] = {}
         self._base_dir: str = base_dir
+        self._translation_order: Union[Dict[int, int], None] = None
 
         if parent is not None:
             if not isinstance(parent, TranslationFileCache):
@@ -1661,6 +1662,7 @@ class TranslationFile(AbstractFileReadOnly):
     def _read(self, buffer, *args, **kwargs):
         translation_index = 0
         self.translations = []
+        self._translation_order = None
         data = buffer.read().decode("utf-16")
 
         # starts with bom?
@@ -1835,6 +1837,15 @@ class TranslationFile(AbstractFileReadOnly):
 
         return True
 
+    def _get_translation_order(self) -> Dict[int, int]:
+        """
+        Map each translation (by object id) to its position in this file.
+        Included files count at the point where they were included.
+        """
+        if self._translation_order is None:
+            self._translation_order = {id(tr): i for i, tr in enumerate(self.translations)}
+        return self._translation_order
+
     def _remove_translation_hashed(self, translation_id):
         for old_translation in self.translations_hash.pop(translation_id, []):
             try:
@@ -1905,6 +1916,7 @@ class TranslationFile(AbstractFileReadOnly):
             TypeError("Wrong type: %s" % type(other))
         translation_count = len(self.translations)
         self.translations += other.translations
+        self._translation_order = None
         for trans_id, values in other.translations_hash.items():
             if len(values) == 0:
                 self._remove_translation_hashed(trans_id)
@@ -2046,6 +2058,16 @@ class TranslationFile(AbstractFileReadOnly):
                     trans_found.append(tr)
                     v = [values.get(id) for id in tr.ids]
                     trans_found_values.append(v)
+
+        # The game lists stat lines in the order their descriptions appear in
+        # the translation file, not in the order the stats were given.
+        if len(trans_found) > 1:
+            order = self._get_translation_order()
+            paired = sorted(
+                zip(trans_found, trans_found_values), key=lambda p: order.get(id(p[0]), 0)
+            )
+            trans_found = [p[0] for p in paired]
+            trans_found_values = [p[1] for p in paired]
 
         # It seems that partial matches for the tags are indeed allowed and not
         # invalid.

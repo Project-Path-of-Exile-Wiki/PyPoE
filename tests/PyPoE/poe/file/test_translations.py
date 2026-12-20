@@ -35,6 +35,7 @@ TODO
 # =============================================================================
 
 # Python
+import io
 import os
 from collections import OrderedDict
 
@@ -563,3 +564,25 @@ def test_tag2_value1():
         'Always Freeze': [100,],
     }
     _expected_result_assert(t, values)"""
+
+
+def test_get_translation_uses_file_order():
+    # The game lists stat lines in the order of the translation file,
+    # whatever order the stats come in (e.g. TrapImplicitRearmAfterTime1).
+    data = (
+        "description\n"
+        "\t1 first_stat\n"
+        "\t1\n"
+        '\t\t# "First {0}"\n'
+        "description\n"
+        "\t1 second_stat\n"
+        "\t1\n"
+        '\t\t# "Second {0}"\n'
+    )
+    tf = translations.TranslationFile()
+    tf.read(io.BytesIO(data.encode("utf-16")))
+    values = {"first_stat": 1, "second_stat": 2}
+
+    expected = ["First 1", "Second 2"]
+    assert tf.get_translation(["second_stat", "first_stat"], values) == expected
+    assert tf.get_translation(["first_stat", "second_stat"], values) == expected
