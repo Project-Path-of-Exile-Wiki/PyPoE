@@ -52,6 +52,38 @@ from PyPoE.poe import poe2constants as constants
 
 __all__ = ["ModParser", "ModsHandler"]
 
+# Icons, e.g. <<ExpedRuneCold>>
+_ICON_RE = re.compile(r"<<\w+>>\s*")
+# Innermost formatting tag, e.g. <rgb(219,217,206)>{Cold Rune}. Some texts use double braces.
+_TAG_RE = re.compile(r"<[^<>{}]+>(?:\{\{([^{}]*)\}\}|\{([^{}]*)\})")
+
+# =============================================================================
+# Functions
+# =============================================================================
+
+
+def _strip_markup(text: str) -> str:
+    """
+    Removes the game's icons and formatting tags from a text, but keeps the text inside the tags.
+    """
+    text = _ICON_RE.sub("", text)
+    count = 1
+    while count:
+        text, count = _TAG_RE.subn(lambda m: m.group(1) or m.group(2) or "", text)
+    return text
+
+
+def _format_name(name: str) -> str:
+    """
+    Formats the name of a mod. Expedition runes have their whole tooltip in the name, with the
+    actual name on the first line.
+    """
+    stripped = _strip_markup(name)
+    if stripped == name:
+        return name
+    return stripped.strip().split("\n")[0].strip()
+
+
 # =============================================================================
 # Classes
 # =============================================================================
@@ -182,6 +214,7 @@ class ModParser(parser.BaseParser):
             {
                 "template": "name",
                 "condition": lambda v: v,
+                "format": _format_name,
             },
         ),
         (
@@ -299,8 +332,8 @@ class ModParser(parser.BaseParser):
                 stats.append(stat)
                 values.append(value)
 
-            infobox["stat_text"] = parser.process_keywords(
-                "<br>".join(self._get_stats(stats, values, mod))
+            infobox["stat_text"] = _strip_markup(
+                parser.process_keywords("<br>".join(self._get_stats(stats, values, mod)))
             )
 
             for i, (sid, (vmin, vmax)) in enumerate(zip(stats, values), start=1):
