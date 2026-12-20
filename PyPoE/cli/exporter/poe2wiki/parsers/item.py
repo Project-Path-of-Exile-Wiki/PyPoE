@@ -659,6 +659,8 @@ class ItemsParser(SkillParserShared):
             # =================================================================
             # Body armours
             # =================================================================
+            # Ascetic Garb
+            "Metadata/Items/Armours/BodyArmours/FourBodyDexInt1Cruel": " (cruel base type)",
             "Metadata/Items/Armours/BodyArmours/FourBodyStrDex4aEndgame": " (Fire)",
             "Metadata/Items/Armours/BodyArmours/FourBodyStrDex4bEndgame": " (Cold)",
             "Metadata/Items/Armours/BodyArmours/FourBodyStrDex4cEndgame": " (Lightning)",
@@ -672,8 +674,8 @@ class ItemsParser(SkillParserShared):
             # Bucklers
             # =================================================================
             # Ornate
-            "Metadata/Items/Armours/Shields/FourShieldDex3Endgame": "",
-            "Metadata/Items/Armours/Shields/FourShieldDex11": " (unique only)",
+            "Metadata/Items/Armours/Shields/FourShieldDex3Endgame": " (endgame base type)",
+            "Metadata/Items/Armours/Shields/FourShieldDex11": "",
             # =================================================================
             # Sceptres
             # =================================================================
@@ -754,12 +756,8 @@ class ItemsParser(SkillParserShared):
         "UncutSupportGem_OLD",
         "UncutReservationGem_OLD",
         # Not released yet
-        "Dagger",
         "Claw",
-        "TrapTool",
         "Flail",
-        "One Hand Sword",
-        "Two Hand Sword",
         "One Hand Axe",
         "Two Hand Axe",
         "DivinationCard",
@@ -865,9 +863,6 @@ class ItemsParser(SkillParserShared):
         "Metadata/Items/Gem/SupportGemGreatwoodTwo",  # Removed
         "Metadata/Items/Gems/SupportGemFontofRage",  # Removed
         # =================================================================
-        # Uncut Gems
-        # =================================================================
-        # =================================================================
         # Amulets
         # =================================================================
         "Metadata/Items/Amulets/FourAmuletDelirium1",
@@ -889,119 +884,45 @@ class ItemsParser(SkillParserShared):
         "Metadata/Items/Armours/BodyArmours/BodyDemigods1",
         "Metadata/Items/Armours/BodyArmours/FourBodyDemigod",
         "Metadata/Items/Armours/BodyArmours/FourBodyDexInt8",
-        "Metadata/Items/Armours/BodyArmours/FourBodyDexInt9",
-        "Metadata/Items/Armours/BodyArmours/FourBodyDexInt10",
-        "Metadata/Items/Armours/BodyArmours/FourBodyStrDex10",
-        "Metadata/Items/Armours/BodyArmours/FourBodyStrInt10",
-        "Metadata/Items/Armours/BodyArmours/FourBodyStr11",
-        "Metadata/Items/Armours/BodyArmours/FourBodyInt11",
-        "Metadata/Items/Armours/BodyArmours/FourBodyDexInt11",
         "Metadata/Items/Armours/BodyArmours/FourBodyStrInt11",
-        "Metadata/Items/Armours/BodyArmours/FourBodyDex12",
-        "Metadata/Items/Armours/BodyArmours/FourBodyDexInt12",
-        "Metadata/Items/Armours/BodyArmours/FourBodyStrDex12a",
-        "Metadata/Items/Armours/BodyArmours/FourBodyStrDex12b",
-        "Metadata/Items/Armours/BodyArmours/FourBodyStrDex12c",
         "Metadata/Items/Armours/BodyArmours/FourBodyDex13",
-        "Metadata/Items/Armours/BodyArmours/FourBodyStr13",
         "Metadata/Items/Armours/BodyArmours/FourBodyDexInt13",
-        "Metadata/Items/Armours/BodyArmours/FourBodyStrDex13",
-        "Metadata/Items/Armours/BodyArmours/FourBodyStrInt13",
-        "Metadata/Items/Armours/BodyArmours/FourBodyDex14",
-        "Metadata/Items/Armours/BodyArmours/FourBodyStr15",
         # =================================================================
         # Helmets
         # =================================================================
         "Metadata/Items/Armours/Helmets/HelmetWreath1",
         "Metadata/Items/Armours/Helmets/HelmetDemigods1",
-        "Metadata/Items/Armours/Helmets/FourHelmetDexInt7",
-        "Metadata/Items/Armours/Helmets/FourHelmetStrInt7",
-        "Metadata/Items/Armours/Helmets/FourHelmetStrDex8",
-        "Metadata/Items/Armours/Helmets/FourHelmetStrInt8",
-        "Metadata/Items/Armours/Helmets/FourHelmetStr9",
-        "Metadata/Items/Armours/Helmets/FourHelmetInt9",
-        "Metadata/Items/Armours/Helmets/FourHelmetStr10",
-        "Metadata/Items/Armours/Helmets/FourHelmetInt10",
-        "Metadata/Items/Armours/Helmets/FourHelmetStr11",
         # =================================================================
         # Gloves
         # =================================================================
         "Metadata/Items/Armours/Gloves/GlovesDemigods1",
         "Metadata/Items/Armours/Gloves/FourGlovesDemigod",
-        "Metadata/Items/Armours/Gloves/FourGlovesStrInt5",
-        "Metadata/Items/Armours/Gloves/FourGlovesStrInt6",
-        "Metadata/Items/Armours/Gloves/FourGlovesDex7",
         "Metadata/Items/Armours/Gloves/FourGlovesDex8",
-        "Metadata/Items/Armours/Gloves/FourGlovesStr8",
-        "Metadata/Items/Armours/Gloves/FourGlovesInt8",
         # =================================================================
         # Boots
         # =================================================================
         "Metadata/Items/Armours/Boots/BootsDemigods1",
         "Metadata/Items/Armours/Boots/FourBootsDemigod",
-        "Metadata/Items/Armours/Boots/FourBootsStrDex5",
-        "Metadata/Items/Armours/Boots/FourBootsStrInt5",
-        "Metadata/Items/Armours/Boots/FourBootsStrDex6",
-        "Metadata/Items/Armours/Boots/FourBootsDexInt6",
-        "Metadata/Items/Armours/Boots/FourBootsStrInt6",
-        "Metadata/Items/Armours/Boots/FourBootsDex7",
-        "Metadata/Items/Armours/Boots/FourBootsStr7",
-        "Metadata/Items/Armours/Boots/FourBootsInt7",
-        "Metadata/Items/Armours/Boots/FourBootsDex8",
-        "Metadata/Items/Armours/Boots/FourBootsStr8",
-        "Metadata/Items/Armours/Boots/FourBootsInt8",
         # =================================================================
         # Shields
         # =================================================================
         "Metadata/Items/Armours/Shields/ShieldDemigods",
         "Metadata/Items/Armours/Shields/FourShieldDemigod",
-        "Metadata/Items/Armours/Shields/FourShieldStrDex9",
         "Metadata/Items/Armours/Shields/FourShieldStrInt9",
-        "Metadata/Items/Armours/Shields/FourShieldStrDex10",
         "Metadata/Items/Armours/Shields/FourShieldStrInt10",
-        "Metadata/Items/Armours/Shields/FourShieldStr11",
-        "Metadata/Items/Armours/Shields/FourShieldStrDex11",
-        "Metadata/Items/Armours/Shields/FourShieldStrInt11",
-        "Metadata/Items/Armours/Shields/FourShieldStr12",
-        # =================================================================
-        # Bucklers
-        # =================================================================
-        "Metadata/Items/Armours/Shields/FourShieldDex13",
-        # =================================================================
-        # Foci
-        # =================================================================
-        "Metadata/Items/Armours/Focii/FourFocus11",
-        "Metadata/Items/Armours/Focii/FourFocus12",
-        "Metadata/Items/Armours/Focii/FourFocus13",
         # =================================================================
         # Bows
         # =================================================================
         "Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow9Endgame",
-        "Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow11",
-        "Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow12",
-        # =================================================================
-        # Crossbows
-        # =================================================================
-        "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow11",
-        "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow12",
-        "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow13",
-        # =================================================================
-        # Quarterstaves
-        # =================================================================
-        "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff11",
-        "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff12",
         # =================================================================
         # Staves
         # =================================================================
-        "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff4",
-        "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff7",
         "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff9",
         "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff13",
         "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff14",
         # =================================================================
         # Wands
         # =================================================================
-        "Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9",
         "Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand10",
         "Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand11",
         "Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand12",
@@ -1011,17 +932,9 @@ class ItemsParser(SkillParserShared):
         "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre3",
         "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre5",
         "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre7",
-        "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre8",
         "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre9",
         "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre11",
-        "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre12",
         "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre13",
-        # =================================================================
-        # Maces
-        # =================================================================
-        "Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMace11",
-        "Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace11",
-        "Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMace12",
         # =================================================================
         # Spears
         # =================================================================
@@ -1205,6 +1118,11 @@ class ItemsParser(SkillParserShared):
         "Metadata/Items/QuestItems/Gallows/Act4/PrisonKey",
         "Metadata/Items/QuestItems/Gallows/Act4/Shovel",
         # =================================================================
+        # Swords
+        # =================================================================
+        "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordDemigod",
+        "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/TwoHandSwordDev",
+        # =================================================================
         # Misc
         # =================================================================
         # New in PoE2
@@ -1230,6 +1148,7 @@ class ItemsParser(SkillParserShared):
         "Metadata/Items/Classic/MysteryLeaguestone",
         "Metadata/Items/MapFragments/CurrencyFragmentPantheonFlask",
         "Metadata/Items/MapFragments/RitualFragment",
+        "Metadata/Items/MapFragments/RiteOfTheNamelessFragment",  # Has no name
         "Metadata/Items/MapFragments/CurrencyMavenKey",
         "Metadata/Items/MapFragments/CurrencyMavenKeyFragment",
         # =================================================================
