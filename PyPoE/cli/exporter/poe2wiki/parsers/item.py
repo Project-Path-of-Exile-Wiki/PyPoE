@@ -2365,7 +2365,12 @@ class ItemsParser(SkillParserShared):
                 )
             )
 
-        implicits = [mod["Id"] for mod in base_item_type["Implicit_Mods"]]
+        # The off-hand parry of one hand swords is not a default part of the weapon
+        implicits = [
+            mod["Id"]
+            for mod in base_item_type["Implicit_Mods"]
+            if mod["Id"] != "SwordImplicitDisplayOffHandParry1"
+        ]
 
         # Belts have 2 charm slots unless they come with their own implicit for it
         if base_item_type["ItemClass"]["Id"] == "Belt" and not any(
