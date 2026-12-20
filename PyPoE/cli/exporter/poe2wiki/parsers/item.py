@@ -1388,36 +1388,42 @@ class ItemsParser(SkillParserShared):
 
         return True
 
+    # Since 1.0 the basic skills of these items are display only implicits instead of being
+    # listed in ItemInherentSkills.dat
+    _DISPLAY_IMPLICIT_SKILLS = {
+        "ShieldImplicitDisplayRaiseShield1": "ShieldBlockPlayer",
+        "BucklerImplicitDisplayParry1": "ParryPlayer",
+        "SpearImplicitDisplaySpearThrow1": "SpearThrowPlayer",
+        "TrapImplicitDisplayShrapnelTrap1": "ShrapnelTrapPlayer",
+    }
+
     def _type_inherent_skill(self, infobox, base_item_type):
         if "BaseItemType" not in self.rr["ItemInherentSkills.dat64"].index:
             self.rr["ItemInherentSkills.dat64"].build_index("BaseItemType")
 
+        skills = [
+            self._DISPLAY_IMPLICIT_SKILLS[mod["Id"]]
+            for mod in base_item_type["Implicit_Mods"]
+            if mod["Id"] in self._DISPLAY_IMPLICIT_SKILLS
+        ]
+
+        # Most items have no row, in which case the index has no match
         try:
-            item = self.rr["ItemInherentSkills.dat64"].index["BaseItemType"][base_item_type.rowid]
+            rows = list(
+                self.rr["ItemInherentSkills.dat64"].index["BaseItemType"][base_item_type.rowid]
+            )
         except KeyError:
-            # Allow spear for spear throw
-            if base_item_type["ItemClass"]["Id"] == "Spear":
-                item = {"SkillsGranted": []}  # Fake it
-            else:
-                return True
+            rows = []
+        for row in rows:
+            for skill in row["SkillsGranted"]:
+                skills.append(skill["GemEffects"][0]["GrantedEffect"]["Id"])
 
-        skills = []
-
-        for skill in item["SkillsGranted"]:
-            skills.append(skill["GemEffects"][0]["GrantedEffect"]["Id"])
-
-        # Spear throw
-        if base_item_type["ItemClass"]["Id"] == "Spear":
-            skills.append("SpearThrowPlayer")
-
-        i = 0
-        while i < len(skills):
-            infobox[f"inherent_skill{i+1}_id"] = skills[i]
+        for i, skill_id in enumerate(skills, start=1):
+            infobox[f"inherent_skill{i}_id"] = skill_id
             # Level 0 by default
-            if skills[i] in {"ShieldBlockPlayer", "ParryPlayer", "SpearThrowPlayer"}:
-                infobox[f"inherent_skill{i+1}_min_level"] = 0
-                infobox[f"inherent_skill{i+1}_max_level"] = 0
-            i = i + 1
+            if skill_id in self._DISPLAY_IMPLICIT_SKILLS.values():
+                infobox[f"inherent_skill{i}_min_level"] = 0
+                infobox[f"inherent_skill{i}_max_level"] = 0
 
         return True
 
@@ -1498,6 +1504,20 @@ class ItemsParser(SkillParserShared):
                 "EnergyShield",
                 {
                     "template": "energy_shield_max",
+                    "condition": lambda v: v > 0,
+                },
+            ),
+            (
+                "Ward",
+                {
+                    "template": "ward_min",
+                    "condition": lambda v: v > 0,
+                },
+            ),
+            (
+                "Ward",
+                {
+                    "template": "ward_max",
                     "condition": lambda v: v > 0,
                 },
             ),
@@ -1857,6 +1877,19 @@ class ItemsParser(SkillParserShared):
         skip_warning=True,
     )
 
+    def _type_forgemark(self, infobox, base_item_type):
+        for row in self.rr["ConquerorsCurrencyTypes.dat64"]:
+            # Rows with Key1 are Bloodmarks, which do not use these limits
+            if row["Key0"] != base_item_type.rowid or row["Key1"] is not None:
+                continue
+            # These columns are not named in the schema yet
+            if row["Unknown1"]:
+                infobox["crafting_mod_level_min"] = row["Unknown1"]
+            if row["Unknown0"]:
+                infobox["crafting_item_level_max"] = row["Unknown0"]
+
+        return True
+
     def _type_soulcore_extra(self, infobox, base_item_type, soulcore):
         # Some have extra desc that is not in game
         if infobox.get("description"):
@@ -1995,6 +2028,27 @@ class ItemsParser(SkillParserShared):
         "Body Armour": (_type_inherent_skill, _type_level, _type_attribute, _type_armour),
         "Helmet": (_type_inherent_skill, _type_level, _type_attribute, _type_armour),
         "Shield": (_type_inherent_skill, _type_level, _type_attribute, _type_armour, _type_shield),
+        "TowerShield": (
+            _type_inherent_skill,
+            _type_level,
+            _type_attribute,
+            _type_armour,
+            _type_shield,
+        ),
+        "Targe": (
+            _type_inherent_skill,
+            _type_level,
+            _type_attribute,
+            _type_armour,
+            _type_shield,
+        ),
+        "CrestShield": (
+            _type_inherent_skill,
+            _type_level,
+            _type_attribute,
+            _type_armour,
+            _type_shield,
+        ),
         "Buckler": (_type_inherent_skill, _type_level, _type_attribute, _type_armour, _type_shield),
         "Focus": (_type_inherent_skill, _type_level, _type_attribute, _type_armour),
         # Martial weapons
@@ -2015,10 +2069,10 @@ class ItemsParser(SkillParserShared):
         "Flail": (_type_inherent_skill, _type_level, _type_attribute, _type_weapon),
         "Quiver": (_type_inherent_skill, _type_level),
         # Caster weapons
-        "Sceptre": (_type_inherent_skill, _type_level, _type_spirit),
-        "Wand": (_type_inherent_skill, _type_level),
-        "Staff": (_type_inherent_skill, _type_level),
-        "TrapTool": (_type_inherent_skill, _type_level),
+        "Sceptre": (_type_inherent_skill, _type_level, _type_attribute, _type_spirit),
+        "Wand": (_type_inherent_skill, _type_level, _type_attribute),
+        "Staff": (_type_inherent_skill, _type_level, _type_attribute),
+        "TrapTool": (_type_inherent_skill, _type_level, _type_attribute, _type_weapon),
         # Flasks
         "LifeFlask": (_type_level, _type_flask, _type_flask_charges),
         "ManaFlask": (_type_level, _type_flask, _type_flask_charges),
@@ -2035,13 +2089,14 @@ class ItemsParser(SkillParserShared):
         "UncutSupportGemStackable": (_type_uncutgem,),
         "UncutReservationGemStackable": (_type_uncutgem,),
         # Currency-like items
-        "Currency": (_type_currency),
+        "Currency": (_type_currency,),
         "StackableCurrency": (
             _type_currency,
             _type_tiered_currency,
             _type_essence,
             _type_liquid_emotion,
             _type_abyss_bones,
+            _type_forgemark,
         ),
         "SoulCore": (
             _type_currency,
@@ -2058,6 +2113,9 @@ class ItemsParser(SkillParserShared):
         "Breachstone": (_type_currency,),
         "ExpeditionLogbook": (),
         "PinnacleKey": (),
+        "PinnacleKeyStackable": (_type_currency,),
+        "AtlasCurrency": (_type_currency,),
+        "Expedition2Logbooks": (_type_currency,),
         "QuestItem": (_type_quest_item,),
         "UltimatumKey": (),
         # Sanctum
@@ -2226,16 +2284,21 @@ class ItemsParser(SkillParserShared):
                 )
             )
 
-        # Prepend charm slots implicit for belts
-        if base_item_type["ItemClass"]["Id"] == "Belt":
-            if "Id" not in self.rr["Mods.dat64"].index:
-                self.rr["Mods.dat64"].build_index("Id")
-            base_item_type["Implicit_Mods"].insert(
-                0, self.rr["Mods.dat64"].index["Id"]["BeltImplicitCharmSlots3"]
-            )
+        # The off-hand parry of one hand swords is not a default part of the weapon
+        implicits = [
+            mod["Id"]
+            for mod in base_item_type["Implicit_Mods"]
+            if mod["Id"] != "SwordImplicitDisplayOffHandParry1"
+        ]
 
-        for i, mod in enumerate(base_item_type["Implicit_Mods"]):
-            infobox["implicit%s" % (i + 1)] = mod["Id"]
+        # Belts have 2 charm slots unless they come with their own implicit for it
+        if base_item_type["ItemClass"]["Id"] == "Belt" and not any(
+            mod_id.startswith("BeltImplicitCharmSlots") for mod_id in implicits
+        ):
+            implicits.insert(0, "BeltImplicitCharmSlots2")
+
+        for i, mod_id in enumerate(implicits):
+            infobox["implicit%s" % (i + 1)] = mod_id
 
     def _process_name_conflicts(self, infobox, base_item_type, language):
         rr = self.rr2 if language != self._language else self.rr
