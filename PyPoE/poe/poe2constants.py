@@ -550,6 +550,10 @@ class MOD_DOMAIN(IntEnumOverride):
         TODO
     DESECRATED
         Domain for abyss desecrated modifiers
+    FORGEMARK
+        Domain for Forgemarks, unfinished modifiers revealed by reforging
+    BLOODFORGED
+        Domain for Bloodforged modifiers, which come from Bloodvials
     EXPEDITION_RELIC
         TODO
     SENTINEL
@@ -564,6 +568,8 @@ class MOD_DOMAIN(IntEnumOverride):
         Domain for reliquary vault keys
     INCURSION_LIMB
         Domain for limbs from Atziri's Temple
+    PROSPEROS_COIN
+        Domain for modifiers on Prospero's Coins
     UNDEFINED
     """
 
@@ -595,15 +601,19 @@ class MOD_DOMAIN(IntEnumOverride):
     WATCHSTONE = 26
     VEILED = 27
     DESECRATED = 28
-    EXPEDITION_RELIC = 29
-    # 30 is unused
-    SENTINEL = 31
-    MEMORY_LINE = 32
-    SANCTIFIED_RELIC = 33
-    TABLET = 34
-    ULTIMATUM_KEY = 35
-    VAULT_KEY = 36
-    INCURSION_LIMB = 37
+    # 1.0 inserted two domains here, which moved the ones after them up by two
+    FORGEMARK = 29
+    BLOODFORGED = 30
+    EXPEDITION_RELIC = 31
+    # 32 is unused
+    SENTINEL = 33
+    MEMORY_LINE = 34
+    SANCTIFIED_RELIC = 35
+    TABLET = 36
+    ULTIMATUM_KEY = 37
+    VAULT_KEY = 38
+    INCURSION_LIMB = 39
+    PROSPEROS_COIN = 40
 
 
 class MOD_GENERATION_TYPE(IntEnumOverride):
