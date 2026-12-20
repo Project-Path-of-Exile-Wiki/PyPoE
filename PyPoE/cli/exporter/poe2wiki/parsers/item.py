@@ -266,28 +266,12 @@ class ItemWikiCondition(WikiCondition):
 
     def _drop_outdated_arguments(self, page_args):
         """
-        Removes arguments from the page that COPY_MATCH would keep, but that no longer fit the
-        exported data:
-
-        - implicit<n>_text without implicit<n>, if the export has an implicit<n>. It is a stand-in
-          for the modifier, so keeping both would list it twice.
-        - levels of inherent skills the item does not have anymore
+        Removes levels of inherent skills the item does not have anymore, which COPY_MATCH would
+        keep otherwise.
         """
-        has_implicits = any(
-            re.fullmatch(r"implicit\d+", k) and "ImplicitDisplay" not in v
-            for k, v in self.data.items()
-        )
         for key in list(page_args):
-            text = re.fullmatch(r"(implicit\d+)_text", key)
             level = re.fullmatch(r"(inherent_skill\d+)_(?:min|max)_level", key)
-            if (
-                text
-                and has_implicits
-                and text.group(1) in self.data
-                and text.group(1) not in page_args
-            ):
-                del page_args[key]
-            elif level and f"{level.group(1)}_id" not in self.data:
+            if level and f"{level.group(1)}_id" not in self.data:
                 del page_args[key]
 
 
