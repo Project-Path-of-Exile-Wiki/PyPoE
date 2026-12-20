@@ -16,7 +16,8 @@ from PyPoE.cli.exporter.poe2wiki.parsers import game as game_check
 
 
 def test_read_lua_module_tables():
-    data = read_lua_module("""
+    data = read_lua_module(
+        """
 local m_util = require('Module:Util')
 local game = {}
 -- a comment
@@ -43,7 +44,8 @@ for k, v in pairs(game.constants) do
     end
 end
 return game
-""")
+"""
+    )
     domains = data["game.constants.mod.domains"]
     assert domains[1] == {"short_upper": "Item", "short_lower": "item"}
     assert 7 in domains and domains[7] is None
@@ -103,7 +105,8 @@ def kinds(parser, section):
     return [(k, t) for k, t in parser.cl.sections[section]["items"]]
 
 
-GAME = read_lua_module("""
+GAME = read_lua_module(
+    """
 local game = {}
 game.constants = {}
 game.constants.item = {}
@@ -120,7 +123,8 @@ game.constants.mod.domains = {
     [34] = { short_upper = 'Memory', short_lower = 'memory' },
 }
 return game
-""")
+"""
+)
 
 
 def test_item_classes():
@@ -215,7 +219,8 @@ def test_item_config(monkeypatch):
             "BaseItemTypes.datc64": [{"ItemClass": {"Id": c}} for c in classes],
         }
     )
-    cfg = read_lua_module("""
+    cfg = read_lua_module(
+        """
 local cfg = {}
 cfg.i18n = {}
 cfg.i18n.item_class_map = { ['Focus'] = 'Focus', ['Shield'] = 'Shield', ['Buckler'] = 'Buckler' }
@@ -225,7 +230,8 @@ cfg.class_groups = {
 }
 cfg.class_specifics = { ['Shield'] = { args = {'block'} }, ['Buckler'] = { args = {'block'} } }
 return cfg
-""")
+"""
+    )
     parser.check_item_config(cfg, "Module:Item/config", {})
     found = kinds(parser, "Item classes in Module:Item/config")
     # Only Focus of Gloves' look-alikes is in item_class_map, so Gloves is not flagged
