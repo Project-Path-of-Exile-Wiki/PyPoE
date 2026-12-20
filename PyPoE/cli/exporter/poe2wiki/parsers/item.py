@@ -660,6 +660,7 @@ class ItemsParser(SkillParserShared):
             # Body armours
             # =================================================================
             # Ascetic Garb
+            "Metadata/Items/Armours/BodyArmours/FourBodyDexInt8": "",
             "Metadata/Items/Armours/BodyArmours/FourBodyDexInt1Cruel": " (cruel base type)",
             "Metadata/Items/Armours/BodyArmours/FourBodyStrDex4aEndgame": " (Fire)",
             "Metadata/Items/Armours/BodyArmours/FourBodyStrDex4bEndgame": " (Cold)",
@@ -670,6 +671,12 @@ class ItemsParser(SkillParserShared):
             # =================================================================
             # Gloves
             # =================================================================
+            # =================================================================
+            # Boots
+            # =================================================================
+            # Studded
+            "Metadata/Items/Armours/Boots/FourBootsDex4": "",
+            "Metadata/Items/Armours/Boots/FourBootsDex4Cruel": " (cruel base type)",
             # =================================================================
             # Bucklers
             # =================================================================
@@ -883,10 +890,6 @@ class ItemsParser(SkillParserShared):
         # =================================================================
         "Metadata/Items/Armours/BodyArmours/BodyDemigods1",
         "Metadata/Items/Armours/BodyArmours/FourBodyDemigod",
-        "Metadata/Items/Armours/BodyArmours/FourBodyDexInt8",
-        "Metadata/Items/Armours/BodyArmours/FourBodyStrInt11",
-        "Metadata/Items/Armours/BodyArmours/FourBodyDex13",
-        "Metadata/Items/Armours/BodyArmours/FourBodyDexInt13",
         # =================================================================
         # Helmets
         # =================================================================
@@ -897,7 +900,6 @@ class ItemsParser(SkillParserShared):
         # =================================================================
         "Metadata/Items/Armours/Gloves/GlovesDemigods1",
         "Metadata/Items/Armours/Gloves/FourGlovesDemigod",
-        "Metadata/Items/Armours/Gloves/FourGlovesDex8",
         # =================================================================
         # Boots
         # =================================================================
