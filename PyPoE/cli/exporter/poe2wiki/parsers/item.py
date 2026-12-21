@@ -586,6 +586,13 @@ class ItemsParser(SkillParserShared):
             "Metadata/Items/Gems/SupportGemExplosiveGrowth": "Accelerated Growth I",
             "Metadata/Items/Gems/SupportGemFanTheFlames": "Fan The Flames I",
             # =================================================================
+            # Skill Gems
+            # =================================================================
+            # Items show these skills under another name
+            "Metadata/Items/Gem/SkillGemEngulfInDarknessFromHitWithChaosSkills": "Grasp of Darkness",
+            "Metadata/Items/Gems/SkillGemTriggeredMoonbeamFromPowerCharge": "Moonbeam",
+            "Metadata/Items/Gems/SkillGemTriggeredToxicPustuleOnPoison": "Poison Pustule",
+            # =================================================================
             # Quest Items
             # =================================================================
             "Metadata/Items/QuestItems/SkillBooks/AtlasSkillBookGeneric1": "Crystalline Core of Knowledge",
@@ -632,6 +639,15 @@ class ItemsParser(SkillParserShared):
             "Metadata/Items/Gems/SkillGemRendingDash": "",
             "Metadata/Items/Gem/SkillGemWitheringPresence": "",
             "Metadata/Items/Gem/SkillGemParry": " (skill)",
+            # Another page has the name
+            "Metadata/Items/Gems/SkillGemBastionOfLight": " (skill)",
+            "Metadata/Items/Gem/SkillGemTrapConduit": " (skill)",
+            "Metadata/Items/Gem/SkillGemPlayerDefaultGrenadeLauncher": " (skill)",
+            "Metadata/Items/Gems/SkillGemTriggeredIceFragmentsOnHit": " (skill)",
+            "Metadata/Items/Gem/SkillGemIdleHands": " (skill)",
+            "Metadata/Items/Gem/SkillGemMountedCharge": " (skill)",
+            "Metadata/Items/Gems/SkillGemTriggeredSkitteringStoneOnSlam": " (skill)",
+            "Metadata/Items/Gems/SkillGemAscendancySquireCompanion": " (skill)",
             # Weapon attacks
             "Metadata/Items/Gem/SkillGemPlayerDefault1HAxe": " (one hand)",
             "Metadata/Items/Gem/SkillGemPlayerDefault2HAxe": " (two hand)",
@@ -639,6 +655,7 @@ class ItemsParser(SkillParserShared):
             "Metadata/Items/Gem/SkillGemPlayerDefault1HSword": " (one hand)",
             "Metadata/Items/Gem/SkillGemPlayerDefault2HSword": " (two hand)",
             "Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword": " (dual wield)",
+            "Metadata/Items/Gem/SkillGemPlayerDefaultSwordShield": " (sword and shield)",
             "Metadata/Items/Gem/SkillGemPlayerDefault1HMace": " (one hand)",
             "Metadata/Items/Gem/SkillGemPlayerDefault2HMace": " (two hand)",
             "Metadata/Items/Gem/SkillGemPlayerDefaultMaceMace": " (dual wield)",
@@ -661,6 +678,9 @@ class ItemsParser(SkillParserShared):
             "Metadata/Items/Gems/SupportGemConduction": " (support gem)",
             "Metadata/Items/Gem/SupportGemVolatility": " (support gem)",
             "Metadata/Items/Gem/SupportGemIncision": " (support gem)",
+            "Metadata/Items/Gems/SupportGemDecay": " (support gem)",
+            "Metadata/Items/Gems/SupportGemPinned": " (support gem)",
+            "Metadata/Items/Gems/SupportGemWindBlades": " (support gem)",
             "Metadata/Items/Gems/SupportGemUnleash": "",
             # Items can trigger skills with the same names
             "Metadata/Items/Gem/SupportGemBoneShrapnel": "",
