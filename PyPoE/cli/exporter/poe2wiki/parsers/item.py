@@ -1292,6 +1292,109 @@ class ItemsParser(SkillParserShared):
 
         return result
 
+    def _add_skill_sections(self, infobox, main_skill, additional_skills):
+        """
+        Add the other stat sets of the skill and the additional skills of the gem to stat_text.
+
+        The wiki has no fields for them, so each one is a section with a heading, using the same
+        layout as sections written by editors.
+        """
+        sections = []
+        for stat_set in main_skill["AdditionalStatSets"]:
+            sections.append(self._skill_section(main_skill, stat_set, main=infobox))
+        for skill in additional_skills or []:
+            for stat_set in [skill["StatSet"], *skill["AdditionalStatSets"]]:
+                sections.append(self._skill_section(skill, stat_set))
+        # Attack and spell versions of a skill can look the same
+        sections = list(OrderedDict.fromkeys(s for s in sections if s))
+        if not sections:
+            return
+
+        main_text = infobox.get("stat_text")
+        if main_text:
+            label = main_skill["StatSet"]["Label"]
+            if main_skill["AdditionalStatSets"] and label:
+                main_text = self._section_heading(label["Text"]) + main_text
+            elif infobox.get("active_skill_name"):
+                main_text = self._section_heading(infobox["active_skill_name"]) + main_text
+            sections.insert(0, main_text)
+        infobox["stat_text"] = "<br><br>".join(sections)
+
+    @staticmethod
+    def _section_heading(text):
+        return "<big>{{c|gem|%s}}</big><br>" % text
+
+    @staticmethod
+    def _skill_value(data, key):
+        """Value of a progression column, as a range if it changes with the level."""
+        if "static_" + key in data:
+            return data["static_" + key]
+        values = [data[k] for k in (f"level{i}_{key}" for i in range(1, 21)) if k in data]
+        if not values:
+            return None
+        if values[0] == values[-1]:
+            return values[0]
+        return f"({values[0]}-{values[-1]})"
+
+    def _skill_section(self, skill, stat_set, main=None):
+        """
+        Text for one stat set. main is the infobox of the gem if the stat set belongs to its main
+        skill, in which case only the properties that differ from it are added.
+        """
+        data = OrderedDict()
+        self._skill(
+            gra_eff=skill,
+            infobox=data,
+            parsed_args=self._parsed_args,
+            max_level=20,
+            stat_set=stat_set,
+        )
+
+        active = skill["ActiveSkill"]
+        types = {t["Id"] for t in active["ActiveSkillTypes"]} if active else set()
+        properties = []
+
+        if main is None:
+            cost = self._skill_value(data, "cost_amounts")
+            if cost and "," not in cost and data.get("static_cost_types") == "Mana":
+                properties.append(("Cost", f"{cost} Mana"))
+            cooldown = self._skill_value(data, "cooldown")
+            if cooldown:
+                properties.append(("Cooldown Time", f"{cooldown} sec"))
+            if "Triggered" not in types and not skill["IsSupport"]:
+                cast_time = data.get("cast_time")
+                properties.append(("Cast Time", f"{cast_time} sec" if cast_time else "Instant"))
+
+        crit = data.get("static_critical_strike_chance")
+        if crit:
+            if main is not None:
+                # Other stat sets of a skill add to the chance of the first one
+                crit = "{0:n}".format(
+                    float(crit) + float(main.get("static_critical_strike_chance", 0))
+                )
+            properties.append(("Critical Hit Chance", f"{crit}%"))
+        if "Attack" in types and (main is None or stat_set["UseSetAttackMulti"]):
+            multiplier = self._skill_value(data, "damage_multiplier")
+            if multiplier:
+                properties.append(("Attack Damage", f"{multiplier}% of base"))
+
+        lines = ["{{c|gemproperty|%s:}} {{c|value|%s}}" % p for p in properties]
+        if main is None and data.get("gem_description"):
+            lines.append("{{c|gemdesc|%s}}" % data["gem_description"])
+        if data.get("stat_text"):
+            lines.append(data["stat_text"])
+        if not lines or any("[DNT" in line for line in lines):
+            return None
+
+        if stat_set["Label"]:
+            name = stat_set["Label"]["Text"]
+        else:
+            name = data.get("active_skill_name")
+        # Without a name it is an internal helper skill
+        if not name:
+            return None
+        return self._section_heading(name) + "<br>".join(lines)
+
     def _skill_gem_type(self, infobox: OrderedDict, base_item_type, skill_gem, gem_type):
         name = gem_type["Name"]
         if "[DNT" in name:
@@ -1368,8 +1471,6 @@ class ItemsParser(SkillParserShared):
             if gem_type["SupportText"]:
                 infobox["gem_description"] = parser.process_keywords(gem_type["SupportText"])
 
-        # Only the primary skill and its first stat set are exported. Additional skills are listed
-        # in additional_skill_ids.
         primary = OrderedDict()
         self._skill(
             gra_eff=ge,
@@ -1382,6 +1483,8 @@ class ItemsParser(SkillParserShared):
 
         for k, v in primary.items():
             infobox[k] = v
+
+        self._add_skill_sections(infobox, ge, additional)
 
         # Placeholder texts of unfinished gems
         if any("[DNT" in str(infobox.get(k, "")) for k in ("gem_description", "stat_text")):

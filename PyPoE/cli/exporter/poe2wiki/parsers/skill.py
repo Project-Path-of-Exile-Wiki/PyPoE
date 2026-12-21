@@ -440,11 +440,18 @@ class SkillParserShared(parser.BaseParser):
         max_level=None,
         msg_name=None,
         skill_gem=None,
+        stat_set=None,
     ):
+        """
+        By default the first stat set of the skill is exported, with its icon.
+        Pass stat_set to export another one.
+        """
         if msg_name is None:
             msg_name = gra_eff["Id"]
 
-        stat_set = gra_eff["StatSet"]
+        main_stat_set = stat_set is None
+        if main_stat_set:
+            stat_set = gra_eff["StatSet"]
 
         gra_eff_per_lvl = []
         for row in self.rr["GrantedEffectsPerLevel.dat64"]:
@@ -467,7 +474,7 @@ class SkillParserShared(parser.BaseParser):
         if act_skill:
             tf = self.tc[act_skill["StatDescription"]]
 
-            if parsed_args.store_images and act_skill["Icon_DDSFile"]:
+            if main_stat_set and parsed_args.store_images and act_skill["Icon_DDSFile"]:
                 file_path = act_skill["Icon_DDSFile"]
                 file_path_4k = posixpath.join(
                     posixpath.dirname(file_path), "4k", posixpath.basename(file_path)
