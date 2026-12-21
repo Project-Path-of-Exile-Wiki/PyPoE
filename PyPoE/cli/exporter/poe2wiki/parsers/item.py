@@ -241,7 +241,7 @@ class WikiCondition(parser.WikiCondition):
         "removal_version",
     )
     COPY_MATCH = re.compile(
-        r"^(recipe|sell_price|inherent_skill[0-9]+_(?:min|max)_level|implicit[0-9]+_(?:text|random_list)).*",
+        r"^(recipe|sell_price|implicit[0-9]+_(?:text|random_list)).*",
         re.UNICODE,
     )
 
