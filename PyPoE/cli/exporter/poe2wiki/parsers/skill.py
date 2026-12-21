@@ -433,6 +433,15 @@ class SkillParserShared(parser.BaseParser):
             stat_order[stat] = -1
         return stats_output
 
+    @staticmethod
+    def _get_level_stats(row):
+        """Ids and values of the stats of a GrantedEffectStatSetsPerLevel row."""
+        values = row["BaseResolvedValues"]
+        # There can be more stats than values
+        stats = [stat["Id"] for stat, _ in zip(row["FloatStats"], values)]
+        stats += [stat["Id"] for stat in row["AdditionalStats"]]
+        return stats, values + row["AdditionalStatsValues"]
+
     def _skill(
         self,
         gra_eff,
@@ -445,7 +454,8 @@ class SkillParserShared(parser.BaseParser):
     ):
         """
         By default the first stat set of the skill is exported, with its icon.
-        Pass stat_set to export another one.
+        Pass stat_set to export another one. It also gets the stats of the first one, except for
+        its IgnoredStats. Stats that are in both are added together.
         """
         if msg_name is None:
             msg_name = gra_eff["Id"]
@@ -463,6 +473,13 @@ class SkillParserShared(parser.BaseParser):
         for row in self.rr["GrantedEffectStatSetsPerLevel.dat64"]:
             if row["StatSet"] == stat_set:
                 gra_eff_stats_pl.append(row)
+
+        inherits_stats = stat_set != gra_eff["StatSet"]
+        inherited_per_lvl = {}
+        if inherits_stats:
+            for row in self.rr["GrantedEffectStatSetsPerLevel.dat64"]:
+                if row["StatSet"] == gra_eff["StatSet"]:
+                    inherited_per_lvl[row["GemLevel"]] = row
 
         if (not gra_eff_per_lvl) and (not gra_eff_stats_pl):
             console('No level progression found for "%s". Skipping.' % msg_name, msg=Msg.error)
@@ -505,7 +522,24 @@ class SkillParserShared(parser.BaseParser):
         const_stats = [untr_stat["Id"] for untr_stat in stat_set["ConstantStats"]]
         impl_stats = [untr_stat["Id"] for untr_stat in stat_set["ImplicitStats"]]
         const_stat_vals = stat_set["ConstantStatsValues"]
+        ignored_stats = set()
+        if inherits_stats:
+            ignored_stats = {stat["Id"] for stat in stat_set["IgnoredStats"]}
+            base = gra_eff["StatSet"]
+            const = OrderedDict(zip(const_stats, const_stat_vals))
+            for stat, value in zip(base["ConstantStats"], base["ConstantStatsValues"]):
+                if stat["Id"] not in ignored_stats:
+                    const[stat["Id"]] = const.get(stat["Id"], 0) + value
+            # The stat sets can cancel each other out
+            const = OrderedDict((stat, value) for stat, value in const.items() if value)
+            const_stats = list(const)
+            const_stat_vals = list(const.values())
+            for stat in base["ImplicitStats"]:
+                if stat["Id"] not in ignored_stats and stat["Id"] not in impl_stats:
+                    impl_stats.append(stat["Id"])
         impl_stat_vals = [1 for i in range(len(impl_stats))]
+
+        per_level_stats = set()
 
         # Copy per-level stats into level_data
         for i, lvl_stats in enumerate(gra_eff_stats_pl):
@@ -526,20 +560,24 @@ class SkillParserShared(parser.BaseParser):
                     " GrantedEffectStatSetsPerLevel has."
                 )
 
-            stats = [
-                r["Id"]
-                for stat_index, r in enumerate(lvl_stats["FloatStats"])
-                if stat_index < len(lvl_stats["BaseResolvedValues"])
-            ] + [r["Id"] for r in lvl_stats["AdditionalStats"]]
+            stats, stat_values = self._get_level_stats(lvl_stats)
+            if lvl_stats["GemLevel"] in inherited_per_lvl:
+                for stat, value in zip(
+                    *self._get_level_stats(inherited_per_lvl[lvl_stats["GemLevel"]])
+                ):
+                    if stat not in ignored_stats:
+                        stats.append(stat)
+                        stat_values.append(value)
             values = defaultdict(lambda: 0)
             for k, v in zip(
                 stats + const_stats + impl_stats,
-                lvl_stats["BaseResolvedValues"]
-                + lvl_stats["AdditionalStatsValues"]
-                + const_stat_vals
-                + impl_stat_vals,
+                stat_values + const_stat_vals + impl_stat_vals,
             ):
                 values[k] = values[k] + v
+            # A stat can be in both stat sets
+            stats = list(OrderedDict.fromkeys(stats))
+            if inherits_stats:
+                per_level_stats.update(stats)
 
             # Remove 0 (unused) stats
             # This will remove all +0 gem level entries.
@@ -614,7 +652,12 @@ class SkillParserShared(parser.BaseParser):
         # GrantedEffectStatSets.dat64
         const_data = defaultdict()
         const_tr_stats = self._translate_stats(
-            [stat for stat in const_stats + impl_stats if stat not in dynamic["stat_keys"]],
+            [
+                stat
+                for stat in const_stats + impl_stats
+                # The constants of stats that also have values per level are already in those
+                if stat not in dynamic["stat_keys"] and stat not in per_level_stats
+            ],
             dict(zip(const_stats + impl_stats, const_stat_vals + impl_stat_vals)),
             tf,
             const_data,
