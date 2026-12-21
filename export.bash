@@ -158,29 +158,53 @@ pypoe_exporter $QUIET setup perform
 
 exporting mods &&
 pypoe_exporter $QUIET $WIKI mods rowid "${ARGS[@]}" "$@"
-exporting gem-skills &&
-pypoe_exporter $QUIET $WIKI skill by_gem "${IMG[@]}" "${ARGS[@]}" "$@"
-exporting skills &&
-pypoe_exporter $QUIET $WIKI skill by_name "${IMG[@]}" "${ARGS[@]}" "$@"
+exporting gem-skills && {
+  if [ "$WIKI" = "wiki" ]; then
+    echo "Exporter option 'gem-skills' is not valid for the PoE1 wiki. Use the 'skills' option instead."
+  elif [ "$WIKI" = "poe2wiki" ]; then
+    pypoe_exporter $QUIET $WIKI skill by_gem "${IMG[@]}" "${ARGS[@]}" "$@"
+  fi
+}
+exporting skills && {
+  if [ "$WIKI" = "wiki" ]; then
+    pypoe_exporter $QUIET $WIKI skill name "${IMG[@]}" "${ARGS[@]}" "$@"
+  elif [ "$WIKI" = "poe2wiki" ]; then
+    pypoe_exporter $QUIET $WIKI skill by_name "${IMG[@]}" "${ARGS[@]}" "$@"
+  fi
+}
 exporting items &&
 pypoe_exporter $QUIET $WIKI items item rowid "${IMG[@]}" "${ARGS[@]}" "$@"
 exporting maps && {
-  pypoe_exporter $QUIET $WIKI maps maps "${IMG[@]}" "${ARGS[@]}" "$@"
-  pypoe_exporter $QUIET $WIKI maps atlas "${IMG[@]}" "${ARGS[@]}" "$@"
-  pypoe_exporter $QUIET $WIKI maps map_series "${ARGS[@]}" "$@"
+  if [ "$WIKI" = "wiki" ]; then
+    pypoe_exporter $QUIET $WIKI maps maps "${IMG[@]}" "${ARGS[@]}" "$@"
+    pypoe_exporter $QUIET $WIKI maps atlas "${IMG[@]}" "${ARGS[@]}" "$@"
+    pypoe_exporter $QUIET $WIKI maps map_series "${ARGS[@]}" "$@"
+  elif [ "$WIKI" = "poe2wiki" ]; then
+    echo "Exporter option 'maps' is not valid for the PoE2 wiki."
+  fi
 }
 exporting passives && {
   pypoe_exporter $QUIET $WIKI passive passive rowid "${IMG[@]}" "${ARGS[@]}" "$@"
   pypoe_exporter $QUIET $WIKI passive alternate rowid "${IMG[@]}" "${ARGS[@]}" "$@"
 }
-exporting masteries &&
-pypoe_exporter $QUIET $WIKI mastery rowid "${ARGS[@]}" "$@"
+exporting masteries && {
+  if [ "$WIKI" = "wiki" ]; then
+    pypoe_exporter $QUIET $WIKI mastery rowid "${ARGS[@]}" "$@"
+  elif [ "$WIKI" = "poe2wiki" ]; then
+    echo "Exporter option 'masteries' is not valid for the PoE2 wiki."
+  fi
+}
 exporting monsters &&
 pypoe_exporter $QUIET $WIKI monster rowid "${ARGS[@]}" "$@"
 exporting areas &&
 pypoe_exporter $QUIET $WIKI area rowid "${ARGS[@]}" "$@"
-exporting incursion-rooms &&
-pypoe_exporter $QUIET $WIKI incursion rooms rowid "${ARGS[@]}" "$@"
+exporting incursion-rooms && {
+  if [ "$WIKI" = "wiki" ]; then
+    pypoe_exporter $QUIET $WIKI incursion rooms rowid "${ARGS[@]}" "$@"
+  elif [ "$WIKI" = "poe2wiki" ]; then
+    echo "Exporter option 'incursion-rooms' is not valid for the PoE2 wiki."
+  fi
+}
 exporting modules && {
   if [ "$WIKI" = "wiki" ]; then
     # Run only for poe1
@@ -203,7 +227,6 @@ exporting modules && {
   fi
   # Run for both
   pypoe_exporter $QUIET $WIKI lua ot "${ARGS[@]}" "$@"
-  # pypoe_exporter $QUIET $WIKI lua packs "${ARGS[@]}" "$@"
 }
 
 date -ud "@$SECONDS" "+Export completed in: %H:%M:%S"

@@ -1,5 +1,5 @@
 """
-Wiki lua exporter
+Wiki skills exporter
 
 Overview
 ===============================================================================
@@ -17,8 +17,6 @@ Overview
 Description
 ===============================================================================
 
-This small script reads the data from quest rewards and exports it to a lua
-table for use on the unofficial Path of Exile wiki located at:
 https://poewiki.net
 
 Agreement
@@ -33,9 +31,11 @@ See PyPoE/LICENSE
 
 # Python
 import os
+import re
 import traceback
 import warnings
 from collections import OrderedDict, defaultdict
+from functools import partialmethod
 from typing import Dict, List, Union
 
 # Self
@@ -63,90 +63,6 @@ __all__ = ["SkillHandler"]
 # =============================================================================
 
 
-class SkillHandler(ExporterHandler):
-    def __init__(self, sub_parser):
-        self.parser = sub_parser.add_parser("skill", help="Skill data Exporter")
-        self.parser.set_defaults(func=lambda args: self.parser.print_help())
-        skill_sub = self.parser.add_subparsers()
-
-        s_id = skill_sub.add_parser(
-            "by_id",
-            help="Extract skill information by id.",
-        )
-        self.add_default_parsers(
-            parser=s_id,
-            cls=SkillParser,
-            func=SkillParser.by_id,
-        )
-        s_id.add_argument(
-            "skill_id",
-            help="Id of the area, can be specified multiple times.",
-            nargs="+",
-        )
-
-        # by row ID
-        s_rid = skill_sub.add_parser("by_row", help="Extract skills by rowid.")
-        self.add_default_parsers(
-            parser=s_rid,
-            cls=SkillParser,
-            func=SkillParser.by_rowid,
-        )
-        s_rid.add_argument(
-            "start",
-            help="Starting index",
-            nargs="?",
-            type=int,
-            default=0,
-        )
-        s_rid.add_argument(
-            "end",
-            nargs="?",
-            help="Ending index",
-            type=int,
-        )
-
-        # by skill name
-        s_name = skill_sub.add_parser("by_name", help="Extract skills by active skill name.")
-        self.add_default_parsers(
-            parser=s_name,
-            cls=SkillParser,
-            func=SkillParser.by_name,
-        )
-        s_name.add_argument(
-            "name",
-            help=(
-                "Visible name (i.e. the name you see in game). Can be "
-                "specified multiple times. If not specified all named "
-                "skills will be exported"
-            ),
-            nargs="*",
-            type=str,
-        )
-
-        # by gem name
-        s_gem = skill_sub.add_parser("by_gem", help="Extract skills by gem name.")
-        self.add_default_parsers(
-            parser=s_gem,
-            cls=SkillParser,
-            func=SkillParser.by_gem,
-        )
-        s_gem.add_argument(
-            "name",
-            help=(
-                "Visible name (i.e. the name you see in game). Can be "
-                "specified multiple times. If not specified all named "
-                "skills will be exported"
-            ),
-            nargs="*",
-            type=str,
-        )
-
-    def add_default_parsers(self, *args, **kwargs):
-        super().add_default_parsers(*args, **kwargs)
-        self.add_format_argument(kwargs["parser"])
-        self.add_image_arguments(kwargs["parser"])
-
-
 class WikiCondition(parser.WikiCondition):
     COPY_KEYS = (
         "skill_icon",
@@ -155,18 +71,57 @@ class WikiCondition(parser.WikiCondition):
 
     NAME = "Skill"
     INDENT = 40
-    ADD_INCLUDE = False
+
+
+class SkillHandler(ExporterHandler):
+    def __init__(self, sub_parser):
+        self.parser = sub_parser.add_parser("skill", help="Export skills data")
+        self.parser.set_defaults(func=lambda args: self.parser.print_help())
+
+        skill_sub = self.parser.add_subparsers()
+        self.add_default_subparser_filters(sub_parser=skill_sub, cls=SkillParser)
+
+        # Filter
+        skill_filter_parser = skill_sub.add_parser("filter", help="Extract skills using filters")
+        self.add_default_parsers(
+            parser=skill_filter_parser,
+            cls=SkillParser,
+            func=SkillParser.by_filter,
+        )
+        skill_filter_parser.add_argument(
+            "-ft-n",
+            "--filter-name",
+            help="Filter by skill name using a regular expression",
+            dest="re_name",
+        )
+        skill_filter_parser.add_argument(
+            "-ft-id",
+            "--filter-id",
+            help="Filter by skill ID using a regular expression",
+            dest="re_id",
+        )
+
+    def add_default_parsers(self, *args, **kwargs):
+        super().add_default_parsers(*args, **kwargs)
+        parser = kwargs["parser"]
+        self.add_format_argument(parser)
+        self.add_image_arguments(parser)
 
 
 class SkillParserShared(parser.BaseParser):
+    _GRANTED_EFFECTS_FILE_NAME = "GrantedEffects.datc64"
+    _ACTIVE_SKILLS_FILE_NAME = "ActiveSkills.datc64"
+    _GRANTED_EFFECTS_PER_LEVEL_FILE_NAME = "GrantedEffectsPerLevel.datc64"
+    _GRANTED_EFFECT_QUALITY_STATS_FILE_NAME = "GrantedEffectQualityStats.datc64"
+    _GRANTED_EFFECT_STAT_SETS_PER_LEVEL_FILE_NAME = "GrantedEffectStatSetsPerLevel.datc64"
+    _GRANTED_EFFECT_STAT_SETS_FILE_NAME = "GrantedEffectStatSets.datc64"
     _files = [
-        # pretty much chain loads everything we need
-        "ActiveSkills.datc64",
-        "GrantedEffects.datc64",
-        "GrantedEffectsPerLevel.datc64",
-        "GrantedEffectQualityStats.datc64",
-        "GrantedEffectStatSetsPerLevel.datc64",
-        "GrantedEffectStatSets.datc64",
+        _ACTIVE_SKILLS_FILE_NAME,
+        _GRANTED_EFFECTS_FILE_NAME,
+        _GRANTED_EFFECTS_PER_LEVEL_FILE_NAME,
+        _GRANTED_EFFECT_QUALITY_STATS_FILE_NAME,
+        _GRANTED_EFFECT_STAT_SETS_PER_LEVEL_FILE_NAME,
+        _GRANTED_EFFECT_STAT_SETS_FILE_NAME,
     ]
 
     # Fields to copy from GrantedEffectsPerLevel.dat64
@@ -470,20 +425,24 @@ class SkillParserShared(parser.BaseParser):
         return stats_output
 
     def _skill(self, gra_eff, infobox: OrderedDict, parsed_args, max_level=None):
-        if "GrantedEffect" not in self.rr["GrantedEffectsPerLevel.dat64"].index:
-            self.rr["GrantedEffectsPerLevel.dat64"].build_index("GrantedEffect")
+        if "GrantedEffect" not in self.rr[self._GRANTED_EFFECTS_PER_LEVEL_FILE_NAME].index:
+            self.rr[self._GRANTED_EFFECTS_PER_LEVEL_FILE_NAME].build_index("GrantedEffect")
         gra_eff_per_lvl = {}  # Use dict because we want to index by level
-        for row in self.rr["GrantedEffectsPerLevel.dat64"].index["GrantedEffect"][gra_eff]:
+        for row in self.rr[self._GRANTED_EFFECTS_PER_LEVEL_FILE_NAME].index["GrantedEffect"][
+            gra_eff
+        ]:
             gra_eff_per_lvl[row["Level"]] = row
         if len(gra_eff_per_lvl) == 0:
             console('No levels found for "%s". Skipping.' % gra_eff["Id"], msg=Msg.error)
             return
 
         stat_set = gra_eff["StatSet"]
-        if "StatSet" not in self.rr["GrantedEffectStatSetsPerLevel.dat64"].index:
-            self.rr["GrantedEffectStatSetsPerLevel.dat64"].build_index("StatSet")
+        if "StatSet" not in self.rr[self._GRANTED_EFFECT_STAT_SETS_PER_LEVEL_FILE_NAME].index:
+            self.rr[self._GRANTED_EFFECT_STAT_SETS_PER_LEVEL_FILE_NAME].build_index("StatSet")
         gra_eff_stats_pl = {}
-        for row in self.rr["GrantedEffectStatSetsPerLevel.dat64"].index["StatSet"][stat_set]:
+        for row in self.rr[self._GRANTED_EFFECT_STAT_SETS_PER_LEVEL_FILE_NAME].index["StatSet"][
+            stat_set
+        ]:
             gra_eff_stats_pl[row["GemLevel"]] = row
         if len(gra_eff_stats_pl) == 0:
             console('No level stats found for "%s". Skipping.' % gra_eff["Id"], msg=Msg.error)
@@ -707,7 +666,7 @@ class SkillParserShared(parser.BaseParser):
         # Quality stats
         #
         qual_stats = []
-        for row in self.rr["GrantedEffectQualityStats.dat64"]:
+        for row in self.rr[self._GRANTED_EFFECT_QUALITY_STATS_FILE_NAME]:
             if row["GrantedEffectsKey"] == gra_eff:
                 qual_stats.append(row)
 
@@ -986,68 +945,82 @@ class SkillParserShared(parser.BaseParser):
 
 
 class SkillParser(SkillParserShared):
+    _skill_column_index_filter = partialmethod(
+        parser.BaseParser._column_index_filter,
+        error_msg="Several skills have not been found:\n%s",
+    )
+
     def by_id(self, parsed_args):
         return self.export(
             parsed_args,
-            self._column_index_filter(
-                dat_file_name="GrantedEffects.dat64",
+            self._skill_column_index_filter(
+                dat_file_name=self._GRANTED_EFFECTS_FILE_NAME,
                 column_id="Id",
-                arg_list=parsed_args.skill_id,
+                arg_list=parsed_args.id,
             ),
+        )
+
+    def by_name(self, parsed_args):
+        granted_effects = {}
+        missing = {}
+
+        if "DisplayedName" not in self.rr[self._ACTIVE_SKILLS_FILE_NAME].index:
+            self.rr[self._ACTIVE_SKILLS_FILE_NAME].build_index("DisplayedName")
+        if "ActiveSkill" not in self.rr[self._GRANTED_EFFECTS_FILE_NAME].index:
+            self.rr[self._GRANTED_EFFECTS_FILE_NAME].build_index("ActiveSkill")
+        if "SupportName" not in self.rr[self._GRANTED_EFFECTS_FILE_NAME].index:
+            self.rr[self._GRANTED_EFFECTS_FILE_NAME].build_index("SupportName")
+        for name in parsed_args.name:
+            if name in self.rr[self._ACTIVE_SKILLS_FILE_NAME].index["DisplayedName"]:
+                for skill in self.rr[self._ACTIVE_SKILLS_FILE_NAME].index["DisplayedName"][name]:
+                    if skill["DisplayedName"]:
+                        for ge in self.rr[self._GRANTED_EFFECTS_FILE_NAME].index["ActiveSkill"][
+                            skill
+                        ]:
+                            granted_effects[ge["Id"]] = ge
+            elif name in self.rr[self._GRANTED_EFFECTS_FILE_NAME].index["SupportName"]:
+                for ge in self.rr[self._GRANTED_EFFECTS_FILE_NAME].index["SupportName"][name]:
+                    granted_effects[ge["Id"]] = ge
+            else:
+                missing[name] = True
+
+        if missing:
+            error_msg = "Several skills have not been found:\n%s"
+            console(error_msg % "\n".join(missing.keys()), msg=Msg.warning)
+
+        return self.export(
+            parsed_args,
+            granted_effects.values(),
         )
 
     def by_rowid(self, parsed_args):
         return self.export(
             parsed_args,
-            self.rr["GrantedEffects.dat64"][parsed_args.start : parsed_args.end],
+            self.rr[self._GRANTED_EFFECTS_FILE_NAME][parsed_args.start : parsed_args.end],
         )
 
-    def by_name(self, parsed_args):
-        return self.export(
-            parsed_args,
-            self._effects_from_named_skills(
-                self._column_index_filter(
-                    dat_file_name="ActiveSkills.dat64",
-                    column_id="DisplayedName",
-                    arg_list=parsed_args.name,
-                )
-                if parsed_args.name
-                else self.rr["ActiveSkills.dat64"]
-            ),
-        )
+    def by_filter(self, parsed_args):
+        if parsed_args.re_name:
+            parsed_args.re_name = re.compile(parsed_args.re_name, flags=re.UNICODE)
+        if parsed_args.re_id:
+            parsed_args.re_id = re.compile(parsed_args.re_id, flags=re.UNICODE)
 
-    def by_gem(self, parsed_args):
-        return self.export(
-            parsed_args,
-            self._effects_from_gems(
-                self._column_index_filter(
-                    dat_file_name="GemEffects.dat64",
-                    column_id="Id",
-                    arg_list=parsed_args.name,
-                )
-                if parsed_args.name
-                else self.rr["GemEffects.dat64"]
-            ),
-        )
+        granted_effects = []
+        for ge in self.rr[self._GRANTED_EFFECTS_FILE_NAME]:
+            if parsed_args.re_name and not (
+                ge["ActiveSkill"]
+                and ge["ActiveSkill"]["DisplayedName"]
+                and parsed_args.re_name.search(ge["ActiveSkill"]["DisplayedName"])
+                or ge["SupportName"]
+                and parsed_args.re_name.search(ge["SupportName"])
+            ):
+                continue
+            if parsed_args.re_id and not parsed_args.re_id.search(ge["Id"]):
+                continue
+            else:
+                granted_effects.append(ge)
 
-    def _effects_from_named_skills(self, active_skills):
-        gra_eff = OrderedDict()
-        self.rr["GrantedEffects.dat64"].build_index("ActiveSkill")
-        for skill in active_skills:
-            if skill["DisplayedName"]:
-                for effect in self.rr["GrantedEffects.dat64"].index["ActiveSkill"][skill]:
-                    gra_eff[effect["Id"]] = effect
-        return gra_eff.values()
-
-    def _effects_from_gems(self, gem_effects):
-        gra_eff = OrderedDict()
-        self._SKILL_COLUMN_MAP
-        for gem in gem_effects:
-            for key in self._GEM_EFFECT_COLUMNS:
-                effect = gem[key]
-                if effect:
-                    gra_eff[effect["Id"]] = effect
-        return gra_eff.values()
+        return self.export(parsed_args, granted_effects)
 
     def export(self, parsed_args, skills):
         self._image_init(parsed_args=parsed_args)
