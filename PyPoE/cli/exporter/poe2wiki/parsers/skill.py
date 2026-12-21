@@ -652,7 +652,8 @@ class SkillParserShared(parser.BaseParser):
                 infobox["gem_description"] = parser.process_keywords(
                     "<br>".join(act_skill["Description"].splitlines())
                 )
-            if act_skill["DisplayedName"]:
+            # Commands of minions only have a "Command: {0}" pattern as their name
+            if act_skill["DisplayedName"] and "{0}" not in act_skill["DisplayedName"]:
                 infobox["active_skill_name"] = act_skill["DisplayedName"]
             if act_skill["WeaponRequirements"]:
                 wieldable_classes = act_skill["WeaponRequirements"]["WieldableClasses"]
@@ -916,10 +917,13 @@ class SkillParserShared(parser.BaseParser):
                 except KeyError:
                     return True
 
-                infobox[prefix + "level_requirement"] = req_levels[i]["Level"]
+                # Skills triggered by support gems can have more levels than the gem
+                has_req_level = i < len(req_levels)
+                if has_req_level:
+                    infobox[prefix + "level_requirement"] = req_levels[i]["Level"]
 
                 # attributes
-                if skill_gem:
+                if skill_gem and has_req_level:
                     attr_map = {
                         "Str": "strength_requirement",
                         "Int": "intelligence_requirement",
@@ -1115,6 +1119,8 @@ class SkillParser(SkillParserShared):
                     f"Error when parsing skill \"{skill['Id']}\" at {skill.rowid}:", msg=Msg.error
                 )
                 console(traceback.format_exc(), msg=Msg.error)
+                # Don't export incomplete data
+                continue
 
             cond = WikiCondition(
                 data=data,

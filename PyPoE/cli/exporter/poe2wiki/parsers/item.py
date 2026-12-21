@@ -619,6 +619,8 @@ class ItemsParser(SkillParserShared):
             "Metadata/Items/Gems/SkillGemLightningBolt": "",
             "Metadata/Items/Gem/SkillGemBlinkSandPlayer": " (Sands of Silk)",
             "Metadata/Items/Gem/SkillGemBlink": "",
+            "Metadata/Items/Gems/SkillGemByrnabasTornadoCold": " (Cold)",
+            "Metadata/Items/Gems/SkillGemByrnabasTornadoLightning": " (Lightning)",
             "Metadata/Items/Gem/SkillGemUniqueEarthboundTriggeredSpark": " (Earthbound)",
             "Metadata/Items/Gems/SkillGemSpark": "",
             "Metadata/Items/Gems/SkillGemBriarpatch": " (skill gem)",
@@ -768,10 +770,6 @@ class ItemsParser(SkillParserShared):
         "One Hand Axe",
         "Two Hand Axe",
         "DivinationCard",
-        # Skills are not supported 100% yet
-        "Active Skill Gem",
-        "Meta Skill Gem",
-        "Support Skill Gem",
         # 0.4.0 Atziri's temple stuff
         "IncursionArm",
         "IncursionLeg",
@@ -797,7 +795,6 @@ class ItemsParser(SkillParserShared):
         "Metadata/Items/Gems/SkillGemDemonMagus",
         "Metadata/Items/Gem/SkillGemDetonateMinion",
         "Metadata/Items/Gem/SkillGemElementalSiphon",
-        "Metadata/Items/Gems/SkillGemExsanguinate",
         "Metadata/Items/Gem/SkillGemHydra",
         "Metadata/Items/Gems/SkillGemShroud",
         "Metadata/Items/Gems/SkillGemSoulrend",
@@ -1339,7 +1336,7 @@ class ItemsParser(SkillParserShared):
         if additional:
             infobox["additional_skill_ids"] = ", ".join(a["Id"] for a in additional)
 
-        max_level = 19
+        max_level = 20
 
         # Active skills descriptions come from ActiveSkill.dat
         if ge["IsSupport"]:
@@ -1371,10 +1368,8 @@ class ItemsParser(SkillParserShared):
             if gem_type["SupportText"]:
                 infobox["gem_description"] = parser.process_keywords(gem_type["SupportText"])
 
-        # Skip more complicated skills
-        if ge["AdditionalStatSets"] or additional:
-            return False
-
+        # Only the primary skill and its first stat set are exported. Additional skills are listed
+        # in additional_skill_ids.
         primary = OrderedDict()
         self._skill(
             gra_eff=ge,
@@ -1387,6 +1382,10 @@ class ItemsParser(SkillParserShared):
 
         for k, v in primary.items():
             infobox[k] = v
+
+        # Placeholder texts of unfinished gems
+        if any("[DNT" in str(infobox.get(k, "")) for k in ("gem_description", "stat_text")):
+            return False
 
         return True
 
