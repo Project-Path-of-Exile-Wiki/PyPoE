@@ -586,6 +586,13 @@ class ItemsParser(SkillParserShared):
             "Metadata/Items/Gems/SupportGemExplosiveGrowth": "Accelerated Growth I",
             "Metadata/Items/Gems/SupportGemFanTheFlames": "Fan The Flames I",
             # =================================================================
+            # Skill Gems
+            # =================================================================
+            # Items show these skills under another name
+            "Metadata/Items/Gem/SkillGemEngulfInDarknessFromHitWithChaosSkills": "Grasp of Darkness",
+            "Metadata/Items/Gems/SkillGemTriggeredMoonbeamFromPowerCharge": "Moonbeam",
+            "Metadata/Items/Gems/SkillGemTriggeredToxicPustuleOnPoison": "Poison Pustule",
+            # =================================================================
             # Quest Items
             # =================================================================
             "Metadata/Items/QuestItems/SkillBooks/AtlasSkillBookGeneric1": "Crystalline Core of Knowledge",
@@ -624,6 +631,23 @@ class ItemsParser(SkillParserShared):
             "Metadata/Items/Gem/SkillGemUniqueEarthboundTriggeredSpark": " (Earthbound)",
             "Metadata/Items/Gems/SkillGemSpark": "",
             "Metadata/Items/Gems/SkillGemBriarpatch": " (skill gem)",
+            # Several gems share these names, the others are versions of the same skill
+            "Metadata/Items/Gems/SkillGemConductiveRunes": "",
+            "Metadata/Items/Gems/SkillGemFragmentsOfThePast": "",
+            "Metadata/Items/Gems/SkillGemLeylines": "",
+            "Metadata/Items/Gems/SkillGemRemnantsOfKalguur": "",
+            "Metadata/Items/Gems/SkillGemRendingDash": "",
+            "Metadata/Items/Gem/SkillGemWitheringPresence": "",
+            "Metadata/Items/Gem/SkillGemParry": " (skill)",
+            # Another page has the name
+            "Metadata/Items/Gems/SkillGemBastionOfLight": " (skill)",
+            "Metadata/Items/Gem/SkillGemTrapConduit": " (skill)",
+            "Metadata/Items/Gem/SkillGemPlayerDefaultGrenadeLauncher": " (skill)",
+            "Metadata/Items/Gems/SkillGemTriggeredIceFragmentsOnHit": " (skill)",
+            "Metadata/Items/Gem/SkillGemIdleHands": " (skill)",
+            "Metadata/Items/Gem/SkillGemMountedCharge": " (skill)",
+            "Metadata/Items/Gems/SkillGemTriggeredSkitteringStoneOnSlam": " (skill)",
+            "Metadata/Items/Gems/SkillGemAscendancySquireCompanion": " (skill)",
             # Weapon attacks
             "Metadata/Items/Gem/SkillGemPlayerDefault1HAxe": " (one hand)",
             "Metadata/Items/Gem/SkillGemPlayerDefault2HAxe": " (two hand)",
@@ -631,6 +655,7 @@ class ItemsParser(SkillParserShared):
             "Metadata/Items/Gem/SkillGemPlayerDefault1HSword": " (one hand)",
             "Metadata/Items/Gem/SkillGemPlayerDefault2HSword": " (two hand)",
             "Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword": " (dual wield)",
+            "Metadata/Items/Gem/SkillGemPlayerDefaultSwordShield": " (sword and shield)",
             "Metadata/Items/Gem/SkillGemPlayerDefault1HMace": " (one hand)",
             "Metadata/Items/Gem/SkillGemPlayerDefault2HMace": " (two hand)",
             "Metadata/Items/Gem/SkillGemPlayerDefaultMaceMace": " (dual wield)",
@@ -653,7 +678,15 @@ class ItemsParser(SkillParserShared):
             "Metadata/Items/Gems/SupportGemConduction": " (support gem)",
             "Metadata/Items/Gem/SupportGemVolatility": " (support gem)",
             "Metadata/Items/Gem/SupportGemIncision": " (support gem)",
+            "Metadata/Items/Gems/SupportGemDecay": " (support gem)",
+            "Metadata/Items/Gems/SupportGemPinned": " (support gem)",
+            "Metadata/Items/Gems/SupportGemWindBlades": " (support gem)",
             "Metadata/Items/Gems/SupportGemUnleash": "",
+            # Items can trigger skills with the same names
+            "Metadata/Items/Gem/SupportGemBoneShrapnel": "",
+            "Metadata/Items/Gem/SupportGemCrater": "",
+            "Metadata/Items/Gems/SupportGemElementalDischarge": "",
+            "Metadata/Items/Gems/SupportGemElementalPenetration": "",
             # =================================================================
             # Uncut Gems
             # =================================================================
@@ -792,12 +825,9 @@ class ItemsParser(SkillParserShared):
         "Metadata/Items/Gems/SkillGemCastWhenStunned",
         "Metadata/Items/Gems/SkillGemCastWhileChannelling",
         "Metadata/Items/Gems/SkillGemDarkPact",
-        "Metadata/Items/Gems/SkillGemDemonMagus",
         "Metadata/Items/Gem/SkillGemDetonateMinion",
         "Metadata/Items/Gem/SkillGemElementalSiphon",
         "Metadata/Items/Gem/SkillGemHydra",
-        "Metadata/Items/Gems/SkillGemShroud",
-        "Metadata/Items/Gems/SkillGemSoulrend",
         "Metadata/Items/Gems/SkillGemSpinningInferno",
         "Metadata/Items/Gems/SkillGemSummonMercenaryCompanion",
         "Metadata/Items/Gem/SkillGemPlaytestAttack",
@@ -814,13 +844,11 @@ class ItemsParser(SkillParserShared):
         "Metadata/Items/Gems/UniqueSkillGemWitheringPresence",
         # New 0.3.0
         "Metadata/Items/Gem/SkillGemIceFragments",
-        "Metadata/Items/Gems/SkillGemGraveCommand",
         "Metadata/Items/Gems/SkillGemDarkTempest",
         "Metadata/Items/Gems/SkillGemCastCurseOnBlock",
         "Metadata/Items/Gems/SkillGemSoulCrystal",
         # New 0.4.0
         "Metadata/Items/Gem/SkillGemPrimalAvatar",
-        "Metadata/Items/Gems/SkillGemRunicTempering",
         # Unreleased weapon default attacks
         "Metadata/Items/Gem/SkillGemPlayerDefault1HAxe",
         "Metadata/Items/Gem/SkillGemPlayerDefault2HAxe",
@@ -829,8 +857,6 @@ class ItemsParser(SkillParserShared):
         "Metadata/Items/Gem/SkillGemPlayerDefault2HSword",
         "Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword",
         "Metadata/Items/Gem/SkillGemPlayerDefaultFlail",
-        "Metadata/Items/Gem/SkillGemPlayerDefaultDagger",
-        "Metadata/Items/Gem/SkillGemPlayerDefaultDaggerDagger",
         "Metadata/Items/Gem/SkillGemPlayerDefaultClaw",
         "Metadata/Items/Gem/SkillGemPlayerDefaultClawClaw",
         # =================================================================
@@ -862,7 +888,6 @@ class ItemsParser(SkillParserShared):
         "Metadata/Items/Gem/SupportGemFlamePillar",
         # New 0.4.0
         "Metadata/Items/Gem/SupportGemHideOfHelbrym",
-        "Metadata/Items/Gem/SupportGemAtzirisCommunion",
         "Metadata/Items/Gem/SupportGemRicochetThree",  # EA only
         "Metadata/Items/Gem/SupportGemGreatwoodTwo",  # Removed
         "Metadata/Items/Gems/SupportGemFontofRage",  # Removed
@@ -1318,7 +1343,8 @@ class ItemsParser(SkillParserShared):
             elif infobox.get("active_skill_name"):
                 main_text = self._section_heading(infobox["active_skill_name"]) + main_text
             sections.insert(0, main_text)
-        infobox["stat_text"] = "<br><br>".join(sections)
+        # A stat set can also look the same as the first one
+        infobox["stat_text"] = "<br><br>".join(OrderedDict.fromkeys(sections))
 
     @staticmethod
     def _section_heading(text):
@@ -1335,6 +1361,37 @@ class ItemsParser(SkillParserShared):
         if values[0] == values[-1]:
             return values[0]
         return f"({values[0]}-{values[-1]})"
+
+    # The game files don't link the command of a minion gem to the skill the minion uses for it
+    _COMMAND_MINION_SKILLS = {
+        "CommandSkeletalReaversPlayer": "EnrageSkeletonReaverMinion",
+        "CommandSkeletalBrutesPlayer": "ShatteringRoarSkeletalBruteMinion",
+        "CommandSkeletalSniperPlayer": "GasShotSkeletonSniperMinion",
+        "CommandSkeletalFrostMagePlayer": "IceArmourSkeletonMageMinion",
+        "CommandSkeletalStormMagePlayer": "DeathStormSkeletonStormMageMinion",
+        "CommandSkeletalArsonistPlayer": "DestructiveLinkSkeletonBombadierMinion",
+        "CommandPackleaderPlayer": "GreatHuntPackleaderMinion",
+        "CommandMistRavenPlayer": "MistRavenCommandDiveBomb",
+        "CommandMadFlightPlayer": "TangmazuMadFlightMinion",
+        "CommandInfernalHoundPlayer": "GSPlayerHellHoundSuicideExplode",
+        "CommandWaterDjinnBubblePlayer": "WaterBubbleWaterDjinn",
+        "CommandFireDjinnLivingBombPlayer": "LivingBombFireDjinn",
+        "CommandSandDjinnKnifeThrowPlayer": "KnifeThrowSandDjinn",
+        "CommandCorpseBeetleExplodePlayer": "CorpseBeetleExplode",
+        "CommandDeathFromAbovePlayer": "DeathFromAboveDaemonMinion",
+    }
+
+    def _command_name(self, skill):
+        """Name of a minion command, such as "Command: Gas Arrow", or None if it isn't known."""
+        skill_id = self._COMMAND_MINION_SKILLS.get(skill["Id"])
+        if skill_id is None:
+            return None
+        minion_skill = self.rr["GrantedEffects.dat64"].index["Id"][skill_id]
+        return (
+            skill["ActiveSkill"]["DisplayedName"]
+            .format(minion_skill["ActiveSkill"]["DisplayedName"])
+            .strip()
+        )
 
     def _skill_section(self, skill, stat_set, main=None):
         """
@@ -1393,6 +1450,7 @@ class ItemsParser(SkillParserShared):
             name = stat_set["Label"]["Text"]
         else:
             name = data.get("active_skill_name")
+        name = self._command_name(skill) or name
         # Without a name it is an internal helper skill
         if not name:
             return None
