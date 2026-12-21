@@ -34,6 +34,7 @@ See PyPoE/LICENSE
 # Python
 import os
 import posixpath
+import re
 import traceback
 import warnings
 from collections import OrderedDict, defaultdict
@@ -661,7 +662,12 @@ class SkillParserShared(parser.BaseParser):
                 )
             # Commands of minions only have a "Command: {0}" pattern as their name
             if act_skill["DisplayedName"] and "{0}" not in act_skill["DisplayedName"]:
-                infobox["active_skill_name"] = act_skill["DisplayedName"]
+                # "Mana Flare (<<support_context_spell>>)" is "Mana Flare (Spell)"
+                infobox["active_skill_name"] = re.sub(
+                    r"\s*\(<<support_context_(\w+)>>\)",
+                    lambda match: f" ({match[1].title()})",
+                    act_skill["DisplayedName"],
+                )
             if act_skill["WeaponRequirements"]:
                 wieldable_classes = act_skill["WeaponRequirements"]["WieldableClasses"]
                 infobox["item_class_id_restriction"] = ", ".join(

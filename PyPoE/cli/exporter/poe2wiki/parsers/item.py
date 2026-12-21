@@ -1387,6 +1387,9 @@ class ItemsParser(SkillParserShared):
             return None
 
         if stat_set["Label"]:
+            # Not shown in the game either
+            if stat_set["Label"]["Id"] == "Hidden":
+                return None
             name = stat_set["Label"]["Text"]
         else:
             name = data.get("active_skill_name")
@@ -1480,6 +1483,9 @@ class ItemsParser(SkillParserShared):
             max_level=max_level,
             skill_gem=skill_gem,
         )
+
+        # Module:Skill counts the levels itself and fails if max_level is given
+        primary.pop("max_level", None)
 
         for k, v in primary.items():
             infobox[k] = v
