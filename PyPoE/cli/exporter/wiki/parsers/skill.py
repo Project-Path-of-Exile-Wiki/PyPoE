@@ -100,6 +100,13 @@ class SkillHandler(ExporterHandler):
             help="Filter by skill ID using a regular expression",
             dest="re_id",
         )
+        skill_filter_parser.add_argument(
+            "-ft-t",
+            "--filter-type",
+            dest="skill_type",
+            help="Filter by skill type",
+            choices=[k.name for k in constants.SKILL_TYPES],
+        )
 
     def add_default_parsers(self, *args, **kwargs):
         super().add_default_parsers(*args, **kwargs)
@@ -1017,8 +1024,14 @@ class SkillParser(SkillParserShared):
                 continue
             if parsed_args.re_id and not parsed_args.re_id.search(ge["Id"]):
                 continue
-            else:
-                granted_effects.append(ge)
+            if (
+                parsed_args.skill_type == constants.SKILL_TYPES.ACTIVE.name
+                and ge["ActiveSkill"] is None
+            ):
+                continue
+            if parsed_args.skill_type == constants.SKILL_TYPES.SUPPORT.name and not ge["IsSupport"]:
+                continue
+            granted_effects.append(ge)
 
         return self.export(parsed_args, granted_effects)
 

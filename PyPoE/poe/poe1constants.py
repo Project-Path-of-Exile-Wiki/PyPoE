@@ -64,6 +64,7 @@ from enum import Enum, EnumMeta, IntEnum
 
 __all__ = [
     "ATTRIBUTES",
+    "SKILL_TYPES",
     "BETRAYAL_UPGRADE_SLOTS",
     "DELVE_UPGRADE_TYPE",
     "MAP_GENERATION",
@@ -298,6 +299,12 @@ class ATTRIBUTES(Enum, metaclass=IntEnumMetaOverride):
         return obj
 
 
+class SKILL_TYPES(IntEnumOverride):
+    ACTIVE = 0
+    SUPPORT = 1
+
+
+# TODO: Is this even needed? These values are given by ActiveSkillType.dat
 class ACTIVE_SKILL_TYPES(IntEnumOverride):
     """
     Attributes
