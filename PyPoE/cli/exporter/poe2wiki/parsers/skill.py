@@ -542,6 +542,9 @@ class SkillParserShared(parser.BaseParser):
         per_level_stats = set()
 
         # Copy per-level stats into level_data
+        # Support gems have one level in the game, but some carry rows for 20 levels
+        if max_level is not None:
+            gra_eff_stats_pl = gra_eff_stats_pl[:max_level]
         for i, lvl_stats in enumerate(gra_eff_stats_pl):
             data = defaultdict(lambda: None)
             if len(gra_eff_per_lvl) > i:
@@ -905,7 +908,8 @@ class SkillParserShared(parser.BaseParser):
             if line:
                 lines.append(line)
 
-        self._write_stats(infobox, zip(stats, values), "static_")
+        # A stat can be in two translation lines, such as a buff duration; write it once
+        self._write_stats(infobox, OrderedDict(zip(stats, values)).items(), "static_")
 
         # Add the attack damage stat from the game data
         if act_skill:
