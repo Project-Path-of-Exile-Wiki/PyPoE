@@ -1418,7 +1418,8 @@ class ItemsParser(SkillParserShared):
             cooldown = self._skill_value(data, "cooldown")
             if cooldown:
                 properties.append(("Cooldown Time", f"{cooldown} sec"))
-            if "Triggered" not in types and not skill["IsSupport"]:
+            # Attacks use the weapon's speed, and the game shows no cast time for them
+            if "Triggered" not in types and "Attack" not in types and not skill["IsSupport"]:
                 cast_time = data.get("cast_time")
                 properties.append(("Cast Time", f"{cast_time} sec" if cast_time else "Instant"))
 
