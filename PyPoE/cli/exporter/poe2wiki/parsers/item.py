@@ -1583,6 +1583,11 @@ class ItemsParser(SkillParserShared):
         except KeyError:
             rows = []
         for row in rows:
+            # Several skills in one row are a pool the item rolls one skill from, like Lament
+            # Amulet's "Grants <Random Persistent Buff skill>". The implicit text says so, and
+            # listing every skill would show them all as granted.
+            if len(row["SkillsGranted"]) > 1:
+                continue
             for skill in row["SkillsGranted"]:
                 skills.append(skill["GemEffects"][0]["GrantedEffect"]["Id"])
 
