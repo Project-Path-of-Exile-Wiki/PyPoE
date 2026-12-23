@@ -850,13 +850,6 @@ class ItemsParser(SkillParserShared):
         # New 0.4.0
         "Metadata/Items/Gem/SkillGemPrimalAvatar",
         # Unreleased weapon default attacks
-        "Metadata/Items/Gem/SkillGemPlayerDefault1HAxe",
-        "Metadata/Items/Gem/SkillGemPlayerDefault2HAxe",
-        "Metadata/Items/Gem/SkillGemPlayerDefaultAxeAxe",
-        "Metadata/Items/Gem/SkillGemPlayerDefault1HSword",
-        "Metadata/Items/Gem/SkillGemPlayerDefault2HSword",
-        "Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword",
-        "Metadata/Items/Gem/SkillGemPlayerDefaultFlail",
         "Metadata/Items/Gem/SkillGemPlayerDefaultClaw",
         "Metadata/Items/Gem/SkillGemPlayerDefaultClawClaw",
         # =================================================================
@@ -2590,10 +2583,11 @@ class ItemsParser(SkillParserShared):
             if "[DNT" in base_item_type["Name"] or "[UNUSED" in base_item_type["Name"]:
                 continue
 
-            # Disable "Runemastered" items for now
-            if base_item_type["Name"].startswith("Runemastered") or base_item_type[
-                "Name"
-            ].startswith("Runeforged"):
+            # Disable "Runemastered" items for now, but not gems such as Runeforged Blades
+            if (
+                base_item_type["Name"].startswith(("Runemastered", "Runeforged"))
+                and "Skill Gem" not in base_item_type["ItemClass"]["Id"]
+            ):
                 continue
 
             name = base_item_type["Name"]
