@@ -189,6 +189,12 @@ class BasePassiveSkillParser(parser.BaseParser):
         """
         Handle regular stats, adds stat ids and values to infobox
         """
+        # Not all atlas passives have an id that starts with "atlas"
+        if passive["SkillType"] == constants.PASSIVE_SKILL_TYPES.ATLAS:
+            translation_file = "atlas_stat_descriptions.csd"
+        else:
+            translation_file = get_translation_file(passive["Id"])
+
         stats = []
         values = []
 
@@ -212,7 +218,7 @@ class BasePassiveSkillParser(parser.BaseParser):
                 self._get_stats(
                     stats=stats,
                     values=values,
-                    translation_file=get_translation_file(passive["Id"]),
+                    translation_file=translation_file,
                 )
             )
         )
