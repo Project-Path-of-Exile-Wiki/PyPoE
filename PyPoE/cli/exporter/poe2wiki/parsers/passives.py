@@ -42,6 +42,7 @@ import os.path
 import posixpath
 import re
 import warnings
+from collections import defaultdict
 from functools import partialmethod
 
 # self
@@ -444,15 +445,47 @@ class PassiveSkillParser(BasePassiveSkillParser):
         ),
     )
 
+    @staticmethod
+    def _is_enabled(passive):
+        return passive["Name"] and not passive["Name"].startswith(("[DNT", "[UNUSED"))
+
+    def _get_choices(self):
+        """
+        Links multiple choice passives and their options, in both directions.
+
+        Since PoE2 1.0 the options are listed in PassiveSkillVariants, and most of them are not on
+        the passive tree. Attribute passives are left out, because hundreds of them share the same
+        three options.
+
+        Returns
+        -------
+        tuple[dict[str, list[str]], dict[str, list[str]]]
+            passive id to the ids of its options, and option id to the ids of its passives
+        """
+        variants = defaultdict(list)
+        for row in self.rr["PassiveSkillVariants.dat64"]:
+            if self._is_enabled(row["Variant"]):
+                variants[row["Type"]["Id"]].append(row["Variant"]["Id"])
+
+        options = {}
+        parents = defaultdict(list)
+        for passive in self.rr["PassiveSkills.dat64"]:
+            if not passive["VariantType"] or passive["IsAttribute"]:
+                continue
+            ids = variants.get(passive["VariantType"]["Id"])
+            if ids and self._is_enabled(passive):
+                options[passive["Id"]] = ids
+                for option_id in ids:
+                    parents[option_id].append(passive["Id"])
+        return options, parents
+
     def export(self, parsed_args, passives):
         r = ExporterResult()
 
         passives = self._apply_filter(parsed_args, passives)
 
         console("Removing disabled passives...")
-        passives = [
-            p for p in passives if p["Name"] and not p["Name"].startswith(("[DNT", "[UNUSED"))
-        ]
+        passives = [p for p in passives if self._is_enabled(p)]
         console("%s passives left for processing." % len(passives))
 
         if not passives:
@@ -468,6 +501,7 @@ class PassiveSkillParser(BasePassiveSkillParser):
             for row in self.rr["PassiveSkillTrees.dat64"]
         }
         self.rr["PassiveSkills.dat64"].build_index("PassiveSkillGraphId")
+        choice_options, choice_parents = self._get_choices()
         console("Found %s passives, processing..." % len(passives))
 
         self._image_init(parsed_args)
@@ -488,6 +522,11 @@ class PassiveSkillParser(BasePassiveSkillParser):
             skill_type = passive["SkillType"]
             if skill_type == constants.PASSIVE_SKILL_TYPES.ATLAS:
                 infobox["is_atlas_passive"] = True
+
+            if passive["Id"] in choice_options:
+                infobox["is_multiple_choice"] = True
+            if passive["Id"] in choice_parents:
+                infobox["is_multiple_choice_option"] = True
 
             # Handle icon
             self._handle_icon(infobox, passive)
@@ -562,6 +601,13 @@ class PassiveSkillParser(BasePassiveSkillParser):
                     )
             if infobox.get("tree1_connections"):
                 infobox["connections"] = infobox["tree1_connections"]
+
+            # Options are not connected on the tree, so link them to their passive here
+            connections = infobox["connections"].split(",") if infobox.get("connections") else []
+            linked = choice_options.get(passive["Id"], []) + choice_parents.get(passive["Id"], [])
+            connections.extend(i for i in linked if i not in connections)
+            if connections:
+                infobox["connections"] = ",".join(connections)
 
             cond = WikiCondition(
                 data=infobox,
