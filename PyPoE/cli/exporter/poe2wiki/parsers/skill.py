@@ -525,7 +525,7 @@ class SkillParserShared(parser.BaseParser):
         # Without PrimaryStatSetStats the set still adds to the first one's values, but the game
         # only shows lines for the set's own stats
         own_stats = None
-        if inherits_stats and stat_set["Label"] and not stat_set["Label"]["Flag1"]:
+        if inherits_stats and stat_set["Label"] and not stat_set["Label"]["PrimaryStatSetStats"]:
             own_stats = {s["Id"] for s in stat_set["ConstantStats"]}
             own_stats.update(s["Id"] for s in stat_set["ImplicitStats"])
             for row in gra_eff_stats_pl:
