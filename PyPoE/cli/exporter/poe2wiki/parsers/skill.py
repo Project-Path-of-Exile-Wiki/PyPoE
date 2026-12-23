@@ -510,6 +510,28 @@ class SkillParserShared(parser.BaseParser):
         else:
             tf = self.tc["gem_stat_descriptions.csd"]
 
+        # Later stat sets (the tabs in the gem tooltip) have their own descriptions next to the
+        # first one's, such as Earthquake's "Aftershock radius" instead of "Impact radius"
+        if act_skill and inherits_stats:
+            path = act_skill["StatDescription"]
+            sets = [gra_eff["StatSet"], *gra_eff["AdditionalStatSets"]]
+            if path.endswith("/statset_0.csd") and stat_set in sets:
+                path = path[: -len("statset_0.csd")] + f"statset_{sets.index(stat_set)}.csd"
+                try:
+                    tf = self.tc[path]
+                except FileNotFoundError:
+                    pass
+
+        # Without PrimaryStatSetStats the set still adds to the first one's values, but the game
+        # only shows lines for the set's own stats
+        own_stats = None
+        if inherits_stats and stat_set["Label"] and not stat_set["Label"]["PrimaryStatSetStats"]:
+            own_stats = {s["Id"] for s in stat_set["ConstantStats"]}
+            own_stats.update(s["Id"] for s in stat_set["ImplicitStats"])
+            for row in gra_eff_stats_pl:
+                for column in ("AdditionalStats", "FloatStats", "AdditionalFlags"):
+                    own_stats.update(s["Id"] for s in row[column])
+
         # reformat the datas we need
         level_data = []
         stat_key_order = {
@@ -865,6 +887,7 @@ class SkillParserShared(parser.BaseParser):
                 )
                 stats.extend(sdict["stats"])
                 values.extend(sdict["values"])
+                line_stats = sdict["stats"]
             elif key in dynamic["stats"]:
                 try:
                     stat_dict_max = level_data[max_level - 1]["stats"][key]
@@ -901,10 +924,13 @@ class SkillParserShared(parser.BaseParser):
                 for j, value in enumerate(stat_dict["values"]):
                     tr_values.append((value, stat_dict_max["values"][j]))
 
+                line_stats = stat_ids
                 # Should only be one
                 line = tf.get_translation(stat_ids, tr_values, lang=config.get_option("language"))
                 line = line[0] if line else ""
 
+            if line and own_stats is not None and own_stats.isdisjoint(line_stats):
+                line = None
             if line:
                 lines.append(line)
 

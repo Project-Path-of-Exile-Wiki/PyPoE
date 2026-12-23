@@ -22031,15 +22031,15 @@ specification = Specification(
                     type="ref|string",
                 ),
                 Field(
-                    name="Flag0",
+                    name="Show",
                     type="bool",
                 ),
                 Field(
-                    name="Flag1",
+                    name="PrimaryStatSetStats",
                     type="bool",
                 ),
                 Field(
-                    name="Flag2",
+                    name="SkillDescription",
                     type="bool",
                 ),
             ),
@@ -29080,19 +29080,19 @@ specification = Specification(
                     key="LabyrinthExclusionGroups.dat",
                 ),
                 Field(
+                    name="Difficulty",
+                    type="int",
+                ),
+                Field(
                     name="Unknown0",
                     type="int",
                 ),
                 Field(
+                    name="Section",
+                    type="int",
+                ),
+                Field(
                     name="Unknown1",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown2",
-                    type="int",
-                ),
-                Field(
-                    name="Unknown3",
                     type="int",
                 ),
             ),
@@ -29129,11 +29129,11 @@ specification = Specification(
                     key="LabyrinthAreas.dat",
                 ),
                 Field(
-                    name="Float0",
+                    name="X",
                     type="float",
                 ),
                 Field(
-                    name="Float1",
+                    name="Y",
                     type="float",
                 ),
                 Field(
