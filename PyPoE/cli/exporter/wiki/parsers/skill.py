@@ -65,7 +65,9 @@ __all__ = ["SkillHandler"]
 
 class WikiCondition(parser.WikiCondition):
     COPY_KEYS = (
+        "icon",
         "skill_icon",
+        "screenshot",
         "skill_screenshot",
     )
 
@@ -645,18 +647,18 @@ class SkillParserShared(parser.BaseParser):
         # From ActiveSkills.dat64
         if act_skill:
             if act_skill["Description"]:
-                infobox["gem_description"] = parser.process_keywords(
+                infobox["description"] = parser.process_keywords(
                     "<br>".join(act_skill["Description"].splitlines())
                 )
             if act_skill["DisplayedName"]:
-                infobox["active_skill_name"] = act_skill["DisplayedName"]
+                infobox["name"] = act_skill["DisplayedName"]
             if act_skill["WeaponRestriction_ItemClassesKeys"]:
                 infobox["item_class_id_restriction"] = ", ".join(
                     [c["Id"] for c in act_skill["WeaponRestriction_ItemClassesKeys"]]
                 )
 
         # From GrantedEffects.dat64
-        infobox["skill_id"] = gra_eff["Id"]
+        infobox["id"] = gra_eff["Id"]
         if gra_eff["IsSupport"]:
             infobox["is_support"] = True
         else:
@@ -948,7 +950,7 @@ class SkillParserShared(parser.BaseParser):
                         parsed_args=parsed_args,
                     )
             if icon_name != skill_name:
-                infobox["skill_icon"] = icon_name
+                infobox["icon"] = icon_name
 
 
 class SkillParser(SkillParserShared):
@@ -1060,7 +1062,7 @@ class SkillParser(SkillParserShared):
                 else None
             )
             if gem_effect and gem_effect["SupportText"]:
-                data["gem_description"] = parser.process_keywords(
+                data["description"] = parser.process_keywords(
                     "<br>".join(gem_effect["SupportText"].splitlines())
                 )
             if skill_gem:
@@ -1083,14 +1085,14 @@ class SkillParser(SkillParserShared):
                 data=data,
                 cmdargs=parsed_args,
             )
-            if not ("skill_id" in data):
+            if not ("id" in data):
                 continue
             r.add_result(
                 text=cond,
-                out_file="skill_%s.txt" % data["skill_id"],
+                out_file="skill_%s.txt" % data["id"],
                 wiki_page=[
                     {
-                        "page": "Skill:" + self._format_wiki_title(data["skill_id"]),
+                        "page": "Skill:" + self._format_wiki_title(data["id"]),
                         "condition": cond,
                     },
                 ],
