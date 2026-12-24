@@ -38,6 +38,9 @@ from collections import OrderedDict, defaultdict
 from functools import partialmethod
 from typing import Dict, List, Union
 
+# 3rd-party
+from PIL import Image
+
 # Self
 from PyPoE.cli.core import Msg, console
 from PyPoE.cli.exporter import config
@@ -332,6 +335,8 @@ class SkillParserShared(parser.BaseParser):
         "GrantedEffect2Hardmode",
     ]
 
+    _ICON_MAX_DIMENSION = 64
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._skill_stat_filters = None
@@ -433,7 +438,16 @@ class SkillParserShared(parser.BaseParser):
             stat_order[stat] = -1
         return stats_output
 
-    def _skill(self, gra_eff, infobox: OrderedDict, parsed_args, max_level=None):
+    def _resize_icon(self, img: Image):
+        max_dimension = max(img.size)
+        if max_dimension > self._ICON_MAX_DIMENSION:
+            scale = self._ICON_MAX_DIMENSION / max_dimension
+            return img.resize(
+                (int(img.size[0] * scale), int(img.size[1] * scale)), Image.Resampling.LANCZOS
+            )
+        return img
+
+    def _skill(self, gra_eff, infobox: OrderedDict, parsed_args):
         if "GrantedEffect" not in self.rr[self._GRANTED_EFFECTS_PER_LEVEL_FILE_NAME].index:
             self.rr[self._GRANTED_EFFECTS_PER_LEVEL_FILE_NAME].build_index("GrantedEffect")
         gra_eff_per_lvl = {}  # Use dict because we want to index by level
@@ -554,8 +568,6 @@ class SkillParserShared(parser.BaseParser):
 
             level_data.append(data)
 
-        max_level = len(level_data) if max_level is None else min(max_level, len(level_data))
-
         # Find static & dynamic stats..
 
         static = {
@@ -643,23 +655,28 @@ class SkillParserShared(parser.BaseParser):
         #
         # Output handling for gem infobox
         #
+        infobox["id"] = gra_eff["Id"]
 
         # From ActiveSkills.dat64
         if act_skill:
+            if act_skill["DisplayedName"]:
+                infobox["name"] = act_skill["DisplayedName"]
             if act_skill["Description"]:
                 infobox["description"] = parser.process_keywords(
                     "<br>".join(act_skill["Description"].splitlines())
                 )
-            if act_skill["DisplayedName"]:
-                infobox["name"] = act_skill["DisplayedName"]
             if act_skill["WeaponRestriction_ItemClassesKeys"]:
                 infobox["item_class_id_restriction"] = ", ".join(
                     [c["Id"] for c in act_skill["WeaponRestriction_ItemClassesKeys"]]
                 )
 
-        # From GrantedEffects.dat64
-        infobox["id"] = gra_eff["Id"]
         if gra_eff["IsSupport"]:
+            if gra_eff["SupportName"]:
+                infobox["name"] = gra_eff["SupportName"]
+            if gra_eff["SupportDescription"]:
+                infobox["description"] = parser.process_keywords(
+                    "<br>".join(gra_eff["SupportDescription"].splitlines())
+                )
             infobox["is_support"] = True
         else:
             infobox["cast_time"] = gra_eff["CastTime"] / 1000
@@ -668,6 +685,29 @@ class SkillParserShared(parser.BaseParser):
         if gra_eff["Attribute"] != constants.ATTRIBUTES.NONE:
             infobox["primary_attribute"] = gra_eff["Attribute"].name_lower
 
+        # Determine the maximum level of the skill
+        gem_effect = next(
+            (
+                next(iter(self.rr["GemEffects.dat64"].index[key][gra_eff]))
+                for key in self._GEM_EFFECT_COLUMNS
+                if gra_eff in self.rr["GemEffects.dat64"].index[key]
+            ),
+            None,
+        )
+        skill_gem = (
+            next(iter(self.rr["SkillGems.dat64"].index["GemVariants"][gem_effect]), None)
+            if gem_effect
+            else None
+        )
+        max_gem_levels = None
+        if skill_gem:
+            gem_levels = self.rr["ItemExperiencePerLevel.dat64"].index["ItemExperienceType"][
+                skill_gem["ExperienceProgression"]
+            ]
+            max_gem_levels = len(gem_levels) if gem_levels else 1
+        max_level = (
+            len(level_data) if max_gem_levels is None else min(max_gem_levels, len(level_data))
+        )
         if max_level > 1:
             infobox["max_level"] = max_level
 
@@ -940,6 +980,18 @@ class SkillParserShared(parser.BaseParser):
                 else skill_icon
             )
             icon_name = skill_name if skill_icon != base_skill_icon else base_skill_name
+
+        if gra_eff["IsSupport"]:
+            skill_name = gra_eff["SupportName"]
+            skill_icon = gra_eff["SupportIcon"]
+            icon_name = re.sub(
+                r".*GenericSupportEffect(\w+)\.dds",
+                r"Generic Support Effect \g<1>",
+                skill_icon,
+                count=1,
+            )
+
+        if icon_name:
             if parsed_args.store_images:
                 if skill_icon:
                     self._write_dds(
@@ -948,6 +1000,7 @@ class SkillParserShared(parser.BaseParser):
                             self._img_path, "%s skill icon.dds" % (icon_name or gra_eff["Id"])
                         ),
                         parsed_args=parsed_args,
+                        process=self._resize_icon,
                     )
             if icon_name != skill_name:
                 infobox["icon"] = icon_name
@@ -1038,43 +1091,28 @@ class SkillParser(SkillParserShared):
         return self.export(parsed_args, granted_effects)
 
     def export(self, parsed_args, skills):
+        r = ExporterResult()
+
+        if not skills:
+            console(
+                "No skills found for the specified parameters. Quitting.",
+                msg=Msg.warning,
+            )
+            return r
+        console("Found %s skills." % len(skills))
+
+        console("Accessing additional data...")
         self._image_init(parsed_args=parsed_args)
-        console("Found %s skills, parsing..." % len(skills))
         for key in self._GEM_EFFECT_COLUMNS:
             self.rr["GemEffects.dat64"].build_index(key)
-        self.rr["SkillGems.dat64"].build_index("GemEffects")
+        self.rr["SkillGems.dat64"].build_index("GemVariants")
         self.rr["ItemExperiencePerLevel.dat64"].build_index("ItemExperienceType")
-        r = ExporterResult()
+
+        console("Processing skills...")
         for skill in skills:
             data = OrderedDict()
-            max_level = None
-            gem_effect = next(
-                (
-                    next(iter(self.rr["GemEffects.dat64"].index[key][skill]))
-                    for key in self._GEM_EFFECT_COLUMNS
-                    if skill in self.rr["GemEffects.dat64"].index[key]
-                ),
-                None,
-            )
-            skill_gem = (
-                next(iter(self.rr["SkillGems.dat64"].index["GemEffects"][gem_effect]), None)
-                if gem_effect
-                else None
-            )
-            if gem_effect and gem_effect["SupportText"]:
-                data["description"] = parser.process_keywords(
-                    "<br>".join(gem_effect["SupportText"].splitlines())
-                )
-            if skill_gem:
-                levels = self.rr["ItemExperiencePerLevel.dat64"].index["ItemExperienceType"][
-                    skill_gem["ExperienceProgression"]
-                ]
-                max_level = len(levels) if levels else 1
-
             try:
-                self._skill(
-                    gra_eff=skill, infobox=data, parsed_args=parsed_args, max_level=max_level
-                )
+                self._skill(gra_eff=skill, infobox=data, parsed_args=parsed_args)
             except Exception:
                 console(
                     f"Error when parsing skill \"{skill['Id']}\" at {skill.rowid}:", msg=Msg.error
