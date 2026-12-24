@@ -102,12 +102,6 @@ def _require_target(value) -> Optional[str]:
     return None
 
 
-def _words(text: str) -> set:
-    """Lower-case words of a label, an enum name or a CamelCase id."""
-    text = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", text).replace("_", " ").replace("'", "")
-    return set(re.findall(r"[a-z0-9]+", text.lower()))
-
-
 def _lua_str(text: str) -> str:
     return "'%s'" % text.replace("\\", "\\\\").replace("'", "\\'")
 
@@ -352,13 +346,6 @@ class GameCheckParser(BaseParser):
             self.check_mod_compat_config(
                 mc_cfg, "Module:Modifier compatibility/config" + sandbox, game, mods
             )
-
-        if parsed_args.module_dir:
-            self.cl.notes.append(
-                "Category pages were not checked, because the modules were read from files."
-            )
-        else:
-            self.check_categories(game, game_title, item_cfg)
 
         self.cl.notes.append(
             "Not checked: tables that do not come from numbered game data "
@@ -645,13 +632,6 @@ class GameCheckParser(BaseParser):
                     STALE,
                     '%s "%s": no mods use it (PyPoE: %s)' % (n, label, name or "unused"),
                 )
-            elif name and not (_words(label) & _words(name.replace("_", " "))):
-                self.cl.add(
-                    sec,
-                    CHECK,
-                    '%s "%s" does not share a word with PyPoE\'s %s: %s'
-                    % (n, label, name, describe(n)),
-                )
 
         # The same label twice usually means an entry was left behind after a renumbering
         labels = defaultdict(list)
@@ -838,112 +818,6 @@ class GameCheckParser(BaseParser):
         self._check_ids(sec, table, names, "MicrotransactionCategory.dat")
 
     # -------------------------------------------------------------------------
-    # Category pages
-    # -------------------------------------------------------------------------
-
-    @staticmethod
-    def _category_names(game, item_cfg) -> "OrderedDict[str, Any]":
-        """
-        The categories Module:Item puts item pages in, from the module tables.
-
-        Returns a dict of category name to (kind, where it comes from). A class's
-        "Unique ..." category is only used once a unique of that class is on the wiki,
-        so those are CHECK rather than MISSING.
-        """
-        found: "OrderedDict[str, Any]" = OrderedDict()
-
-        def add(name, kind, where):
-            if isinstance(name, str) and name and "%" not in name and name not in found:
-                found[name] = (kind, where)
-
-        def values(table):
-            if isinstance(table, dict):
-                return [table[k] for k in sorted(k for k in table if isinstance(k, int))]
-            return []
-
-        classes = game.get("game.constants.item.classes")
-        if isinstance(classes, dict):
-            for cid, entry in classes.items():
-                if not isinstance(entry, dict) or entry.get("disabled"):
-                    continue
-                cats = values(entry.get("cats"))
-                if not cats:
-                    # Module:Item falls back to the class name
-                    add(entry.get("name"), MISSING, "item class `%s`" % cid)
-                for cat in cats:
-                    add(cat, MISSING, "item class `%s`" % cid)
-                for cat in cats:
-                    if isinstance(cat, str):
-                        add(
-                            "Unique " + cat,
-                            CHECK,
-                            "item class `%s`, used once a unique of it is on the wiki" % cid,
-                        )
-        cosmetics = game.get("game.constants.item.cosmetic_item_types")
-        if isinstance(cosmetics, dict):
-            for key, entry in cosmetics.items():
-                if isinstance(entry, dict):
-                    for cat in values(entry.get("cats")):
-                        add(cat, MISSING, "cosmetic type `%s`" % key)
-        if item_cfg is not None:
-            i18n = item_cfg.get("cfg.i18n.categories")
-            if isinstance(i18n, dict):
-                for key, cat in i18n.items():
-                    add(cat, MISSING, "Module:Item/config `cfg.i18n.categories.%s`" % key)
-            tags = item_cfg.get("cfg.acquisition_tags")
-            if isinstance(tags, dict):
-                for key, entry in tags.items():
-                    if isinstance(entry, dict):
-                        add(entry.get("cat"), MISSING, "acquisition tag `%s`" % key)
-        return found
-
-    def _missing_pages(self, titles: List[str]) -> List[str]:
-        """The titles of the pages that do not exist, read anonymously from the wiki."""
-        self._connect()
-        missing = []
-        for i in range(0, len(titles), 50):
-            batch = titles[i : i + 50]
-            # The wiki answers POST requests (the default of api()) with its help page
-            result = self._site.get("query", titles="|".join(batch))["query"]
-            # The API gives back normalised titles (first letter in upper case)
-            back = {n["to"]: n["from"] for n in result.get("normalized", [])}
-            for page in result.get("pages", {}).values():
-                if "missing" in page or "invalid" in page:
-                    title = page.get("title", "")
-                    missing.append(back.get(title, title))
-        return missing
-
-    def check_categories(self, game, game_title, item_cfg):
-        sec = "Category pages"
-        self.cl.section(
-            sec,
-            "Category pages",
-            "Category:",
-            "the categories %s and Module:Item/config give item pages" % game_title,
-        )
-        found = self._category_names(game, item_cfg)
-        console("Checking %s category pages..." % len(found))
-        titles = {"Category:" + name: name for name in found}
-        try:
-            missing = set(self._missing_pages(list(titles)))
-        except Exception as e:
-            console("Could not check category pages: %s" % e, msg=Msg.warning)
-            self.cl.notes.append("Category pages could not be checked: %s" % e)
-            return
-        for title, name in titles.items():
-            if title in missing:
-                kind, where = found[name]
-                self.cl.add(
-                    sec,
-                    kind,
-                    "`Category:%s` does not exist (%s)" % (name[:1].upper() + name[1:], where),
-                )
-        self.cl.notes.append(
-            "Not checked for category pages: gem categories by attribute and gem tag "
-            "(e.g. Category:Strength skill gems), which depend on which gems exist."
-        )
-
-    # -------------------------------------------------------------------------
     # Tags submodules
     # -------------------------------------------------------------------------
 
@@ -1036,7 +910,7 @@ class GameCheckParser(BaseParser):
             sec,
             title,
             "cfg.*",
-            "the item exporter's class list; suggestions copy a class the exporter treats the same",
+            "the item exporter's class list",
         )
         try:
             from PyPoE.cli.exporter.poe2wiki.parsers.item import ItemsParser
@@ -1047,9 +921,13 @@ class GameCheckParser(BaseParser):
         cls_map = ItemsParser._cls_map
         excluded = set(getattr(ItemsParser, "_EXCLUDE_CLASSES", ()))
         bases = Counter()
+        base_names = defaultdict(list)
         for row in self.rr["BaseItemTypes.datc64"]:
             if row["ItemClass"] is not None:
                 bases[row["ItemClass"]["Id"]] += 1
+                names = base_names[row["ItemClass"]["Id"]]
+                if row["Name"] and row["Name"] not in names and len(names) < _EXAMPLES:
+                    names.append(row["Name"])
         category = {}
         for row in self.rr["ItemClasses.datc64"]:
             cat = row["ItemClassCategory"]
@@ -1068,6 +946,15 @@ class GameCheckParser(BaseParser):
 
         where = self._class_locations(cfg)
         game_table = game.get("game.constants.item.classes") or {}
+        # Classes to add, grouped by the table they should be added to
+        to_add: "OrderedDict[str, List[str]]" = OrderedDict()
+
+        def describe(cid):
+            return "`%s` (%s base items, e.g. %s)" % (
+                cid,
+                bases[cid],
+                ", ".join(base_names[cid]) or "no names",
+            )
 
         for cid in cls_map:
             if cid in excluded or not bases[cid]:
@@ -1080,7 +967,7 @@ class GameCheckParser(BaseParser):
                 )
                 continue
             if cid not in game_table:
-                note = " It is also missing from Module:Game."
+                note = ", also missing from Module:Game"
             else:
                 note = ""
             twins = [
@@ -1109,24 +996,24 @@ class GameCheckParser(BaseParser):
                 self.cl.add(
                     sec,
                     CHECK,
-                    "`%s` (%s base items) appears nowhere in the config, and no class the "
-                    "exporter treats the same does either.%s" % (cid, bases[cid], note),
+                    "%s%s appears nowhere in the config, and no class the "
+                    "exporter treats the same does either" % (describe(cid), note),
                 )
-            elif todo:
-                self.cl.add(
-                    sec,
-                    MISSING,
-                    "`%s` (%s base items): add to %s.%s"
-                    % (
-                        cid,
-                        bases[cid],
-                        "; ".join(
-                            "`%s` (like %s)" % (loc, ", ".join("`%s`" % t for t in ts))
-                            for loc, ts in todo.items()
-                        ),
-                        note,
-                    ),
-                )
+            else:
+                for loc in todo:
+                    to_add.setdefault(loc, []).append(describe(cid) + note)
+
+        # One section per table, so each table is edited once
+        for loc in sorted(to_add):
+            loc_sec = "Add to %s" % loc
+            self.cl.section(
+                loc_sec,
+                title,
+                loc,
+                "classes the item exporter handles like the ones already in this table",
+            )
+            for text in to_add[loc]:
+                self.cl.add(loc_sec, MISSING, text)
 
         # Keys of class tables that are not item classes any more
         for path in ("cfg.i18n.item_class_map", "cfg.class_specifics"):
@@ -1189,9 +1076,9 @@ class GameCheckParser(BaseParser):
                         RENUMBERED,
                         "`%s.%s` = %s, but no mods use it (PyPoE: %s)" % (path, key, n, name),
                     )
-                elif name is None or not (_words(str(key)) & _words(name.replace("_", " "))):
+                elif name is None:
                     self.cl.add(
                         sec,
                         CHECK,
-                        "`%s.%s` = %s, which PyPoE calls %s" % (path, key, n, name),
+                        "`%s.%s` = %s, which PyPoE does not know yet" % (path, key, n),
                     )

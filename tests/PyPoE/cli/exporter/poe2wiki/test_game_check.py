@@ -221,7 +221,9 @@ def test_item_config(monkeypatch):
     parser = make_parser(
         {
             "ItemClasses.datc64": rows(*({"Id": c, "ItemClassCategory": None} for c in classes)),
-            "BaseItemTypes.datc64": [{"ItemClass": {"Id": c}} for c in classes],
+            "BaseItemTypes.datc64": [
+                {"ItemClass": {"Id": c}, "Name": "%s %s" % (c, i)} for c in classes for i in (1, 2)
+            ],
         }
     )
     cfg = read_lua_module(
@@ -238,73 +240,18 @@ return cfg
 """
     )
     parser.check_item_config(cfg, "Module:Item/config", {})
-    found = kinds(parser, "Item classes in Module:Item/config")
     # Only Focus of Gloves' look-alikes is in item_class_map, so Gloves is not flagged
-    assert [t for _, t in found if t.startswith("`Gloves`")] == []
-    (tower,) = [t for _, t in found if t.startswith("`TowerShield`")]
-    assert "`cfg.i18n.item_class_map`" in tower
-    assert "`cfg.class_groups.armor.keys`" in tower
-    assert "`cfg.class_specifics`" in tower
-
-
-def test_categories():
-    game = read_lua_module(
-        """
-local game = {}
-game.constants = {}
-game.constants.item = {}
-game.constants.item.classes = {
-    ['Targe'] = { id = 1, name = 'Targes', cats = {'targes'} },
-    ['Thing'] = { id = 2, name = 'Things' },
-    ['Old'] = { id = 3, name = 'Olds', cats = {'olds'}, disabled = true },
-}
-game.constants.item.cosmetic_item_types = {
-    ['Skin'] = { cats = {'Weapon skins'} },
-}
-return game
-"""
-    )
-    cfg = read_lua_module(
-        """
-local cfg = {}
-cfg.i18n = {}
-cfg.i18n.categories = {
-    runes = 'Runes',
-    unique_affix = 'Unique %s',
-}
-cfg.acquisition_tags = {
-    ['league-specific'] = { name = 'League-specific', cat = 'League-specific items' },
-}
-return cfg
-"""
-    )
-    parser = make_parser({})
-    parser.parsed_args = SimpleNamespace(wiki_url=None)
-    asked = []
-
-    def missing(titles):
-        asked.extend(titles)
-        return ["Category:targes", "Category:Unique targes"]
-
-    parser._missing_pages = missing
-    parser.check_categories(game, "Module:Game", cfg)
-    found = kinds(parser, "Category pages")
-    assert (
-        game_check.MISSING,
-        "`Category:Targes` does not exist (item class `Targe`)",
-    ) in found
-    assert (
-        game_check.CHECK,
-        "`Category:Unique targes` does not exist (item class `Targe`, used once a unique of it "
-        "is on the wiki)",
-    ) in found
-    assert len(found) == 2
-    for title in (
-        "Category:Things",
-        "Category:Weapon skins",
-        "Category:Runes",
-        "Category:League-specific items",
-    ):
-        assert title in asked
-    assert "Category:olds" not in asked
-    assert not [t for t in asked if "%" in t]
+    added = {
+        name: [t for _, t in s["items"]]
+        for name, s in parser.cl.sections.items()
+        if name.startswith("Add to ")
+    }
+    assert sorted(added) == [
+        "Add to cfg.class_groups.armor.keys",
+        "Add to cfg.class_specifics",
+        "Add to cfg.i18n.item_class_map",
+    ]
+    for texts in added.values():
+        assert texts == [
+            "`TowerShield` (2 base items, e.g. TowerShield 1, TowerShield 2), also missing from Module:Game"
+        ]
