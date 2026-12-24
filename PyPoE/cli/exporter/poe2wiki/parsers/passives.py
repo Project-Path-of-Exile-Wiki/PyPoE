@@ -214,17 +214,17 @@ class BasePassiveSkillParser(parser.BaseParser):
             values.append(passive["Stat%sValue" % j])
             infobox["stat%s_value" % j] = passive["Stat%sValue" % j]
 
-        stat_text = parser.process_keywords(
-            "<br>".join(
-                self._get_stats(
-                    stats=stats,
-                    values=values,
-                    translation_file=translation_file,
-                )
+        lines = self._get_stats(stats=stats, values=values, translation_file=translation_file)
+        if stats and not lines:
+            # Some multiple choice options are only described in the variant file. It has shorter
+            # texts for the other options, so only use it when there is no regular text.
+            lines = self._get_stats(
+                stats=stats,
+                values=values,
+                translation_file=translation_file.replace("_stat_", "_variant_stat_"),
             )
-        )
 
-        return stat_text, j
+        return parser.process_keywords("<br>".join(lines)), j
 
     def _get_buff_stat_text(self, infobox, j, passive):
         """
