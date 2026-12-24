@@ -433,6 +433,89 @@ class SkillParserShared(parser.BaseParser):
             stat_order[stat] = -1
         return stats_output
 
+    def _quality_text(self, tf, stats, permille):
+        """Text for 1-20% quality, and the amounts of quality at which the effect goes up by 1."""
+        stat_ids = [stat["Id"] for stat in stats]
+
+        abs_stats = [abs(v) for v in permille]
+        lowest = max(50, min(1000, min(abs_stats)))
+        breakpoints = [str(v) for v in sorted(set(1000 / v for v in abs_stats if v and v < 1000))]
+
+        bp_tr = tf.get_translation(
+            tags=stat_ids,
+            values=[v / lowest for v in permille],
+            full_result=True,
+            lang=config.get_option("language"),
+            restriction="gem_quality",
+        )
+        q40_tr = tf.get_translation(
+            tags=stat_ids,
+            values=[v / 25 for v in permille],
+            full_result=True,
+            lang=config.get_option("language"),
+            restriction="gem_quality",
+        )
+
+        # Use the translation that shows the most values
+        # e.g. "(5-100)% chance to not pierce" rather than "Cannot pierce"
+        qtr = (
+            q40_tr
+            if sum(len(ts.tags) for ts in q40_tr.string_instances)
+            >= sum(len(ts.tags) for ts in bp_tr.string_instances)
+            else bp_tr
+        )
+
+        lines = []
+        for ts in qtr.string_instances:
+            values = []
+            for stat_id in ts.translation.ids:
+                try:
+                    v = permille[stat_ids.index(stat_id)]
+                    values.append((v / 1000, v / 50))
+                except ValueError:
+                    values.append(0)
+            lines.extend(
+                ts.format_string(
+                    values=values,
+                    is_range=[bool(v) for v in values],
+                    custom_formatter=str,
+                ).string.split("\n")
+            )
+
+        return parser.process_keywords(self._format_lines(lines)), breakpoints
+
+    def _alt_quality_text(self, gra_eff):
+        """Text of the second quality effect, which needs Advanced Thaumaturgy (Gemling)."""
+        for row in self.rr["GrantedEffectQualityStats.dat64"]:
+            if row["GrantedEffect"] == gra_eff:
+                break
+        else:
+            return None
+        if not row["AltStats"]:
+            return None
+
+        files = []
+        if gra_eff["ActiveSkill"]:
+            path = gra_eff["ActiveSkill"]["StatDescription"]
+            files.append(path)
+            # Some effects are only described in the file of the tab they apply to
+            if path.endswith("/statset_0.csd"):
+                for i in range(1, len(gra_eff["AdditionalStatSets"]) + 1):
+                    files.append(path[: -len("statset_0.csd")] + f"statset_{i}.csd")
+        files.append("gem_stat_descriptions.csd")
+
+        for path in files:
+            try:
+                tf = self.tc[path]
+            except FileNotFoundError:
+                continue
+            text, _ = self._quality_text(tf, row["AltStats"], row["AltStatValuesPermille"])
+            if text:
+                return text
+
+        warnings.warn(f"Missing text for the Advanced Thaumaturgy quality of {gra_eff['Id']}")
+        return None
+
     @staticmethod
     def _get_level_stats(row):
         """Ids and values of the stats of a GrantedEffectStatSetsPerLevel row."""
@@ -784,63 +867,14 @@ class SkillParserShared(parser.BaseParser):
         for row in qual_stats:
             prefix = "quality_type1_"
 
-            # Quality stat data
-            stat_ids = [r["Id"] for r in row["StatsKeys"]]
-
-            abs_stats = [abs(v) for v in row["StatsValuesPermille"]]
-            lowest = max(50, min(1000, min(abs_stats)))
-            breakpoints = [
-                str(v) for v in sorted(set(1000 / v for v in abs_stats if v and v < 1000))
-            ]
-
-            bp_tr = tf.get_translation(
-                tags=stat_ids,
-                values=[v / lowest for v in row["StatsValuesPermille"]],
-                full_result=True,
-                lang=config.get_option("language"),
-                restriction="gem_quality",
-            )
-            q40_tr = tf.get_translation(
-                tags=stat_ids,
-                values=[v / 25 for v in row["StatsValuesPermille"]],
-                full_result=True,
-                lang=config.get_option("language"),
-                restriction="gem_quality",
-            )
-
-            # Use the translation that shows the most values
-            # e.g. "(5-100)% chance to not pierce" rather than "Cannot pierce"
-            qtr = (
-                q40_tr
-                if sum(len(ts.tags) for ts in q40_tr.string_instances)
-                >= sum(len(ts.tags) for ts in bp_tr.string_instances)
-                else bp_tr
-            )
-
-            lines = []
-            for ts in qtr.string_instances:
-                values = []
-                for stat_id in ts.translation.ids:
-                    try:
-                        v = row["StatsValuesPermille"][stat_ids.index(stat_id)]
-                        values.append((v / 1000, v / 50))
-                    except ValueError:
-                        values.append(0)
-                lines.extend(
-                    ts.format_string(
-                        values=values,
-                        is_range=[bool(v) for v in values],
-                        custom_formatter=str,
-                    ).string.split("\n")
-                )
-
-            infobox[prefix + "stat_text"] = parser.process_keywords(self._format_lines(lines))
+            text, breakpoints = self._quality_text(tf, row["StatsKeys"], row["StatsValuesPermille"])
+            infobox[prefix + "stat_text"] = text
             if breakpoints:
                 infobox[prefix + "breakpoints"] = ",".join(breakpoints)
 
             self._write_stats(
                 infobox,
-                zip(stat_ids, row["StatsValuesPermille"]),
+                zip([stat["Id"] for stat in row["StatsKeys"]], row["StatsValuesPermille"]),
                 prefix,
             )
 

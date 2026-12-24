@@ -1542,6 +1542,12 @@ class ItemsParser(SkillParserShared):
         for k, v in primary.items():
             infobox[k] = v
 
+        # On some gems, such as crossbow ammunition, the effect belongs to an additional skill
+        alt_quality = [self._alt_quality_text(skill) for skill in [ge, *(additional or [])]]
+        alt_quality = list(OrderedDict.fromkeys(text for text in alt_quality if text))
+        if alt_quality:
+            infobox["advanced_thaumaturgy_stat_text"] = "<br>".join(alt_quality)
+
         self._add_skill_sections(infobox, ge, additional)
 
         # Placeholder texts of unfinished gems
