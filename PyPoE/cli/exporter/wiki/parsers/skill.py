@@ -32,7 +32,6 @@ See PyPoE/LICENSE
 # Python
 import os
 import re
-import traceback
 import warnings
 from collections import OrderedDict, defaultdict
 from functools import partialmethod
@@ -120,7 +119,7 @@ class SkillHandler(ExporterHandler):
         self.add_image_arguments(parser)
 
 
-class SkillParserShared(parser.BaseParser):
+class SkillParser(parser.BaseParser):
     _GRANTED_EFFECTS_FILE_NAME = "GrantedEffects.datc64"
     _ACTIVE_SKILLS_FILE_NAME = "ActiveSkills.datc64"
     _GRANTED_EFFECTS_PER_LEVEL_FILE_NAME = "GrantedEffectsPerLevel.datc64"
@@ -1005,8 +1004,6 @@ class SkillParserShared(parser.BaseParser):
             if icon_name != skill_name:
                 infobox["icon"] = icon_name
 
-
-class SkillParser(SkillParserShared):
     _skill_column_index_filter = partialmethod(
         parser.BaseParser._column_index_filter,
         error_msg="Several skills have not been found:\n%s",
@@ -1111,20 +1108,11 @@ class SkillParser(SkillParserShared):
         console("Processing skills...")
         for skill in skills:
             data = OrderedDict()
-            try:
-                self._skill(gra_eff=skill, infobox=data, parsed_args=parsed_args)
-            except Exception:
-                console(
-                    f"Error when parsing skill \"{skill['Id']}\" at {skill.rowid}:", msg=Msg.error
-                )
-                console(traceback.format_exc(), msg=Msg.error)
-
+            self._skill(gra_eff=skill, infobox=data, parsed_args=parsed_args)
             cond = WikiCondition(
                 data=data,
                 cmdargs=parsed_args,
             )
-            if not ("id" in data):
-                continue
             r.add_result(
                 text=cond,
                 out_file="skill_%s.txt" % data["id"],
