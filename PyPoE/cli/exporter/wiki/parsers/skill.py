@@ -68,9 +68,7 @@ __all__ = ["SkillHandler"]
 class WikiCondition(parser.WikiCondition):
     COPY_KEYS = (
         "icon",
-        "skill_icon",
         "screenshot",
-        "skill_screenshot",
     )
 
     NAME = "Skill"
@@ -965,6 +963,8 @@ class SkillParser(parser.BaseParser):
             )
 
         # Skill icon
+        icon_name = None
+
         if act_skill:
             skill_name = act_skill["DisplayedName"]
             base_skill_name = (
