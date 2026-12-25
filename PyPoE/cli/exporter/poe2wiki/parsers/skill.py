@@ -1,5 +1,5 @@
 """
-Wiki lua exporter
+Wiki skills exporter
 
 Overview
 ===============================================================================
@@ -17,8 +17,6 @@ Overview
 Description
 ===============================================================================
 
-This small script reads the data from quest rewards and exports it to a lua
-table for use on the unofficial Path of Exile wiki located at:
 https://poe2wiki.net
 
 Agreement

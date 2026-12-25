@@ -246,12 +246,6 @@ class BasePassiveSkillParser(parser.BaseParser):
 
         return finalout
 
-    def by_rowid(self, parsed_args):
-        return self._export(
-            parsed_args,
-            self.rr[self._PASSIVES_FILE_NAME][parsed_args.start : parsed_args.end],
-        )
-
     def by_id(self, parsed_args):
         return self._export(
             parsed_args,
@@ -266,6 +260,12 @@ class BasePassiveSkillParser(parser.BaseParser):
             self._passive_column_index_filter(
                 dat_file_name=self._PASSIVES_FILE_NAME, column_id="Name", arg_list=parsed_args.name
             ),
+        )
+
+    def by_rowid(self, parsed_args):
+        return self._export(
+            parsed_args,
+            self.rr[self._PASSIVES_FILE_NAME][parsed_args.start : parsed_args.end],
         )
 
     def by_filter(self, parsed_args):
@@ -286,9 +286,9 @@ class BasePassiveSkillParser(parser.BaseParser):
 
         passives = []
         for passive in self.rr[self._PASSIVES_FILE_NAME]:
-            if parsed_args.re_name and not parsed_args.re_name.match(passive["Name"]):
+            if parsed_args.re_name and not parsed_args.re_name.search(passive["Name"]):
                 continue
-            if parsed_args.re_id and not parsed_args.re_id.match(passive["Id"]):
+            if parsed_args.re_id and not parsed_args.re_id.search(passive["Id"]):
                 continue
             for f in filters:
                 if not f["func"](passive[f["column"]], f["comp"]):
