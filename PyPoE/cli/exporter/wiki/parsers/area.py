@@ -369,7 +369,7 @@ class AreaParser(parser.BaseParser):
         areas = []
         for row in self.rr[self._WORLDAREAS_FILE_NAME]:
             if re_id:
-                if not re_id.match(row["Id"]):
+                if not re_id.search(row["Id"]):
                     continue
             areas.append(row)
 

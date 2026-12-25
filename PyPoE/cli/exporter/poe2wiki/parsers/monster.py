@@ -314,7 +314,7 @@ class MonsterParser(parser.BaseParser):
         out = []
         for row in self.rr["MonsterVarieties.dat64"]:
             if re_id:
-                if not re_id.match(row["Id"]):
+                if not re_id.search(row["Id"]):
                     continue
             out.append(row)
 

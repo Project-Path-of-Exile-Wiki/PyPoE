@@ -133,7 +133,7 @@ class MasteryParser(parser.BaseParser):
         new = []
 
         for mastery in masteries:
-            if parsed_args.re_id and not parsed_args.re_id.match(mastery["Id"]):
+            if parsed_args.re_id and not parsed_args.re_id.search(mastery["Id"]):
                 continue
 
             new.append(mastery)
