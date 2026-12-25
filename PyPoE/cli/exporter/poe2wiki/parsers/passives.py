@@ -42,7 +42,6 @@ import os.path
 import posixpath
 import re
 import warnings
-from collections import defaultdict
 from functools import partialmethod
 
 # self
@@ -186,6 +185,12 @@ class BasePassiveSkillParser(parser.BaseParser):
                 parsed_args=self.parsed_args,
             )
 
+    def _is_variant(self, passive):
+        variants = self.rr["PassiveSkillVariants.dat64"]
+        if "Variant" not in variants.index:
+            variants.build_index("Variant")
+        return passive in variants.index["Variant"]
+
     def _get_stat_text(self, infobox, j, passive):
         """
         Handle regular stats, adds stat ids and values to infobox
@@ -215,14 +220,17 @@ class BasePassiveSkillParser(parser.BaseParser):
             infobox["stat%s_value" % j] = passive["Stat%sValue" % j]
 
         lines = self._get_stats(stats=stats, values=values, translation_file=translation_file)
-        if stats and not lines:
-            # Some multiple choice options are only described in the variant file. It has shorter
-            # texts for the other options, so only use it when there is no regular text.
-            lines = self._get_stats(
+        if stats and self._is_variant(passive):
+            # Get the display text for variants of multimodal passive skills
+            variant_lines = self._get_stats(
                 stats=stats,
                 values=values,
                 translation_file=translation_file.replace("_stat_", "_variant_stat_"),
             )
+            if variant_lines:
+                infobox["variant_text"] = parser.process_keywords("<br>".join(variant_lines))
+            # Some variants are only described in the variant file
+            lines = lines or variant_lines
 
         return parser.process_keywords("<br>".join(lines)), j
 
@@ -449,35 +457,22 @@ class PassiveSkillParser(BasePassiveSkillParser):
     def _is_enabled(passive):
         return passive["Name"] and not passive["Name"].startswith(("[DNT", "[UNUSED"))
 
-    def _get_choices(self):
+    def _get_variants(self, passive):
         """
-        Links multiple choice passives and their options, in both directions.
+        Returns the ids of the options of a multimodal passive skill
 
-        Since PoE2 1.0 the options are listed in PassiveSkillVariants, and most of them are not on
-        the passive tree. Attribute passives are left out, because hundreds of them share the same
-        three options.
-
-        Returns
-        -------
-        tuple[dict[str, list[str]], dict[str, list[str]]]
-            passive id to the ids of its options, and option id to the ids of its passives
+        Attribute passives are left out, because hundreds of them share the same three options.
         """
-        variants = defaultdict(list)
-        for row in self.rr["PassiveSkillVariants.dat64"]:
-            if self._is_enabled(row["Variant"]):
-                variants[row["Type"]["Id"]].append(row["Variant"]["Id"])
-
-        options = {}
-        parents = defaultdict(list)
-        for passive in self.rr["PassiveSkills.dat64"]:
-            if not passive["VariantType"] or passive["IsAttribute"]:
-                continue
-            ids = variants.get(passive["VariantType"]["Id"])
-            if ids and self._is_enabled(passive):
-                options[passive["Id"]] = ids
-                for option_id in ids:
-                    parents[option_id].append(passive["Id"])
-        return options, parents
+        if not passive["VariantType"] or passive["IsAttribute"]:
+            return []
+        variants = self.rr["PassiveSkillVariants.dat64"]
+        if "Type" not in variants.index:
+            variants.build_index("Type")
+        return [
+            row["Variant"]["Id"]
+            for row in variants.index["Type"][passive["VariantType"]]
+            if self._is_enabled(row["Variant"])
+        ]
 
     def export(self, parsed_args, passives):
         r = ExporterResult()
@@ -501,7 +496,6 @@ class PassiveSkillParser(BasePassiveSkillParser):
             for row in self.rr["PassiveSkillTrees.dat64"]
         }
         self.rr["PassiveSkills.dat64"].build_index("PassiveSkillGraphId")
-        choice_options, choice_parents = self._get_choices()
         console("Found %s passives, processing..." % len(passives))
 
         self._image_init(parsed_args)
@@ -523,10 +517,10 @@ class PassiveSkillParser(BasePassiveSkillParser):
             if skill_type == constants.PASSIVE_SKILL_TYPES.ATLAS:
                 infobox["is_atlas_passive"] = True
 
-            if passive["Id"] in choice_options:
-                infobox["is_multiple_choice"] = True
-            if passive["Id"] in choice_parents:
-                infobox["is_multiple_choice_option"] = True
+            # Multimodal passive skills, with variant options that can be changed at any time
+            variants = self._get_variants(passive)
+            if variants:
+                infobox["variants"] = ", ".join(variants)
 
             # Handle icon
             self._handle_icon(infobox, passive)
@@ -601,13 +595,6 @@ class PassiveSkillParser(BasePassiveSkillParser):
                     )
             if infobox.get("tree1_connections"):
                 infobox["connections"] = infobox["tree1_connections"]
-
-            # Options are not connected on the tree, so link them to their passive here
-            connections = infobox["connections"].split(",") if infobox.get("connections") else []
-            linked = choice_options.get(passive["Id"], []) + choice_parents.get(passive["Id"], [])
-            connections.extend(i for i in linked if i not in connections)
-            if connections:
-                infobox["connections"] = ",".join(connections)
 
             cond = WikiCondition(
                 data=infobox,
