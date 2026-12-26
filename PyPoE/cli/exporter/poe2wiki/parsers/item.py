@@ -389,17 +389,12 @@ class ItemsParser(SkillParserShared):
         "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff3": 1,
     }
 
-    # Skill gems that Gemling Legionnaire can't use with Advanced Thaumaturgy. Don't add gems that
-    # can also be obtained in another way, such as the Kalguuran gems Infiltrator can choose from.
+    # Skill gems that only another ascendancy grants, so Gemling Legionnaire can't use them with
+    # Advanced Thaumaturgy. Don't add gems that can also be obtained in another way, such as the
+    # Kalguuran gems that Infiltrator can choose from.
     _NO_ALT_QUALITY_BY_ID = {
-        # Only granted by another ascendancy
         "Metadata/Items/Gems/SkillGemDemonMagus",
         "Metadata/Items/Gems/SkillGemLeechBearer",  # Blood Reservoir
-        # Removed from the game
-        "Metadata/Items/Gems/SkillGemConductivity",
-        "Metadata/Items/Gems/SkillGemFlammability",
-        "Metadata/Items/Gems/SkillGemHypothermia",
-        "Metadata/Items/Gems/SkillGemRefutation",
     }
 
     _FORCE_INVENTORY_ICON_BY_ID = {
