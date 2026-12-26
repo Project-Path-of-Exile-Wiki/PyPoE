@@ -395,7 +395,10 @@ class ItemsParser(SkillParserShared):
         # Only granted by another ascendancy
         "Metadata/Items/Gems/SkillGemDemonMagus",
         "Metadata/Items/Gems/SkillGemLeechBearer",  # Blood Reservoir
-        # Removed from the game in 1.0.0
+        # Removed from the game
+        "Metadata/Items/Gems/SkillGemConductivity",
+        "Metadata/Items/Gems/SkillGemFlammability",
+        "Metadata/Items/Gems/SkillGemHypothermia",
         "Metadata/Items/Gems/SkillGemRefutation",
     }
 
