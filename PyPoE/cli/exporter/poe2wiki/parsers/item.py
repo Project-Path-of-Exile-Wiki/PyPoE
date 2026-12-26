@@ -389,6 +389,16 @@ class ItemsParser(SkillParserShared):
         "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff3": 1,
     }
 
+    # Skill gems that Gemling Legionnaire can't use with Advanced Thaumaturgy. Don't add gems that
+    # can also be obtained in another way, such as the Kalguuran gems Infiltrator can choose from.
+    _NO_ALT_QUALITY_BY_ID = {
+        # Only granted by another ascendancy
+        "Metadata/Items/Gems/SkillGemDemonMagus",
+        "Metadata/Items/Gems/SkillGemLeechBearer",  # Blood Reservoir
+        # Removed from the game in 1.0.0
+        "Metadata/Items/Gems/SkillGemRefutation",
+    }
+
     _FORCE_INVENTORY_ICON_BY_ID = {
         # =================================================================
         # Skill Gems
@@ -1545,7 +1555,7 @@ class ItemsParser(SkillParserShared):
         # On some gems, such as crossbow ammunition, the effect belongs to an additional skill
         alt_quality = [self._alt_quality_text(skill) for skill in [ge, *(additional or [])]]
         alt_quality = list(OrderedDict.fromkeys(text for text in alt_quality if text))
-        if alt_quality:
+        if alt_quality and base_item_type["Id"] not in self._NO_ALT_QUALITY_BY_ID:
             infobox["advanced_thaumaturgy_stat_text"] = "<br>".join(alt_quality)
 
         self._add_skill_sections(infobox, ge, additional)
