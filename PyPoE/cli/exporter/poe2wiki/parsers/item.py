@@ -1331,6 +1331,14 @@ class ItemsParser(SkillParserShared):
         for skill in additional_skills or []:
             for stat_set in [skill["StatSet"], *skill["AdditionalStatSets"]]:
                 sections.append(self._skill_section(skill, stat_set))
+            minion_skill = self._command_minion_skill(skill)
+            if minion_skill and self._can_export_minion_skill(minion_skill):
+                for stat_set in minion_skill["AdditionalStatSets"]:
+                    sections.append(
+                        self._skill_section(
+                            minion_skill, stat_set, main={}, minion_levels=self._minion_levels()
+                        )
+                    )
         # Attack and spell versions of a skill can look the same
         sections = list(OrderedDict.fromkeys(s for s in sections if s))
         if not sections:
@@ -1382,22 +1390,43 @@ class ItemsParser(SkillParserShared):
         "CommandDeathFromAbovePlayer": "DeathFromAboveDaemonMinion",
     }
 
-    def _command_name(self, skill):
-        """Name of a minion command, such as "Command: Gas Arrow", or None if it isn't known."""
+    def _command_minion_skill(self, skill):
+        """The skill a minion uses for this command, or None if it isn't known."""
         skill_id = self._COMMAND_MINION_SKILLS.get(skill["Id"])
         if skill_id is None:
             return None
-        minion_skill = self.rr["GrantedEffects.dat64"].index["Id"][skill_id]
+        return self.rr["GrantedEffects.dat64"].index["Id"][skill_id]
+
+    def _can_export_minion_skill(self, minion_skill):
+        """Whether all values of the skill are known at every level of the minion."""
+        stat_sets = [minion_skill["StatSet"], *minion_skill["AdditionalStatSets"]]
+        # 2 means that the value is somewhere between the ones of two rows
+        return not any(
+            row["StatSet"] in stat_sets and 2 in row["StatInterpolations"]
+            for row in self.rr["GrantedEffectStatSetsPerLevel.dat64"]
+        )
+
+    def _minion_levels(self):
+        """Level of a minion at gem level 1 to 20."""
+        rows = sorted(self.rr["MinionGemLevelScaling.dat64"], key=lambda row: row["GemLevel"])
+        return [row["MinionLevel"] for row in rows[:20]]
+
+    def _command_name(self, skill):
+        """Name of a minion command, such as "Command: Gas Arrow", or None if it isn't known."""
+        minion_skill = self._command_minion_skill(skill)
+        if minion_skill is None:
+            return None
         return (
             skill["ActiveSkill"]["DisplayedName"]
             .format(minion_skill["ActiveSkill"]["DisplayedName"])
             .strip()
         )
 
-    def _skill_section(self, skill, stat_set, main=None):
+    def _skill_section(self, skill, stat_set, main=None, minion_levels=None):
         """
         Text for one stat set. main is the infobox of the gem if the stat set belongs to its main
         skill, in which case only the properties that differ from it are added.
+        Commands show the values of the skill the minion uses for them, but their own cost.
         """
         data = OrderedDict()
         self._skill(
@@ -1406,15 +1435,35 @@ class ItemsParser(SkillParserShared):
             parsed_args=self._parsed_args,
             max_level=20,
             stat_set=stat_set,
+            minion_levels=minion_levels,
         )
+        cost = self._skill_value(data, "cost_amounts")
+        cost_types = data.get("static_cost_types")
+
+        command_name = self._command_name(skill)
+        minion_skill = self._command_minion_skill(skill)
+        if minion_skill and self._can_export_minion_skill(minion_skill):
+            skill = minion_skill
+            data = OrderedDict()
+            self._skill(
+                gra_eff=skill,
+                infobox=data,
+                parsed_args=self._parsed_args,
+                max_level=20,
+                stat_set=skill["StatSet"],
+                minion_levels=self._minion_levels(),
+            )
+            # Written with two decimals on the pages of these gems, like in the game
+            for key in ("static_cooldown", "static_critical_strike_chance"):
+                if key in data:
+                    data[key] = f"{float(data[key]):.2f}"
 
         active = skill["ActiveSkill"]
         types = {t["Id"] for t in active["ActiveSkillTypes"]} if active else set()
         properties = []
 
         if main is None:
-            cost = self._skill_value(data, "cost_amounts")
-            if cost and "," not in cost and data.get("static_cost_types") == "Mana":
+            if cost and "," not in cost and cost_types == "Mana":
                 properties.append(("Cost", f"{cost} Mana"))
             cooldown = self._skill_value(data, "cooldown")
             if cooldown:
@@ -1452,7 +1501,7 @@ class ItemsParser(SkillParserShared):
             name = stat_set["Label"]["Text"]
         else:
             name = data.get("active_skill_name")
-        name = self._command_name(skill) or name
+        name = command_name or name
         # Without a name it is an internal helper skill
         if not name:
             return None

@@ -514,10 +514,30 @@ class SkillParserShared(parser.BaseParser):
         warnings.warn(f"Missing text for the Advanced Thaumaturgy quality of {gra_eff['Id']}")
         return None
 
-    @staticmethod
-    def _get_level_stats(row):
+    def _minion_damage_values(self, row, minion_level):
+        """
+        Values of the FloatStats of a GrantedEffectStatSetsPerLevel row for a minion of this level.
+
+        BaseResolvedValues can't be used for the skills of minions, because those are only for the
+        ActorLevel of the row.
+        """
+        stat_set = row["StatSet"]
+        constant = self.rr["GameConstants.dat64"].index["Id"]["SkillDamageBaseEffectiveness"]
+        damage = (
+            constant["Value"]
+            / constant["Divisor"]
+            * stat_set["BaseEffectiveness"]
+            * (1 + stat_set["IncrementalEffectiveness"] * (minion_level - 1))
+            * (1 + stat_set["DamageIncrementalEffectiveness"]) ** (minion_level - 1)
+        )
+        return [round(damage * value) for value in row["FloatStatsValues"]]
+
+    def _get_level_stats(self, row, minion_level=None):
         """Ids and values of the stats of a GrantedEffectStatSetsPerLevel row."""
-        values = row["BaseResolvedValues"]
+        if minion_level is None:
+            values = row["BaseResolvedValues"]
+        else:
+            values = self._minion_damage_values(row, minion_level)
         # There can be more stats than values
         stats = [stat["Id"] for stat, _ in zip(row["FloatStats"], values)]
         stats += [stat["Id"] for stat in row["AdditionalStats"]]
@@ -532,11 +552,13 @@ class SkillParserShared(parser.BaseParser):
         msg_name=None,
         skill_gem=None,
         stat_set=None,
+        minion_levels=None,
     ):
         """
         By default the first stat set of the skill is exported, with its icon.
         Pass stat_set to export another one. It also gets the stats of the first one, except for
         its IgnoredStats. Stats that are in both are added together.
+        For the skill of a minion, pass the level of the minion at each gem level as minion_levels.
         """
         if msg_name is None:
             msg_name = gra_eff["Id"]
@@ -568,6 +590,13 @@ class SkillParserShared(parser.BaseParser):
 
         gra_eff_per_lvl.sort(key=lambda x: x["Level"])
         gra_eff_stats_pl.sort(key=lambda x: x["GemLevel"])
+
+        if minion_levels:
+            # Minions use the last row that isn't above their level
+            gra_eff_per_lvl, gra_eff_stats_pl = (
+                [[row for row in rows if row["ActorLevel"] <= level][-1] for level in minion_levels]
+                for rows in (gra_eff_per_lvl, gra_eff_stats_pl)
+            )
 
         act_skill = gra_eff["ActiveSkill"]
         if act_skill:
@@ -650,6 +679,7 @@ class SkillParserShared(parser.BaseParser):
             gra_eff_stats_pl = gra_eff_stats_pl[:max_level]
         for i, lvl_stats in enumerate(gra_eff_stats_pl):
             data = defaultdict(lambda: None)
+            minion_level = minion_levels[i] if minion_levels else None
             if len(gra_eff_per_lvl) > i:
                 lvl_effects = gra_eff_per_lvl[i]
             else:
@@ -659,17 +689,21 @@ class SkillParserShared(parser.BaseParser):
                     " GrantedEffectStatSetsPerLevel has."
                 )
 
-            if lvl_effects is not None and lvl_effects["Level"] != lvl_stats["GemLevel"]:
+            if (
+                lvl_effects is not None
+                and not minion_levels
+                and lvl_effects["Level"] != lvl_stats["GemLevel"]
+            ):
                 lvl_effects = None
                 warnings.warn(
                     f'GrantedEffectsPerLevel is missing level {lvl_stats["GemLevel"]} which'
                     " GrantedEffectStatSetsPerLevel has."
                 )
 
-            stats, stat_values = self._get_level_stats(lvl_stats)
+            stats, stat_values = self._get_level_stats(lvl_stats, minion_level)
             if lvl_stats["GemLevel"] in inherited_per_lvl:
                 for stat, value in zip(
-                    *self._get_level_stats(inherited_per_lvl[lvl_stats["GemLevel"]])
+                    *self._get_level_stats(inherited_per_lvl[lvl_stats["GemLevel"]], minion_level)
                 ):
                     if stat not in ignored_stats:
                         stats.append(stat)
