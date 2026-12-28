@@ -532,16 +532,44 @@ class SkillParserShared(parser.BaseParser):
         )
         return [round(damage * value) for value in row["FloatStatsValues"]]
 
+    def _minion_additional_values(self, row, minion_level):
+        """AdditionalStatsValues of a GrantedEffectStatSetsPerLevel row for a minion of this level."""
+        values = row["AdditionalStatsValues"]
+        # StatInterpolations has the FloatStats first
+        interpolations = row["StatInterpolations"][len(row["FloatStats"]) :]
+        if 2 not in interpolations:
+            return values
+
+        for next_row in self.rr["GrantedEffectStatSetsPerLevel.dat64"]:
+            if (
+                next_row["StatSet"] == row["StatSet"]
+                and next_row["GemLevel"] == row["GemLevel"] + 1
+            ):
+                break
+        else:
+            return values
+
+        # 2 means that the value goes up evenly until the level of the next row
+        progress = (minion_level - row["ActorLevel"]) / (next_row["ActorLevel"] - row["ActorLevel"])
+        return [
+            round(value + (next_value - value) * progress) if interpolation == 2 else value
+            for value, next_value, interpolation in zip(
+                values, next_row["AdditionalStatsValues"], interpolations
+            )
+        ]
+
     def _get_level_stats(self, row, minion_level=None):
         """Ids and values of the stats of a GrantedEffectStatSetsPerLevel row."""
         if minion_level is None:
             values = row["BaseResolvedValues"]
+            additional_values = row["AdditionalStatsValues"]
         else:
             values = self._minion_damage_values(row, minion_level)
+            additional_values = self._minion_additional_values(row, minion_level)
         # There can be more stats than values
         stats = [stat["Id"] for stat, _ in zip(row["FloatStats"], values)]
         stats += [stat["Id"] for stat in row["AdditionalStats"]]
-        return stats, values + row["AdditionalStatsValues"]
+        return stats, values + additional_values
 
     def _skill(
         self,
@@ -553,12 +581,14 @@ class SkillParserShared(parser.BaseParser):
         skill_gem=None,
         stat_set=None,
         minion_levels=None,
+        command=None,
     ):
         """
         By default the first stat set of the skill is exported, with its icon.
         Pass stat_set to export another one. It also gets the stats of the first one, except for
         its IgnoredStats. Stats that are in both are added together.
         For the skill of a minion, pass the level of the minion at each gem level as minion_levels.
+        If the player uses that skill through a command, pass it as command to export its id and cost.
         """
         if msg_name is None:
             msg_name = gra_eff["Id"]
@@ -597,6 +627,13 @@ class SkillParserShared(parser.BaseParser):
                 [[row for row in rows if row["ActorLevel"] <= level][-1] for level in minion_levels]
                 for rows in (gra_eff_per_lvl, gra_eff_stats_pl)
             )
+
+        command_per_lvl = []
+        if command:
+            for row in self.rr["GrantedEffectsPerLevel.dat64"]:
+                if row["GrantedEffect"] == command:
+                    command_per_lvl.append(row)
+            command_per_lvl.sort(key=lambda x: x["Level"])
 
         act_skill = gra_eff["ActiveSkill"]
         if act_skill:
@@ -736,6 +773,10 @@ class SkillParserShared(parser.BaseParser):
             if lvl_effects is not None:
                 for column in self._GEPL_COPY:
                     data[column] = lvl_effects[column]
+            if minion_levels:
+                data["Level"] = i + 1
+            if command:
+                data["CostAmounts"] = command_per_lvl[i]["CostAmounts"]
 
             for column in self._GESSPL_COPY:
                 data[column] = lvl_stats[column]
@@ -873,15 +914,16 @@ class SkillParserShared(parser.BaseParser):
                 infobox["equipment_requirement"] = parser.process_keywords(reqiured_eq)
 
         # From GrantedEffects.dat64
-        infobox["skill_id"] = gra_eff["Id"]
+        infobox["skill_id"] = (command or gra_eff)["Id"]
 
         if gra_eff["IsSupport"]:
             infobox["is_support"] = True
         else:
             infobox["cast_time"] = gra_eff["CastTime"] / 1000
 
-        if len(gra_eff["CostTypes"]) > 0:
-            infobox["static_cost_types"] = ",".join(ct["Id"] for ct in gra_eff["CostTypes"])
+        cost_types = (command or gra_eff)["CostTypes"]
+        if len(cost_types) > 0:
+            infobox["static_cost_types"] = ",".join(ct["Id"] for ct in cost_types)
             # cost_types are static so no need for 'static_'?
             # infobox["cost_types"] = ",".join(ct["Id"] for ct in gra_eff["CostTypes"])
 
@@ -900,6 +942,18 @@ class SkillParserShared(parser.BaseParser):
             prefix = "quality_type1_"
 
             text, breakpoints = self._quality_text(tf, row["StatsKeys"], row["StatsValuesPermille"])
+            if command and row["ApplyToStatSets"]:
+                # Each tab can have its own text, such as "rune duration" and "tornado duration"
+                path = act_skill["StatDescription"]
+                texts = [
+                    self._quality_text(
+                        self.tc[path.replace("statset_0", f"statset_{i}")],
+                        row["StatsKeys"],
+                        row["StatsValuesPermille"],
+                    )[0]
+                    for i in row["ApplyToStatSets"]
+                ]
+                text = "<br>".join(OrderedDict.fromkeys(texts))
             infobox[prefix + "stat_text"] = text
             if breakpoints:
                 infobox[prefix + "breakpoints"] = ",".join(breakpoints)
@@ -920,7 +974,9 @@ class SkillParserShared(parser.BaseParser):
                 continue
 
             default = column_data.get("default")
-            if column in gra_eff_per_lvl[0].keys():
+            if command and column == "CostAmounts":
+                raw_value = level_data[0][column]
+            elif column in gra_eff_per_lvl[0].keys():
                 raw_value = gra_eff_per_lvl[0][column]
             elif column in gra_eff_stats_pl[0].keys():
                 raw_value = gra_eff_stats_pl[0][column]
