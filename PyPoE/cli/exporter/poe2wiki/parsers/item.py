@@ -1355,6 +1355,76 @@ class ItemsParser(SkillParserShared):
         # A stat set can also look the same as the first one
         infobox["stat_text"] = "<br><br>".join(OrderedDict.fromkeys(sections))
 
+    # Columns that the unnamed skills of a gem can fill in the infobox
+    _UNNAMED_SKILL_COLUMNS = (
+        "stored_uses",
+        "cooldown",
+        "critical_strike_chance",
+        "damage_multiplier",
+    )
+
+    def _add_unnamed_skills(self, primary, additional_skills):
+        """
+        Add the additional skills without a name to the infobox of a gem whose own skill has no text.
+
+        The game shows them as part of the gem's own skill, such as the explosion of Shadow Illusion.
+        Unnamed supports are internal, and aren't shown.
+        """
+        if primary.get("stat_text"):
+            return
+
+        fields = OrderedDict()
+        texts = []
+        for skill in additional_skills or []:
+            active = skill["ActiveSkill"]
+            if (
+                skill["IsSupport"]
+                or not active
+                or active["DisplayedName"]
+                or skill["StatSet"]["Label"]
+            ):
+                continue
+            data = OrderedDict()
+            self._skill(
+                gra_eff=skill,
+                infobox=data,
+                parsed_args=self._parsed_args,
+                max_level=20,
+                stat_set=skill["StatSet"],
+            )
+            if data.get("stat_text"):
+                texts.append(data["stat_text"])
+
+            columns = list(self._UNNAMED_SKILL_COLUMNS)
+            if "Attack" not in {t["Id"] for t in active["ActiveSkillTypes"]}:
+                columns.remove("damage_multiplier")
+            own_quality = "quality_type1_stat_text" in primary
+            for key, value in data.items():
+                column = re.sub(r"^(static|level\d+)_", "", key)
+                if column in columns or (key.startswith("quality_type1_") and not own_quality):
+                    fields.setdefault(key, value)
+
+        if not texts:
+            return
+        fields["stat_text"] = "<br>".join(texts)
+
+        # The gem's own skill has the default damage at every level
+        if "level1_damage_multiplier" in fields:
+            primary.pop("static_damage_multiplier", None)
+
+        # Keep the usual order of the fields
+        own = list(primary.items())
+        primary.clear()
+        for key, value in own:
+            if key == "static_attack_speed_multiplier":
+                for prefix in ("quality_", "static_"):
+                    primary.update((k, v) for k, v in fields.items() if k.startswith(prefix))
+            primary[key] = value
+            if key.endswith("_level_requirement"):
+                level = key[: -len("level_requirement")]
+                primary.update((k, v) for k, v in fields.items() if k.startswith(level))
+        primary.update(fields)
+
     @staticmethod
     def _section_heading(text):
         return "<big>{{c|gem|%s}}</big><br>" % text
@@ -1595,6 +1665,8 @@ class ItemsParser(SkillParserShared):
 
         # Module:Skill counts the levels itself and fails if max_level is given
         primary.pop("max_level", None)
+
+        self._add_unnamed_skills(primary, additional)
 
         for k, v in primary.items():
             infobox[k] = v
