@@ -332,7 +332,7 @@ class SkillParser(parser.BaseParser):
         "GrantedEffect2Hardmode",
     ]
 
-    _ICON_MAX_DIMENSION = 64
+    _ICON_SIZE = (64, 64)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -435,14 +435,24 @@ class SkillParser(parser.BaseParser):
             stat_order[stat] = -1
         return stats_output
 
-    def _resize_icon(self, img: Image):
-        max_dimension = max(img.size)
-        if max_dimension > self._ICON_MAX_DIMENSION:
-            scale = self._ICON_MAX_DIMENSION / max_dimension
-            return img.resize(
+    def _skill_icon_process(self, img: Image):
+        canvas = Image.new(img.mode, self._ICON_SIZE, (0, 0, 0, 0))
+
+        # Resize the icon to fit within the canvas
+        if max(img.size) > min(canvas.size):
+            scale = min(canvas.size) / max(img.size)
+            img = img.resize(
                 (int(img.size[0] * scale), int(img.size[1] * scale)), Image.Resampling.LANCZOS
             )
-        return img
+
+        # Place the resized icon in the center of the canvas
+        paste_origin = (
+            (canvas.size[0] - img.size[0]) // 2,
+            (canvas.size[1] - img.size[1]) // 2,
+        )
+        canvas.paste(img, paste_origin)
+
+        return canvas
 
     def _skill(self, gra_eff, infobox: OrderedDict, parsed_args):
         if "GrantedEffect" not in self.rr[self._GRANTED_EFFECTS_PER_LEVEL_FILE_NAME].index:
@@ -999,7 +1009,7 @@ class SkillParser(parser.BaseParser):
                             self._img_path, "%s skill icon.dds" % (icon_name or gra_eff["Id"])
                         ),
                         parsed_args=parsed_args,
-                        process=self._resize_icon,
+                        process=self._skill_icon_process,
                     )
             if icon_name != skill_name:
                 infobox["icon"] = icon_name
