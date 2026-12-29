@@ -1318,7 +1318,7 @@ class ItemsParser(SkillParserShared):
 
         return result
 
-    def _add_skill_sections(self, infobox, main_skill, additional_skills):
+    def _add_skill_sections(self, infobox, main_skill, additional_skills, minion_levels=None):
         """
         Add the other stat sets of the skill and the additional skills of the gem to stat_text.
 
@@ -1327,12 +1327,14 @@ class ItemsParser(SkillParserShared):
         """
         sections = []
         for stat_set in main_skill["AdditionalStatSets"]:
-            sections.append(self._skill_section(main_skill, stat_set, main=infobox))
+            sections.append(
+                self._skill_section(main_skill, stat_set, main=infobox, minion_levels=minion_levels)
+            )
         for skill in additional_skills or []:
             for stat_set in [skill["StatSet"], *skill["AdditionalStatSets"]]:
                 sections.append(self._skill_section(skill, stat_set))
             minion_skill = self._command_minion_skill(skill)
-            if minion_skill and self._can_export_minion_skill(minion_skill):
+            if minion_skill:
                 for stat_set in minion_skill["AdditionalStatSets"]:
                     sections.append(
                         self._skill_section(
@@ -1388,6 +1390,16 @@ class ItemsParser(SkillParserShared):
         "CommandSandDjinnKnifeThrowPlayer": "KnifeThrowSandDjinn",
         "CommandCorpseBeetleExplodePlayer": "CorpseBeetleExplode",
         "CommandDeathFromAbovePlayer": "DeathFromAboveDaemonMinion",
+        # Gems that are only a command. Their command_minion_skill_index_offset is the place of the
+        # skill in the list of the Djinn in MonsterVarieties
+        "CommandWaterDjinnGroundBurstPlayer": "ChilledGroundBurstWaterDjinn",
+        "CommandWaterDjinnESRechargePlayer": "ESRechargeForceRestartWaterDjinn",
+        "CommandWaterDjinnOasisPlayer": "ChilledGroundOasisConvertWaterDjinn",
+        "CommandSandDjinnExplosiveTeleportPlayer": "ExplosiveTeleportSandDjinn",
+        "CommandSandDjinnHandSlamPlayer": "HandSlamSandDjinn",
+        "CommandFireDjinnFireRunesPlayer": "FireRuneFireDjinn",
+        "CommandFireDjinnMeteorPlayer": "MeteorFireDjinn",
+        "CommandFireDjinnMassFusillade": "MassFusilladeFireDjinn",
     }
 
     def _command_minion_skill(self, skill):
@@ -1396,15 +1408,6 @@ class ItemsParser(SkillParserShared):
         if skill_id is None:
             return None
         return self.rr["GrantedEffects.dat64"].index["Id"][skill_id]
-
-    def _can_export_minion_skill(self, minion_skill):
-        """Whether all values of the skill are known at every level of the minion."""
-        stat_sets = [minion_skill["StatSet"], *minion_skill["AdditionalStatSets"]]
-        # 2 means that the value is somewhere between the ones of two rows
-        return not any(
-            row["StatSet"] in stat_sets and 2 in row["StatInterpolations"]
-            for row in self.rr["GrantedEffectStatSetsPerLevel.dat64"]
-        )
 
     def _minion_levels(self):
         """Level of a minion at gem level 1 to 20."""
@@ -1442,7 +1445,7 @@ class ItemsParser(SkillParserShared):
 
         command_name = self._command_name(skill)
         minion_skill = self._command_minion_skill(skill)
-        if minion_skill and self._can_export_minion_skill(minion_skill):
+        if minion_skill:
             skill = minion_skill
             data = OrderedDict()
             self._skill(
@@ -1583,14 +1586,21 @@ class ItemsParser(SkillParserShared):
             if gem_type["SupportText"]:
                 infobox["gem_description"] = parser.process_keywords(gem_type["SupportText"])
 
+        # Some gems of the Djinns are only a command, and show the skill the minion uses for it
+        minion_skill = self._command_minion_skill(ge)
+        main_skill = minion_skill or ge
+        minion_levels = self._minion_levels() if minion_skill else None
+
         primary = OrderedDict()
         self._skill(
-            gra_eff=ge,
+            gra_eff=main_skill,
             infobox=primary,
             parsed_args=self._parsed_args,
             msg_name=base_item_type["Name"],
             max_level=max_level,
             skill_gem=skill_gem,
+            minion_levels=minion_levels,
+            command=ge if minion_skill else None,
         )
 
         # Module:Skill counts the levels itself and fails if max_level is given
@@ -1600,12 +1610,12 @@ class ItemsParser(SkillParserShared):
             infobox[k] = v
 
         # On some gems, such as crossbow ammunition, the effect belongs to an additional skill
-        alt_quality = [self._alt_quality_text(skill) for skill in [ge, *(additional or [])]]
+        alt_quality = [self._alt_quality_text(skill) for skill in [main_skill, *(additional or [])]]
         alt_quality = list(OrderedDict.fromkeys(text for text in alt_quality if text))
         if alt_quality and base_item_type["Id"] not in self._NO_ALT_QUALITY_BY_ID:
             infobox["advanced_thaumaturgy_stat_text"] = "<br>".join(alt_quality)
 
-        self._add_skill_sections(infobox, ge, additional)
+        self._add_skill_sections(infobox, main_skill, additional, minion_levels)
 
         # Placeholder texts of unfinished gems
         if any("[DNT" in str(infobox.get(k, "")) for k in ("gem_description", "stat_text")):

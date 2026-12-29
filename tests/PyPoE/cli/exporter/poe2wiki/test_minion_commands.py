@@ -5,6 +5,7 @@ They use fake .dat rows with the values of game version 1.0.1.2.2, so they don't
 files.
 """
 
+from argparse import Namespace
 from collections import defaultdict
 
 import pytest
@@ -244,16 +245,96 @@ def test_command_without_damage_or_duration(monkeypatch):
     ]
 
 
-def test_command_with_unknown_values(monkeypatch):
-    """The command's own values are kept if the ones of the minion are between two rows"""
-    level = {
-        "AdditionalStats": ids("base_skill_effect_duration"),
-        "AdditionalStatsValues": [0],
-        "StatInterpolations": [2],
-    }
-    exporter = Exporter(monkeypatch, "Navira's Embrace", "Embrace", {}, [level] * 2, 15000, 2000)
-    assert exporter.section().split("<br>") == [
-        "<big>{{c|gem|Command: Navira's Embrace}}</big>",
-        "{{c|gemproperty|Cost:}} {{c|value|(15-34) Mana}}",
-        "{{c|gemproperty|Cast Time:}} {{c|value|1.25 sec}}",
+def test_value_between_two_rows(monkeypatch):
+    """Navira's Oasis only has rows for level 1 and 100. At gem level 17 the game shows 47 and 30"""
+    levels = [
+        {
+            "ActorLevel": actor_level,
+            "AdditionalStats": ids("life", "mana"),
+            "AdditionalStatsValues": values,
+            "StatInterpolations": [2, 2],
+        }
+        for actor_level, values in ((1, [30, 20]), (100, [80, 50]))
     ]
+    parser = Exporter(monkeypatch, "Navira's Oasis", "Oasis", {}, levels, 8000, 1800).parser
+    row, last_row = parser.rr["GrantedEffectStatSetsPerLevel.dat64"][-2:]
+    assert parser._get_level_stats(row, 34)[1] == [47, 30]
+    assert parser._get_level_stats(row, 1)[1] == [30, 20]
+    assert parser._get_level_stats(last_row, 100)[1] == [80, 50]
+    # Other skills keep the values of the row
+    assert parser._get_level_stats(row)[1] == [30, 20]
+
+
+# Kelari's Deception and the projectile and tornado of Ruzhan's Gambit at gem level 17
+@pytest.mark.parametrize(
+    "effectiveness, damage_effectiveness, damage",
+    [(5.01, 0.0415, [551, 827]), (1.22, 0.038, [120, 180]), (1.52, 0.038, [150, 224])],
+)
+def test_djinn_damage(monkeypatch, effectiveness, damage_effectiveness, damage):
+    stat_set = {
+        "BaseEffectiveness": effectiveness,
+        "IncrementalEffectiveness": 0.25,
+        "DamageIncrementalEffectiveness": damage_effectiveness,
+    }
+    parser = Exporter(monkeypatch, "Djinn", "Djinn", stat_set, [ICE_ARMOUR_LEVEL], 0, 0).parser
+    row = parser.rr["GrantedEffectStatSetsPerLevel.dat64"][-1]
+    assert parser._get_level_stats(row, 34)[1] == damage
+
+
+def test_gem_that_is_a_command(death_storm):
+    """It has the values of the minion's skill, but the id and cost of the command"""
+    parser = death_storm.parser
+    infobox = {}
+    parser._skill(
+        gra_eff=parser._command_minion_skill(death_storm.command),
+        infobox=infobox,
+        parsed_args=Namespace(store_images=False),
+        max_level=20,
+        minion_levels=parser._minion_levels(),
+        command=death_storm.command,
+    )
+    assert infobox["skill_id"] == "Command"
+    assert infobox["active_skill_name"] == "Death Storm"
+    assert infobox["cast_time"] == 2.0
+    assert infobox["static_cooldown"] == "5"
+    assert infobox["static_cost_types"] == "Mana"
+    assert infobox["level17"] == 17
+    assert infobox["level17_cost_amounts"] == "31"
+    assert infobox["level17_stat_text"] == "Deals 371 to 2104 Lightning Damage"
+
+
+def test_quality_of_tabs(death_storm):
+    """Ruzhan's Gambit has a text for the rune and one for the tornado"""
+    parser = death_storm.parser
+    skill = parser._command_minion_skill(death_storm.command)
+    skill["ActiveSkill"]["StatDescription"] = "statset_0.csd"
+    parser.tc["statset_0.csd"] = parser.tc["stats.csd"]
+    for i, name in ((1, "rune"), (2, "tornado")):
+        parser.tc[f"statset_{i}.csd"] = TranslationFile()
+        parser.tc[f"statset_{i}.csd"].read(
+            (
+                "\ndescription\n\t1 base_skill_effect_duration\n\t2\n"
+                f'\t\t# gem_quality "{{0:+d}} seconds to {name} duration" milliseconds_to_seconds 1\n'
+                '\t\t# "Duration is {0} seconds" milliseconds_to_seconds 1\n'
+            ).encode("utf-16")
+        )
+    parser.rr["GrantedEffectQualityStats.dat64"].append(
+        Row(
+            GrantedEffectsKey=skill,
+            StatsKeys=ids("base_skill_effect_duration"),
+            StatsValuesPermille=[100000],
+            ApplyToStatSets=[1, 2],
+        )
+    )
+    infobox = {}
+    parser._skill(
+        gra_eff=skill,
+        infobox=infobox,
+        parsed_args=Namespace(store_images=False),
+        max_level=20,
+        minion_levels=parser._minion_levels(),
+        command=death_storm.command,
+    )
+    assert infobox["quality_type1_stat_text"] == (
+        "+(0.1-2) seconds to rune duration<br>+(0.1-2) seconds to tornado duration"
+    )
